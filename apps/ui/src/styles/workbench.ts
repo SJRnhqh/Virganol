@@ -1,6 +1,20 @@
 // apps/ui/src/styles/workbench.ts
 import { create } from "@stylexjs/stylex";
 
+/** Main workbench styles of the application.
+ *
+ * 应用的主工作台样式。
+ */
+export const mainWorkbenchStyles = create({
+  root: {
+    flex: "1",
+    display: "flex",
+  },
+  mirrored: {
+    flexDirection: "row-reverse",
+  },
+});
+
 /** Navigation sidebar styles of the workbench.
  *
  * 工作台的导航侧栏样式。

@@ -17,6 +17,9 @@
 
 ## Completed
 
+- [x] Move the workbench layout styles into `mainWorkbenchStyles` at the top of
+      `styles/workbench.ts`, and whitelist `workbench/index.ts` and
+      `MainWorkbench.tsx` in both oxfmt and the refined ESLint scope.
 - [x] Migrate the sidebar container to `workbench/dock/NavigationDock` and add
       `MainWorkbench` as the only public export of the workbench directory, so
       `MainLayout` only assembles header, workbench, and settings.
