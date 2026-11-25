@@ -1,7 +1,7 @@
 // apps/ui/src/styles/index.ts
 export {
+  dockToggleButtonStyles,
   headerSharedStyles,
-  sidebarToggleButtonStyles,
   windowControlsStyles,
   windowHeaderStyles,
 } from "./header";

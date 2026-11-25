@@ -6,8 +6,8 @@ import type { JSX, MouseEvent } from "react";
 import { isMac, isTahoeOrNewer, isWindows } from "@/lib";
 import { useWindowState } from "@/hooks";
 import { headerSharedStyles, windowHeaderStyles } from "@/styles";
+import { DockToggleButton } from "./DockToggleButton";
 import { SettingsButton } from "./SettingsButton";
-import { SidebarToggleButton } from "./SidebarToggleButton";
 import { SideSwitchButton } from "./SideSwitchButton";
 import { WindowControls } from "./WindowControls";
 
@@ -46,7 +46,7 @@ export function WindowHeader(): JSX.Element {
     >
       <div {...props(windowHeaderStyles.actions)}>
         <SideSwitchButton />
-        <SidebarToggleButton />
+        <DockToggleButton />
         <SettingsButton />
       </div>
 

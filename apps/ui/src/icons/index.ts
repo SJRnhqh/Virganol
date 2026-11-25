@@ -1,7 +1,7 @@
 // apps/ui/src/icons/index.ts
 export {
+  dockToggleButtonIcon,
   settingsButtonIcon,
-  sidebarToggleButtonIcon,
   sideSwitchButtonIcon,
   windowControlsIcons,
 } from "./header";

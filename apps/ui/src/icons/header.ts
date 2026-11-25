@@ -12,11 +12,11 @@ import { RestoreWindow } from "./RestoreWindow";
  */
 export const sideSwitchButtonIcon = createElement(ArrowLeftRight, props(headerSharedStyles.icon));
 
-/** Sidebar toggle button icon of the application.
+/** Dock toggle button icon of the application.
  *
- * 应用的侧栏开合按钮图标。
+ * 应用的导航坞开合按钮图标。
  */
-export const sidebarToggleButtonIcon = createElement(PanelLeft, props(headerSharedStyles.icon));
+export const dockToggleButtonIcon = createElement(PanelLeft, props(headerSharedStyles.icon));
 
 /** Settings button icon of the application.
  *

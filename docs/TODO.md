@@ -17,6 +17,8 @@
 
 ## Completed
 
+- [x] Rename the sidebar toggle button, icon, and styles to their Dock
+      counterparts and update `WindowHeader` without changing behavior.
 - [x] Align the side switch button and icon descriptions with navigation dock
       terminology while preserving component names and behavior.
 - [x] Refine `DockItem` to consume navigation item configuration with a typed
