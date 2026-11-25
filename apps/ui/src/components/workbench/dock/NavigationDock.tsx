@@ -6,7 +6,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { NAV_ITEMS } from "@/constants";
 import { useNavigationStore, useSidebarStore } from "@/store";
-import { sidebarStyles } from "@/styles";
+import { navigationDockStyles } from "@/styles";
 import { DockItem } from "./DockItem";
 
 /** Navigation dock of the workbench.
@@ -29,22 +29,22 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   return (
     <aside
       {...props(
-        sidebarStyles.root,
-        isOpen ? sidebarStyles.rootOpen : sidebarStyles.rootClosed,
-        side === "left" ? sidebarStyles.alignRight : sidebarStyles.alignLeft
+        navigationDockStyles.root,
+        isOpen ? navigationDockStyles.rootOpen : navigationDockStyles.rootClosed,
+        side === "left" ? navigationDockStyles.alignRight : navigationDockStyles.alignLeft
       )}
       onMouseLeave={resetMouseY}
       onMouseMove={trackMouseY}
     >
       <nav
         {...props(
-          sidebarStyles.navigation,
-          side === "left" ? sidebarStyles.navigationLeft : sidebarStyles.navigationRight,
-          isOpen ? sidebarStyles.navigationOpen : sidebarStyles.navigationClosed,
+          navigationDockStyles.navigation,
+          side === "left" ? navigationDockStyles.navigationLeft : navigationDockStyles.navigationRight,
+          isOpen ? navigationDockStyles.navigationOpen : navigationDockStyles.navigationClosed,
           !isOpen &&
             (side === "left"
-              ? sidebarStyles.navigationClosedLeft
-              : sidebarStyles.navigationClosedRight)
+              ? navigationDockStyles.navigationClosedLeft
+              : navigationDockStyles.navigationClosedRight)
         )}
       >
         {NAV_ITEMS.map((item) => (

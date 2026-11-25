@@ -15,11 +15,11 @@ export const mainWorkbenchStyles = create({
   },
 });
 
-/** Navigation sidebar styles of the workbench.
+/** Navigation dock styles of the workbench.
  *
- * 工作台的导航侧栏样式。
+ * 工作台的导航坞样式。
  */
-export const sidebarStyles = create({ // TBD
+export const navigationDockStyles = create({ // TBD
   root: {
     display: "flex",
     flexShrink: 0,
@@ -105,9 +105,9 @@ export const sidebarStyles = create({ // TBD
   },
 });
 
-/** Dock navigation item styles of the workbench.
+/** Navigation item styles of the workbench.
  *
- * 工作台的 Dock 导航项样式。
+ * 工作台的导航项样式。
  */
 export const dockItemStyles = create({ // TBD
   root: {

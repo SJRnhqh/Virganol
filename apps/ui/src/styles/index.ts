@@ -6,4 +6,4 @@ export {
   windowHeaderStyles,
 } from "./header";
 export { mainLayoutStyles } from "./layouts";
-export { dockItemStyles, mainWorkbenchStyles, sidebarStyles } from "./workbench";
+export { dockItemStyles, mainWorkbenchStyles, navigationDockStyles } from "./workbench";

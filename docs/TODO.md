@@ -17,6 +17,9 @@
 
 ## Completed
 
+- [x] Align the navigation dock style export and bilingual comments with the
+      `NavigationDock` component name, and align the dock item style comments
+      with its navigation-item responsibility, preserving all style behavior.
 - [x] Rename `MainStage` to `ModuleStage` under `workbench/stage` to pair with
       `NavigationDock`, reserving workspace terminology for project-level scope.
 - [x] Move the workbench layout styles into `mainWorkbenchStyles` at the top of
