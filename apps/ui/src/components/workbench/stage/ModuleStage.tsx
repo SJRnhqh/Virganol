@@ -1,8 +1,10 @@
 // apps/ui/src/components/workbench/stage/ModuleStage.tsx
 import { AnimatePresence, motion } from "framer-motion";
 import { Construction, Rocket } from "lucide-react";
+import type { JSX } from "react";
 
 import { NAV_ITEMS } from "@/constants";
+import { useNavigationStore } from "@/store";
 import { BotDashboard } from "@/features";
 import { DevelopingView } from "./DevelopingView";
 
@@ -10,7 +12,9 @@ import { DevelopingView } from "./DevelopingView";
  *
  * 工作台的模块工作区。
  */
-export function ModuleStage({ activeId }: ModuleStageProps) {
+export function ModuleStage(): JSX.Element {
+  const activeId = useNavigationStore((state) => state.activeNavId);
+
   return (
     <main className="flex-1 h-full bg-main-bg isolate relative min-w-0">
       <AnimatePresence mode="wait">
@@ -27,15 +31,6 @@ export function ModuleStage({ activeId }: ModuleStageProps) {
       </AnimatePresence>
     </main>
   );
-}
-
-interface ModuleStageProps {
-  /**
-   * Id of the active navigation item.
-   *
-   * 当前激活的导航项标识。
-   */
-  activeId: string;
 }
 
 /** Assembles the stage content for the given active navigation item.

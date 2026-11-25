@@ -2,7 +2,7 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import { useNavigationStore, useSidebarStore } from "@/store";
+import { useSidebarStore } from "@/store";
 import { mainWorkbenchStyles } from "@/styles";
 import { NavigationDock } from "./dock";
 import { ModuleStage } from "./stage";
@@ -13,12 +13,11 @@ import { ModuleStage } from "./stage";
  */
 export function MainWorkbench(): JSX.Element {
   const side = useSidebarStore((state) => state.side);
-  const activeNavId = useNavigationStore((state) => state.activeNavId);
 
   return (
     <div {...props(mainWorkbenchStyles.root, side === "right" && mainWorkbenchStyles.mirrored)}>
       <NavigationDock />
-      <ModuleStage activeId={activeNavId} />
+      <ModuleStage />
     </div>
   );
 }

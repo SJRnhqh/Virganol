@@ -18,6 +18,8 @@
 
 ## Completed
 
+- [x] Move the active navigation subscription into `ModuleStage`, leaving
+      `MainWorkbench` responsible only for dock and stage composition.
 - [x] Complete the first-pass Dock component structure by localizing the active
       mark's docking-side subscription, renaming it to `DockMark`, and moving
       its presentation into `dockMarkStyles`.
