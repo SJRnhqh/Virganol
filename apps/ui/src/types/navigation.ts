@@ -11,11 +11,6 @@ export interface NavItemConfig {
    * 导航项标识。
    */
   id: NavId;
-  /** Display label.
-   *
-   * 显示名。
-   */
-  label: string;
   /** Full name shown in the tooltip.
    *
    * Tooltip 中显示的完整名。

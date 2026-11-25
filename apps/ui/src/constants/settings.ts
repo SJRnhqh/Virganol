@@ -40,12 +40,12 @@ const STATIC_TABS: SettingsTabItem[] = [
 // 从 NAV_ITEMS 中提取信息，自动生成 Spirit, Script, Comb 等设置入口
 const MODULE_TABS: SettingsTabItem[] = NAV_ITEMS.map((item) => ({
   id: item.id,
-  label: item.label, // 复用导航栏的短名称 (e.g., "Spirit")
+  label: item.id, // 暂用模块 ID，后续统一处理展示名称
   icon: item.icon, // 复用导航栏的图标
   // 根据 ID 决定面板类型
   panelType: item.id === "scispirit" ? "spirit" : "comingSoon",
   // ComingSoon 面板的显示名称
-  panelDisplayName: item.label,
+  panelDisplayName: item.id,
 }));
 
 // 3. 合并导出（侧边栏渲染数据源）

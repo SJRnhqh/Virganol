@@ -25,9 +25,9 @@ export function DockItem({
   mouseY,
   onSelect,
   side,
-}: DockItemProps): JSX.Element {
+}: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   const ref = useRef<HTMLButtonElement>(null);
-  const { icon: Icon, id, label } = item;
+  const { icon: Icon, id } = item;
 
   const distance = useTransform(mouseY, (value) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
@@ -43,7 +43,7 @@ export function DockItem({
   const handleClick = () => onSelect(id);
 
   return (
-    <button {...props(dockItemStyles.root)} aria-label={label} onClick={handleClick} ref={ref}>
+    <button {...props(dockItemStyles.root)} onClick={handleClick} ref={ref}>
       {isActive && <NavIndicator side={side} />}
 
       <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>

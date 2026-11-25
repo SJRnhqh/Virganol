@@ -62,7 +62,7 @@ function renderContent(activeId: string) {
         <DevelopingView
           icon={config?.icon || Rocket}
           key={activeId}
-          title={config?.label || "Unknown Deck"}
+          title={activeId}
         />
       );
     }

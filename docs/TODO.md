@@ -10,13 +10,15 @@
 
 ## Planned
 
-- [ ] Review `ModuleStage` internals and its content composition separately.
-- [ ] Review the remaining `DockItem` motion and style tokens marked TBD.
+- [ ] Review `ModuleStage` internals, including placeholder display names.
+- [ ] Review `DockItem` JSX composition before extracting its motion logic.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Remove the shared navigation `label` field and its DockItem usage, using
+      module IDs as temporary display names in settings and placeholder views.
 - [x] Align the navigation dock style export and bilingual comments with the
       `NavigationDock` component name, and align the dock item style comments
       with its navigation-item responsibility, preserving all style behavior.
@@ -35,7 +37,7 @@
 - [x] Align the side switch button and icon descriptions with navigation dock
       terminology while preserving component names and behavior.
 - [x] Refine `DockItem` to consume navigation item configuration with a typed
-      selection callback, accessible label, and StyleX styles.
+      selection callback and StyleX styles.
 - [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
       navigation container, preserving all open/close animation behavior.
 - [x] Review the sidebar boundaries in `MainLayout` and move navigation
