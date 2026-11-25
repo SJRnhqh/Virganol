@@ -1,7 +1,6 @@
 // apps/ui/src/layouts/MainLayout.tsx
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { useNavigationStore, useSidebarStore } from "@/store";
 import { useKeyboardShortcuts } from "@/hooks";
@@ -14,9 +13,7 @@ import { MainStage, SettingsModal, Sidebar, WindowHeader } from "@/components";
  */
 export function MainLayout(): JSX.Element {
   const side = useSidebarStore((state) => state.side);
-  const { activeNavId, setActiveNavId } = useNavigationStore(
-    useShallow(({ activeNavId, setActiveNavId }) => ({ activeNavId, setActiveNavId }))
-  );
+  const activeNavId = useNavigationStore((state) => state.activeNavId);
 
   useKeyboardShortcuts();
 
@@ -30,7 +27,7 @@ export function MainLayout(): JSX.Element {
           side === "right" && mainLayoutStyles.workspaceMirrored
         )}
       >
-        <Sidebar activeNavId={activeNavId} setActiveNavId={setActiveNavId} />
+        <Sidebar />
 
         <MainStage activeId={activeNavId} />
       </div>

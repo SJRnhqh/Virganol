@@ -1,47 +1,53 @@
 // apps/ui/src/components/workbench/Sidebar/Sidebar.tsx
+import { props } from "@stylexjs/stylex";
 import { useMotionValue } from "framer-motion";
-import { memo } from "react";
+import type { JSX, MouseEvent } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import type { SidebarProps } from "@/types";
 import { NAV_ITEMS } from "@/constants";
-import { cn } from "@/lib";
-import { useSidebarStyles } from "@/hooks";
+import { useNavigationStore, useSidebarStore } from "@/store";
+import { sidebarStyles } from "@/styles";
 import { DockItem } from "./DockItem";
 
-export const Sidebar = memo(({ activeNavId, setActiveNavId }: SidebarProps) => {
+/** Navigation sidebar of the workbench.
+ *
+ * 工作台的导航侧栏。
+ */
+export function Sidebar(): JSX.Element {
+  const { isOpen, side } = useSidebarStore(
+    useShallow(({ isOpen, side }) => ({ isOpen, side }))
+  );
+  const { activeNavId, setActiveNavId } = useNavigationStore(
+    useShallow(({ activeNavId, setActiveNavId }) => ({ activeNavId, setActiveNavId }))
+  );
+
   const mouseY = useMotionValue(Infinity);
 
-  // ✨ 使用 Hook 获取样式逻辑，不再直接调用 useSidebarStore
-  // 这里解构出的变量全是语义化的，没有复杂的 ternary operator (? :)
-  const { isOpen, side, dockAnimationClass, dockBorderClass } = useSidebarStyles();
+  const resetMouseY = () => mouseY.set(Infinity);
+  const trackMouseY = (event: MouseEvent<HTMLElement>) => mouseY.set(event.pageY);
 
   return (
     <aside
-      className={cn(
-        "relative h-full z-40 shrink-0 flex transition-[width] duration-500 ease-in-out",
-        "w-18 data-[state=closed]:w-0",
-        // 🚀 核心：展开时允许溢出显示 Tooltip，收起时隐藏
-        isOpen ? "overflow-visible" : "overflow-hidden",
-        side === "left" ? "justify-end" : "justify-start"
+      {...props(
+        sidebarStyles.root,
+        isOpen ? sidebarStyles.rootOpen : sidebarStyles.rootClosed,
+        side === "left" ? sidebarStyles.dockRight : sidebarStyles.dockLeft
       )}
-      data-state={isOpen ? "open" : "closed"}
-      onMouseLeave={() => mouseY.set(Infinity)}
-      onMouseMove={(e) => mouseY.set(e.pageY)}
+      onMouseLeave={resetMouseY}
+      onMouseMove={trackMouseY}
     >
       <div
-        className={cn(
-          "w-18 h-full flex flex-col items-center justify-center shrink-0",
-          "transition-all ease-in-out transform-gpu will-change-transform",
-          // ✨ 这里直接使用 Hook 计算好的动画类，非常干净
-          dockAnimationClass
+        {...props(
+          sidebarStyles.dock,
+          isOpen ? sidebarStyles.dockOpen : sidebarStyles.dockClosed,
+          !isOpen &&
+            (side === "left" ? sidebarStyles.dockClosedLeft : sidebarStyles.dockClosedRight)
         )}
       >
         <nav
-          className={cn(
-            "relative flex flex-col items-center gap-5 py-8 px-3 w-full",
-            "bg-sidebar-bg shadow-2xl shadow-charcoal-fade",
-            // ✨ 这里直接使用 Hook 计算好的边框类
-            dockBorderClass
+          {...props(
+            sidebarStyles.navigation,
+            side === "left" ? sidebarStyles.navigationLeft : sidebarStyles.navigationRight
           )}
         >
           {NAV_ITEMS.map((item) => (
@@ -58,6 +64,4 @@ export const Sidebar = memo(({ activeNavId, setActiveNavId }: SidebarProps) => {
       </div>
     </aside>
   );
-});
-
-Sidebar.displayName = "Sidebar";
+}
