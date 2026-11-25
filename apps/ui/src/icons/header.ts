@@ -8,7 +8,7 @@ import { RestoreWindow } from "./RestoreWindow";
 
 /** Side switch button icon of the application.
  *
- * 应用的侧栏换边按钮图标。
+ * 应用的导航坞换边按钮图标。
  */
 export const sideSwitchButtonIcon = createElement(ArrowLeftRight, props(headerSharedStyles.icon));
 

@@ -8,7 +8,7 @@ import { sideSwitchButtonIcon } from "@/icons";
 
 /** Side switch button of the application.
  *
- * 应用的侧栏换边按钮。
+ * 应用的导航坞换边按钮。
  */
 export function SideSwitchButton(): JSX.Element {
   const handleSwitch = useSidebarStore((state) => state.toggleSide);

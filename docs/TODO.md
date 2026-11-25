@@ -17,6 +17,8 @@
 
 ## Completed
 
+- [x] Align the side switch button and icon descriptions with navigation dock
+      terminology while preserving component names and behavior.
 - [x] Refine `DockItem` to consume navigation item configuration with a typed
       selection callback, accessible label, and StyleX styles.
 - [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
