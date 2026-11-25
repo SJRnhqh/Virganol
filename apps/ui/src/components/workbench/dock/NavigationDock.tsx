@@ -1,4 +1,4 @@
-// apps/ui/src/components/workbench/Sidebar/Sidebar.tsx
+// apps/ui/src/components/workbench/dock/NavigationDock.tsx
 import { props } from "@stylexjs/stylex";
 import { useMotionValue } from "framer-motion";
 import type { JSX, MouseEvent } from "react";
@@ -9,11 +9,11 @@ import { useNavigationStore, useSidebarStore } from "@/store";
 import { sidebarStyles } from "@/styles";
 import { DockItem } from "./DockItem";
 
-/** Navigation sidebar of the workbench.
+/** Navigation dock of the workbench.
  *
- * 工作台的导航侧栏。
+ * 工作台的导航坞。
  */
-export function Sidebar(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
+export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   const { isOpen, side } = useSidebarStore(
     useShallow(({ isOpen, side }) => ({ isOpen, side }))
   );

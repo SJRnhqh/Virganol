@@ -6,17 +6,22 @@
 
 ## Current
 
-- [ ] Review the sidebar and dock naming direction before renaming the container.
+- [ ] Refine `NavIndicator` behavior, props, and styles.
 
 ## Planned
 
-- [ ] Refine `NavIndicator` behavior, props, and styles.
+- [ ] Consider renaming `MainStage` to match the `MainWorkbench` vocabulary.
 - [ ] Review the remaining `DockItem` motion and style tokens marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Migrate the sidebar container to `workbench/dock/NavigationDock` and add
+      `MainWorkbench` as the only public export of the workbench directory, so
+      `MainLayout` only assembles header, workbench, and settings.
+- [x] Tighten the ESLint boundary so `layouts` can no longer import from the
+      store directly.
 - [x] Rename the sidebar toggle button, icon, and styles to their Dock
       counterparts and update `WindowHeader` without changing behavior.
 - [x] Align the side switch button and icon descriptions with navigation dock

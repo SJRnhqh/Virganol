@@ -150,7 +150,7 @@ const dependencyAllows = {
   hooks: ["types", "constants", "store"],
   icons: ["styles"],
   components: ["types", "constants", "lib", "store", "hooks", "styles", "icons", "features"],
-  layouts: ["lib", "store", "hooks", "components", "styles"],
+  layouts: ["lib", "hooks", "components", "styles"],
   app: ["features", "layouts", "styles"],
 };
 

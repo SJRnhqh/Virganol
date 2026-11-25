@@ -1,4 +1,4 @@
-// apps/ui/src/components/workbench/Sidebar/DockItem.tsx
+// apps/ui/src/components/workbench/dock/DockItem.tsx
 import { props } from "@stylexjs/stylex";
 import { motion, type MotionValue, useSpring, useTransform } from "framer-motion";
 import { type JSX, useRef } from "react";
