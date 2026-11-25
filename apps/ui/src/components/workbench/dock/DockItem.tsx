@@ -1,40 +1,30 @@
 // apps/ui/src/components/workbench/dock/DockItem.tsx
 import { props } from "@stylexjs/stylex";
-import { motion, type MotionValue, useSpring, useTransform } from "framer-motion";
-import { type JSX, useRef } from "react";
+import { motion, type MotionValue } from "framer-motion";
+import type { JSX } from "react";
 
-import type { NavItemConfig, SidebarState } from "@/types";
-import { useNavigationStore } from "@/store";
+import type { NavItemConfig } from "@/types";
+import { useNavigationStore, useSidebarStore } from "@/store";
+import { useDockMotion } from "@/hooks";
 import { dockItemStyles } from "@/styles";
 import { NavIndicator } from "./NavIndicator";
 
 interface DockItemProps {
   item: NavItemConfig;
   mouseY: MotionValue<number>;
-  side: SidebarState["side"];
 }
 
 /** Navigation item of the workbench.
  *
  * 工作台的导航项。
  */
-export function DockItem({ item, mouseY, side }: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
+export function DockItem({ item, mouseY }: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   const activeNavId = useNavigationStore((state) => state.activeNavId);
+  const side = useSidebarStore((state) => state.side);
   const isActive = activeNavId === item.id;
 
-  const ref = useRef<HTMLButtonElement>(null);
+  const { ref, x, scale } = useDockMotion(mouseY);
   const { icon: Icon, id } = item;
-
-  const distance = useTransform(mouseY, (value) => {
-    const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
-    return value - bounds.y - bounds.height / 2;
-  });
-  const xOffset = side === "left" ? 16 : -16;
-  const xSync = useTransform(distance, [-80, 0, 80], [0, xOffset, 0]);
-  const scaleSync = useTransform(distance, [-80, 0, 80], [1, 1.15, 1]);
-  const springConfig = { stiffness: 800, damping: 35, mass: 0.1 };
-  const x = useSpring(xSync, springConfig);
-  const scale = useSpring(scaleSync, springConfig);
 
   const handleActivate = () => {
     useNavigationStore.getState().setActiveNavId(id);

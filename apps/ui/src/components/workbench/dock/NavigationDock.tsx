@@ -52,7 +52,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
           )}
         >
           {NAV_ITEMS.map((item) => (
-            <DockItem item={item} key={item.id} mouseY={mouseY} side={side} />
+            <DockItem item={item} key={item.id} mouseY={mouseY} />
           ))}
         </nav>
       </div>

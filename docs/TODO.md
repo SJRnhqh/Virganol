@@ -11,12 +11,14 @@
 ## Planned
 
 - [ ] Review `ModuleStage` internals, including placeholder display names.
-- [ ] Review `DockItem` JSX composition before extracting its motion logic.
+- [ ] Review `DockItem` JSX composition and the remaining motion details.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Extract navigation item motion into `hooks/motion/useDockMotion`, with
+      internal docking-side subscription and concise bilingual documentation.
 - [x] Restore the navigation dock's full-height animation wrapper and
       content-sized capsule to correct vertical alignment and toggle motion.
 - [x] Move active navigation state and activation handling into `DockItem`, so
