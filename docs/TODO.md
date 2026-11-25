@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review and refine the remaining sidebar content and JSX.
+- [ ] Review the remaining sidebar content and navigation item composition.
 
 ## Planned
 
@@ -16,6 +16,8 @@
 
 ## Completed
 
+- [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
+      navigation container, preserving all open/close animation behavior.
 - [x] Review the sidebar boundaries in `MainLayout` and move navigation
       subscriptions into `Sidebar` while keeping `MainStage` unchanged.
 - [x] Migrate `Sidebar` styles to `sidebarStyles` in `styles/workbench.ts`,

@@ -31,37 +31,33 @@ export function Sidebar(): JSX.Element {
       {...props(
         sidebarStyles.root,
         isOpen ? sidebarStyles.rootOpen : sidebarStyles.rootClosed,
-        side === "left" ? sidebarStyles.dockRight : sidebarStyles.dockLeft
+        side === "left" ? sidebarStyles.alignRight : sidebarStyles.alignLeft
       )}
       onMouseLeave={resetMouseY}
       onMouseMove={trackMouseY}
     >
-      <div
+      <nav
         {...props(
-          sidebarStyles.dock,
-          isOpen ? sidebarStyles.dockOpen : sidebarStyles.dockClosed,
+          sidebarStyles.navigation,
+          side === "left" ? sidebarStyles.navigationLeft : sidebarStyles.navigationRight,
+          isOpen ? sidebarStyles.navigationOpen : sidebarStyles.navigationClosed,
           !isOpen &&
-            (side === "left" ? sidebarStyles.dockClosedLeft : sidebarStyles.dockClosedRight)
+            (side === "left"
+              ? sidebarStyles.navigationClosedLeft
+              : sidebarStyles.navigationClosedRight)
         )}
       >
-        <nav
-          {...props(
-            sidebarStyles.navigation,
-            side === "left" ? sidebarStyles.navigationLeft : sidebarStyles.navigationRight
-          )}
-        >
-          {NAV_ITEMS.map((item) => (
-            <DockItem
-              icon={item.icon}
-              isActive={activeNavId === item.id}
-              key={item.id}
-              mouseY={mouseY}
-              onClick={() => setActiveNavId(item.id)}
-              side={side}
-            />
-          ))}
-        </nav>
-      </div>
+        {NAV_ITEMS.map((item) => (
+          <DockItem
+            icon={item.icon}
+            isActive={activeNavId === item.id}
+            key={item.id}
+            mouseY={mouseY}
+            onClick={() => setActiveNavId(item.id)}
+            side={side}
+          />
+        ))}
+      </nav>
     </aside>
   );
 }

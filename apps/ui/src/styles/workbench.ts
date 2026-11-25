@@ -24,43 +24,11 @@ export const sidebarStyles = create({
   rootOpen: {
     overflow: "visible",
   },
-  dock: {
-    alignItems: "center",
-    display: "flex",
-    flexDirection: "column",
-    flexShrink: 0,
-    justifyContent: "center",
-    transform: "translateZ(0)",
-    transitionProperty: "all",
-    transitionTimingFunction: "ease-in-out",
-    willChange: "transform",
-    height: "100%",
-    width: "4.5rem",
-  },
-  dockLeft: {
+  alignLeft: {
     justifyContent: "flex-start",
   },
-  dockRight: {
+  alignRight: {
     justifyContent: "flex-end",
-  },
-  dockOpen: {
-    opacity: 1,
-    transform: "translateX(0)",
-    transitionDelay: "0.2s",
-    transitionDuration: "0.5s",
-    transitionTimingFunction: "ease-out",
-  },
-  dockClosed: {
-    opacity: 0,
-    transitionDelay: "0s",
-    transitionDuration: "0.2s",
-    transitionTimingFunction: "ease-in",
-  },
-  dockClosedLeft: {
-    transform: "translateX(-2.5rem)",
-  },
-  dockClosedRight: {
-    transform: "translateX(2.5rem)",
   },
   navigation: {
     borderColor: "var(--sidebar-border)",
@@ -72,7 +40,14 @@ export const sidebarStyles = create({
     backgroundColor: "var(--sidebar-bg)",
     display: "flex",
     flexDirection: "column",
+    flexShrink: 0,
+    justifyContent: "center",
     position: "relative",
+    transform: "translateZ(0)",
+    transitionProperty: "all",
+    transitionTimingFunction: "ease-in-out",
+    willChange: "transform",
+    height: "100%",
     width: "100%",
   },
   navigationLeft: {
@@ -94,5 +69,24 @@ export const sidebarStyles = create({
     borderTopLeftRadius: '1.5rem',
     borderTopRightRadius: '0',
     borderTopWidth: '1px',
+  },
+  navigationOpen: {
+    opacity: 1,
+    transform: "translateX(0)",
+    transitionDelay: "0.2s",
+    transitionDuration: "0.5s",
+    transitionTimingFunction: "ease-out",
+  },
+  navigationClosed: {
+    opacity: 0,
+    transitionDelay: "0s",
+    transitionDuration: "0.2s",
+    transitionTimingFunction: "ease-in",
+  },
+  navigationClosedLeft: {
+    transform: "translateX(-2.5rem)",
+  },
+  navigationClosedRight: {
+    transform: "translateX(2.5rem)",
   },
 });
