@@ -1,4 +1,4 @@
-// apps/ui/src/components/workbench/MainStage/MainStage.tsx
+// apps/ui/src/components/workbench/stage/ModuleStage.tsx
 import { AnimatePresence, motion } from "framer-motion";
 import { Construction, Rocket } from "lucide-react";
 
@@ -6,11 +6,11 @@ import { NAV_ITEMS } from "@/constants";
 import { BotDashboard } from "@/features";
 import { DevelopingView } from "./DevelopingView";
 
-/** Hosts the active feature workspace with a shutter-style deck transition.
+/** Module workspace of the workbench.
  *
- * 承载当前功能工作区，并以快门式转场切换工位。
+ * 工作台的模块工作区。
  */
-export function MainStage({ activeId }: MainStageProps) {
+export function ModuleStage({ activeId }: ModuleStageProps) {
   return (
     <main className="flex-1 h-full bg-main-bg isolate relative min-w-0">
       <AnimatePresence mode="wait">
@@ -29,11 +29,7 @@ export function MainStage({ activeId }: MainStageProps) {
   );
 }
 
-/** Props for the main stage.
- *
- * 主舞台的属性。
- */
-interface MainStageProps {
+interface ModuleStageProps {
   /**
    * Id of the active navigation item.
    *

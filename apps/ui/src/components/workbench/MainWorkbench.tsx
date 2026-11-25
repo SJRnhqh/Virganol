@@ -5,7 +5,7 @@ import type { JSX } from "react";
 import { useNavigationStore, useSidebarStore } from "@/store";
 import { mainWorkbenchStyles } from "@/styles";
 import { NavigationDock } from "./dock";
-import { MainStage } from "./MainStage";
+import { ModuleStage } from "./stage";
 
 /** Main workbench of the application.
  *
@@ -18,7 +18,7 @@ export function MainWorkbench(): JSX.Element {
   return (
     <div {...props(mainWorkbenchStyles.root, side === "right" && mainWorkbenchStyles.mirrored)}>
       <NavigationDock />
-      <MainStage activeId={activeNavId} />
+      <ModuleStage activeId={activeNavId} />
     </div>
   );
 }

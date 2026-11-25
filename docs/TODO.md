@@ -10,13 +10,15 @@
 
 ## Planned
 
-- [ ] Consider renaming `MainStage` to match the `MainWorkbench` vocabulary.
+- [ ] Review `ModuleStage` internals and its content composition separately.
 - [ ] Review the remaining `DockItem` motion and style tokens marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Rename `MainStage` to `ModuleStage` under `workbench/stage` to pair with
+      `NavigationDock`, reserving workspace terminology for project-level scope.
 - [x] Move the workbench layout styles into `mainWorkbenchStyles` at the top of
       `styles/workbench.ts`, and whitelist `workbench/index.ts` and
       `MainWorkbench.tsx` in both oxfmt and the refined ESLint scope.
