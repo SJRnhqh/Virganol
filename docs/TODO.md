@@ -17,6 +17,8 @@
 
 ## Completed
 
+- [x] Move active navigation state and activation handling into `DockItem`, so
+      `NavigationDock` only composes items without forwarding navigation props.
 - [x] Remove the shared navigation `label` field and its DockItem usage, using
       module IDs as temporary display names in settings and placeholder views.
 - [x] Align the navigation dock style export and bilingual comments with the
@@ -36,8 +38,8 @@
       counterparts and update `WindowHeader` without changing behavior.
 - [x] Align the side switch button and icon descriptions with navigation dock
       terminology while preserving component names and behavior.
-- [x] Refine `DockItem` to consume navigation item configuration with a typed
-      selection callback and StyleX styles.
+- [x] Refine `DockItem` to consume navigation item configuration and StyleX
+      styles without forwarding a selection callback.
 - [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
       navigation container, preserving all open/close animation behavior.
 - [x] Review the sidebar boundaries in `MainLayout` and move navigation

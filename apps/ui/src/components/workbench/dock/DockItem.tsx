@@ -3,15 +3,14 @@ import { props } from "@stylexjs/stylex";
 import { motion, type MotionValue, useSpring, useTransform } from "framer-motion";
 import { type JSX, useRef } from "react";
 
-import type { NavId, NavItemConfig, SidebarState } from "@/types";
+import type { NavItemConfig, SidebarState } from "@/types";
+import { useNavigationStore } from "@/store";
 import { dockItemStyles } from "@/styles";
 import { NavIndicator } from "./NavIndicator";
 
 interface DockItemProps {
   item: NavItemConfig;
-  isActive: boolean;
   mouseY: MotionValue<number>;
-  onSelect: (id: NavId) => void;
   side: SidebarState["side"];
 }
 
@@ -19,13 +18,10 @@ interface DockItemProps {
  *
  * 工作台的导航项。
  */
-export function DockItem({
-  item,
-  isActive,
-  mouseY,
-  onSelect,
-  side,
-}: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
+export function DockItem({ item, mouseY, side }: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
+  const activeNavId = useNavigationStore((state) => state.activeNavId);
+  const isActive = activeNavId === item.id;
+
   const ref = useRef<HTMLButtonElement>(null);
   const { icon: Icon, id } = item;
 
@@ -40,10 +36,12 @@ export function DockItem({
   const x = useSpring(xSync, springConfig);
   const scale = useSpring(scaleSync, springConfig);
 
-  const handleClick = () => onSelect(id);
+  const handleActivate = () => {
+    useNavigationStore.getState().setActiveNavId(id);
+  };
 
   return (
-    <button {...props(dockItemStyles.root)} onClick={handleClick} ref={ref}>
+    <button {...props(dockItemStyles.root)} onClick={handleActivate} ref={ref}>
       {isActive && <NavIndicator side={side} />}
 
       <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>

@@ -5,7 +5,7 @@ import type { JSX, MouseEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { NAV_ITEMS } from "@/constants";
-import { useNavigationStore, useSidebarStore } from "@/store";
+import { useSidebarStore } from "@/store";
 import { navigationDockStyles } from "@/styles";
 import { DockItem } from "./DockItem";
 
@@ -16,9 +16,6 @@ import { DockItem } from "./DockItem";
 export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   const { isOpen, side } = useSidebarStore(
     useShallow(({ isOpen, side }) => ({ isOpen, side }))
-  );
-  const { activeNavId, setActiveNavId } = useNavigationStore(
-    useShallow(({ activeNavId, setActiveNavId }) => ({ activeNavId, setActiveNavId }))
   );
 
   const mouseY = useMotionValue(Infinity);
@@ -48,14 +45,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
         )}
       >
         {NAV_ITEMS.map((item) => (
-          <DockItem
-            isActive={activeNavId === item.id}
-            item={item}
-            key={item.id}
-            mouseY={mouseY}
-            onSelect={setActiveNavId}
-            side={side}
-          />
+          <DockItem item={item} key={item.id} mouseY={mouseY} side={side} />
         ))}
       </nav>
     </aside>
