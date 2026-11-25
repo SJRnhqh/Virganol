@@ -13,7 +13,7 @@ import { DockItem } from "./DockItem";
  *
  * 工作台的导航侧栏。
  */
-export function Sidebar(): JSX.Element {
+export function Sidebar(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
   const { isOpen, side } = useSidebarStore(
     useShallow(({ isOpen, side }) => ({ isOpen, side }))
   );
@@ -49,11 +49,11 @@ export function Sidebar(): JSX.Element {
       >
         {NAV_ITEMS.map((item) => (
           <DockItem
-            icon={item.icon}
             isActive={activeNavId === item.id}
+            item={item}
             key={item.id}
             mouseY={mouseY}
-            onClick={() => setActiveNavId(item.id)}
+            onSelect={setActiveNavId}
             side={side}
           />
         ))}

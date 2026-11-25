@@ -6,16 +6,19 @@
 
 ## Current
 
-- [ ] Review the remaining sidebar content and navigation item composition.
+- [ ] Review the sidebar and dock naming direction before renaming the container.
 
 ## Planned
 
-- [ ] Refine `DockItem` and `NavIndicator` behavior, props, and styles.
+- [ ] Refine `NavIndicator` behavior, props, and styles.
+- [ ] Review the remaining `DockItem` motion and style tokens marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Refine `DockItem` to consume navigation item configuration with a typed
+      selection callback, accessible label, and StyleX styles.
 - [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
       navigation container, preserving all open/close animation behavior.
 - [x] Review the sidebar boundaries in `MainLayout` and move navigation

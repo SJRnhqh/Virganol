@@ -5,7 +5,7 @@ import { create } from "@stylexjs/stylex";
  *
  * 工作台的导航侧栏样式。
  */
-export const sidebarStyles = create({
+export const sidebarStyles = create({ // TBD
   root: {
     display: "flex",
     flexShrink: 0,
@@ -88,5 +88,64 @@ export const sidebarStyles = create({
   },
   navigationClosedRight: {
     transform: "translateX(2.5rem)",
+  },
+});
+
+/** Dock navigation item styles of the workbench.
+ *
+ * 工作台的 Dock 导航项样式。
+ */
+export const dockItemStyles = create({ // TBD
+  root: {
+    padding: 0,
+    borderWidth: 0,
+    outline: "none",
+    alignItems: "center",
+    backgroundColor: "transparent",
+    cursor: "pointer",
+    display: "flex",
+    justifyContent: "center",
+    position: "relative",
+    height: "2.75rem",
+    width: "100%",
+  },
+  motion: {
+    alignItems: "center",
+    display: "flex",
+    justifyContent: "center",
+    position: "relative",
+    height: "2.75rem",
+    width: "2.75rem",
+  },
+  icon: {
+    borderRadius: "1rem",
+    alignItems: "center",
+    display: "flex",
+    justifyContent: "center",
+    transitionDuration: "0.2s",
+    transitionProperty: "color, background-color",
+    transitionTimingFunction: "ease-in-out",
+    height: "2.75rem",
+    width: "2.75rem",
+  },
+  iconActive: {
+    backgroundColor: "var(--sidebar-active-bg)",
+    color: "var(--sidebar-active-fg)",
+  },
+  iconInactive: {
+    backgroundColor: {
+      default: "transparent",
+      ":hover": {
+        default: null,
+        "@media (hover: hover)": "var(--color-parchment-fade)",
+      },
+    },
+    color: {
+      default: "color-mix(in srgb, var(--sidebar-fg), transparent 50%)",
+      ":hover": {
+        default: null,
+        "@media (hover: hover)": "var(--sidebar-fg)",
+      },
+    },
   },
 });

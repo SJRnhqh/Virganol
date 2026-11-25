@@ -1,57 +1,56 @@
 // apps/ui/src/components/workbench/Sidebar/DockItem.tsx
+import { props } from "@stylexjs/stylex";
 import { motion, type MotionValue, useSpring, useTransform } from "framer-motion";
-import type { LucideIcon } from "lucide-react";
-import { useRef } from "react";
+import { type JSX, useRef } from "react";
 
-import { cn } from "@/lib";
+import type { NavId, NavItemConfig, SidebarState } from "@/types";
+import { dockItemStyles } from "@/styles";
 import { NavIndicator } from "./NavIndicator";
 
 interface DockItemProps {
-  mouseY: MotionValue;
-  icon: LucideIcon;
+  item: NavItemConfig;
   isActive: boolean;
-  onClick: () => void;
-  side: "left" | "right";
+  mouseY: MotionValue<number>;
+  onSelect: (id: NavId) => void;
+  side: SidebarState["side"];
 }
 
-export function DockItem({ mouseY, icon: Icon, isActive, onClick, side }: DockItemProps) {
+/** Navigation item of the workbench.
+ *
+ * 工作台的导航项。
+ */
+export function DockItem({
+  item,
+  isActive,
+  mouseY,
+  onSelect,
+  side,
+}: DockItemProps): JSX.Element {
   const ref = useRef<HTMLButtonElement>(null);
+  const { icon: Icon, id, label } = item;
 
-  // 1. 物理反馈计算 (严格保留你的原始参数)
-  const distance = useTransform(mouseY, (val) => {
+  const distance = useTransform(mouseY, (value) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
-    return val - bounds.y - bounds.height / 2;
+    return value - bounds.y - bounds.height / 2;
   });
-
-  // 🟢 镜像逻辑 1：位移方向 (严格保留)
   const xOffset = side === "left" ? 16 : -16;
   const xSync = useTransform(distance, [-80, 0, 80], [0, xOffset, 0]);
   const scaleSync = useTransform(distance, [-80, 0, 80], [1, 1.15, 1]);
-
   const springConfig = { stiffness: 800, damping: 35, mass: 0.1 };
   const x = useSpring(xSync, springConfig);
   const scale = useSpring(scaleSync, springConfig);
 
+  const handleClick = () => onSelect(id);
+
   return (
-    <button
-      className="group relative flex items-center justify-center w-full h-11 outline-none cursor-pointer bg-transparent border-none p-0"
-      onClick={onClick}
-      ref={ref}
-    >
-      {/* 🟢 镜像逻辑 2：侧边激活指示器 (严格保留) */}
+    <button {...props(dockItemStyles.root)} aria-label={label} onClick={handleClick} ref={ref}>
       {isActive && <NavIndicator side={side} />}
 
-      {/* 🚀 物理位移容器 + 镜像悬浮标集成 */}
-      <motion.div
-        className="relative w-11 h-11 flex items-center justify-center"
-        style={{ x, scale }}
-      >
+      <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>
         <div
-          className={cn(
-            "flex items-center justify-center w-11 h-11 rounded-2xl transition-colors duration-200",
-            isActive
-              ? "bg-sidebar-active-bg text-sidebar-active-fg shadow-lg"
-              : "bg-transparent text-sidebar-fg/50 group-hover:bg-parchment-fade group-hover:text-sidebar-fg"
+          {...props(
+            dockItemStyles.icon,
+            isActive ? dockItemStyles.iconActive : dockItemStyles.iconInactive
           )}
         >
           <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
