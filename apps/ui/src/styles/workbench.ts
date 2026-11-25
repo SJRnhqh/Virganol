@@ -169,3 +169,28 @@ export const dockItemStyles = create({ // TBD
     },
   },
 });
+
+/** Navigation mark styles of the workbench.
+ *
+ * 工作台的导航标记样式。
+ */
+export const dockMarkStyles = create({
+  root: {
+    backgroundColor: "var(--sidebar-active-bg)",
+    boxShadow: "0 0 10px var(--sidebar-active-bg)",
+    position: "absolute",
+    zIndex: 50,
+    height: "1.75rem",
+    width: "0.25rem",
+  },
+  left: {
+    borderBottomLeftRadius: "9999px",
+    borderTopLeftRadius: "9999px",
+    right: "-0.75rem",
+  },
+  right: {
+    borderBottomRightRadius: "9999px",
+    borderTopRightRadius: "9999px",
+    left: "-0.75rem",
+  },
+});

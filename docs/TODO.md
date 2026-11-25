@@ -6,17 +6,21 @@
 
 ## Current
 
-- [ ] Refine `NavIndicator` behavior, props, and styles.
+- [ ] Polish the Dock component details and interaction behavior.
 
 ## Planned
 
 - [ ] Review `ModuleStage` internals, including placeholder display names.
 - [ ] Review `DockItem` JSX composition and the remaining motion details.
+- [ ] Review `NavigationDock` and `DockMark` details marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Complete the first-pass Dock component structure by localizing the active
+      mark's docking-side subscription, renaming it to `DockMark`, and moving
+      its presentation into `dockMarkStyles`.
 - [x] Extract navigation item motion into `hooks/motion/useDockMotion`, with
       internal docking-side subscription and concise bilingual documentation.
 - [x] Restore the navigation dock's full-height animation wrapper and

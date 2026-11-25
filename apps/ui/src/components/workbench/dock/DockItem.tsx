@@ -4,10 +4,10 @@ import { motion, type MotionValue } from "framer-motion";
 import type { JSX } from "react";
 
 import type { NavItemConfig } from "@/types";
-import { useNavigationStore, useSidebarStore } from "@/store";
+import { useNavigationStore } from "@/store";
 import { useDockMotion } from "@/hooks";
 import { dockItemStyles } from "@/styles";
-import { NavIndicator } from "./NavIndicator";
+import { DockMark } from "./DockMark";
 
 interface DockItemProps {
   item: NavItemConfig;
@@ -20,7 +20,6 @@ interface DockItemProps {
  */
 export function DockItem({ item, mouseY }: DockItemProps): JSX.Element { // TBDï¼šStore/Hooks/JSX/Styles
   const activeNavId = useNavigationStore((state) => state.activeNavId);
-  const side = useSidebarStore((state) => state.side);
   const isActive = activeNavId === item.id;
 
   const { ref, x, scale } = useDockMotion(mouseY);
@@ -32,7 +31,7 @@ export function DockItem({ item, mouseY }: DockItemProps): JSX.Element { // TBDï
 
   return (
     <button {...props(dockItemStyles.root)} onClick={handleActivate} ref={ref}>
-      {isActive && <NavIndicator side={side} />}
+      {isActive && <DockMark />}
 
       <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>
         <div
