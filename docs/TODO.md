@@ -17,6 +17,8 @@
 
 ## Completed
 
+- [x] Restore the navigation dock's full-height animation wrapper and
+      content-sized capsule to correct vertical alignment and toggle motion.
 - [x] Move active navigation state and activation handling into `DockItem`, so
       `NavigationDock` only composes items without forwarding navigation props.
 - [x] Remove the shared navigation `label` field and its DockItem usage, using
@@ -40,8 +42,8 @@
       terminology while preserving component names and behavior.
 - [x] Refine `DockItem` to consume navigation item configuration and StyleX
       styles without forwarding a selection callback.
-- [x] Simplify the `Sidebar` JSX to an `aside` layout container and a `nav`
-      navigation container, preserving all open/close animation behavior.
+- [x] Separate the `Sidebar` JSX into an `aside` layout container, a
+      full-height animation wrapper, and a content-sized navigation capsule.
 - [x] Review the sidebar boundaries in `MainLayout` and move navigation
       subscriptions into `Sidebar` while keeping `MainStage` unchanged.
 - [x] Migrate `Sidebar` styles to `sidebarStyles` in `styles/workbench.ts`,

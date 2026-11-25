@@ -33,21 +33,29 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
       onMouseLeave={resetMouseY}
       onMouseMove={trackMouseY}
     >
-      <nav
+      <div
         {...props(
-          navigationDockStyles.navigation,
-          side === "left" ? navigationDockStyles.navigationLeft : navigationDockStyles.navigationRight,
-          isOpen ? navigationDockStyles.navigationOpen : navigationDockStyles.navigationClosed,
+          navigationDockStyles.dock,
+          isOpen ? navigationDockStyles.dockOpen : navigationDockStyles.dockClosed,
           !isOpen &&
             (side === "left"
-              ? navigationDockStyles.navigationClosedLeft
-              : navigationDockStyles.navigationClosedRight)
+              ? navigationDockStyles.dockClosedLeft
+              : navigationDockStyles.dockClosedRight)
         )}
       >
-        {NAV_ITEMS.map((item) => (
-          <DockItem item={item} key={item.id} mouseY={mouseY} side={side} />
-        ))}
-      </nav>
+        <nav
+          {...props(
+            navigationDockStyles.navigation,
+            side === "left"
+              ? navigationDockStyles.navigationLeft
+              : navigationDockStyles.navigationRight
+          )}
+        >
+          {NAV_ITEMS.map((item) => (
+            <DockItem item={item} key={item.id} mouseY={mouseY} side={side} />
+          ))}
+        </nav>
+      </div>
     </aside>
   );
 }
