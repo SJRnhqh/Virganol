@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { useSettingsStore, useSidebarStore } from "@/store";
+import { useDockStore, useSettingsStore } from "@/store";
 import { handleKeyDown } from "./handleKeyDown";
 
 /** Manages the global keyboard shortcut listener.
@@ -17,7 +17,7 @@ export function useKeyboardShortcuts() {
       close: state.close,
     })),
   );
-  const { toggle, toggleSide } = useSidebarStore(
+  const { toggle, toggleSide } = useDockStore(
     useShallow((state) => ({
       toggle: state.toggle,
       toggleSide: state.toggleSide,

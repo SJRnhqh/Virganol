@@ -2,14 +2,14 @@
 import { type MotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 
 /** Navigation item motion of the workbench.
  *
  * 工作台的导航项动效。
  */
 export function useDockMotion(mouseY: MotionValue<number>) { // TBD
-  const side = useSidebarStore((state) => state.side);
+  const side = useDockStore((state) => state.side);
 
   const ref = useRef<HTMLButtonElement>(null);
 

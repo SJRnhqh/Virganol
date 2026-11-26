@@ -5,7 +5,7 @@ import type { JSX, MouseEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { NAV_ITEMS } from "@/constants";
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { navigationDockStyles } from "@/styles";
 import { DockItem } from "./DockItem";
 
@@ -14,7 +14,7 @@ import { DockItem } from "./DockItem";
  * 工作台的导航坞。
  */
 export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
-  const { isOpen, side } = useSidebarStore(
+  const { isOpen, side } = useDockStore(
     useShallow(({ isOpen, side }) => ({ isOpen, side }))
   );
 

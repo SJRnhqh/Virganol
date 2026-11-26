@@ -3,7 +3,7 @@ import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { dockToggleButtonStyles, headerSharedStyles } from "@/styles";
 import { dockToggleButtonIcon } from "@/icons";
 
@@ -16,7 +16,7 @@ export function DockToggleButton(): JSX.Element {
     isOpen,
     side,
     toggle: handleToggle,
-  } = useSidebarStore(useShallow(({ isOpen, side, toggle }) => ({ isOpen, side, toggle })));
+  } = useDockStore(useShallow(({ isOpen, side, toggle }) => ({ isOpen, side, toggle })));
 
   return (
     <button

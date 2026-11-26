@@ -11,13 +11,13 @@ import { MainWorkbench, SettingsModal, WindowHeader } from "@/components";
  * 应用的外壳布局。
  */
 export function MainLayout(): JSX.Element {
-  useKeyboardShortcuts();
+  useKeyboardShortcuts(); // TBD
 
   return (
     <div {...props(mainLayoutStyles.root)}>
       <WindowHeader />
       <MainWorkbench />
       <SettingsModal />
-    </div>
+    </div> // TBD SettingsModal
   );
 }

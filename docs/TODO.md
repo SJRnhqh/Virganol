@@ -18,6 +18,11 @@
 
 ## Completed
 
+- [x] Rename `SidebarStore` to `DockStore` (`useDockStore`), updating all
+      component and hook references while keeping the `SidebarState` type and
+      `--sidebar-*` CSS variables for later passes.
+- [x] Remove the dead `useSidebarStyles` hook and its barrel export; its
+      Tailwind class responsibilities are fully covered by `navigationDockStyles`.
 - [x] Move the active navigation subscription into `ModuleStage`, leaving
       `MainWorkbench` responsible only for dock and stage composition.
 - [x] Complete the first-pass Dock component structure by localizing the active

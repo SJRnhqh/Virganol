@@ -2,7 +2,7 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { mainWorkbenchStyles } from "@/styles";
 import { NavigationDock } from "./dock";
 import { ModuleStage } from "./stage";
@@ -12,7 +12,7 @@ import { ModuleStage } from "./stage";
  * 应用的主工作台。
  */
 export function MainWorkbench(): JSX.Element {
-  const side = useSidebarStore((state) => state.side);
+  const side = useDockStore((state) => state.side);
 
   return (
     <div {...props(mainWorkbenchStyles.root, side === "right" && mainWorkbenchStyles.mirrored)}>

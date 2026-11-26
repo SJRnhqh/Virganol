@@ -2,7 +2,7 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { headerSharedStyles } from "@/styles";
 import { sideSwitchButtonIcon } from "@/icons";
 
@@ -11,7 +11,7 @@ import { sideSwitchButtonIcon } from "@/icons";
  * 应用的导航坞换边按钮。
  */
 export function SideSwitchButton(): JSX.Element {
-  const handleSwitch = useSidebarStore((state) => state.toggleSide);
+  const handleSwitch = useDockStore((state) => state.toggleSide);
 
   return (
     <button

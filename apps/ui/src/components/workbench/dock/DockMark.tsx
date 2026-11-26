@@ -3,7 +3,7 @@ import { props } from "@stylexjs/stylex";
 import { motion } from "framer-motion";
 import type { JSX } from "react";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { dockMarkStyles } from "@/styles";
 
 /** Navigation mark of the workbench.
@@ -11,7 +11,7 @@ import { dockMarkStyles } from "@/styles";
  * 工作台的导航标记。
  */
 export function DockMark(): JSX.Element { // TBD
-  const side = useSidebarStore((state) => state.side);
+  const side = useDockStore((state) => state.side);
 
   return (
     <motion.div
