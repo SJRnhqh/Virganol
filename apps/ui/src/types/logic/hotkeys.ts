@@ -1,5 +1,5 @@
 // apps/ui/src/types/logic/hotkeys.ts
-import type { SettingsState, SidebarState } from "../state";
+import type { DockState, SettingsState } from "../state";
 
 /** Dependencies of the global shortcut dispatcher.
  *
@@ -7,7 +7,7 @@ import type { SettingsState, SidebarState } from "../state";
  */
 export interface ShortcutDeps {
   settings: SettingsShortcutDeps;
-  sidebar: SidebarShortcutDeps;
+  dock: DockShortcutDeps;
 }
 
 /** Dependencies of the settings shortcut handler.
@@ -19,8 +19,8 @@ export type SettingsShortcutDeps = Pick<
   "isOpen" | "open" | "close"
 >;
 
-/** Dependencies of the sidebar shortcut handler.
+/** Dependencies of the dock shortcut handler.
  *
- * 侧边栏快捷键处理器的依赖。
+ * 导航坞快捷键处理器的依赖。
  */
-export type SidebarShortcutDeps = Pick<SidebarState, "toggle" | "toggleSide">;
+export type DockShortcutDeps = Pick<DockState, "toggle" | "toggleSide">;

@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Rename `SidebarState` to `DockState` and `SidebarShortcutDeps` to
+      `DockShortcutDeps` in the types layer, switching the shortcut dispatcher
+      field to `dock`; hook function names stay untouched for later passes.
 - [x] Rename `SidebarStore` to `DockStore` (`useDockStore`), updating all
       component and hook references while keeping the `SidebarState` type and
       `--sidebar-*` CSS variables for later passes.

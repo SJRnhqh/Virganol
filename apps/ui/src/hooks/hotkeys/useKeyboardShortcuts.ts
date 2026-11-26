@@ -28,7 +28,7 @@ export function useKeyboardShortcuts() {
     const onKeyDown = (event: KeyboardEvent) =>
       handleKeyDown(event, {
         settings: { isOpen, open, close },
-        sidebar: { toggle, toggleSide },
+        dock: { toggle, toggleSide },
       });
 
     window.addEventListener("keydown", onKeyDown);
