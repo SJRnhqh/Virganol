@@ -19,14 +19,14 @@ interface DockItemProps {
  * 工作台的导航项。
  */
 export function DockItem({ item, mouseY }: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
-  const activeNavId = useNavigationStore((state) => state.activeNavId);
-  const isActive = activeNavId === item.id;
+  const activeModuleId = useNavigationStore((state) => state.activeModuleId);
+  const isActive = activeModuleId === item.id;
 
   const { ref, x, scale } = useDockMotion(mouseY);
   const { icon: Icon, id } = item;
 
   const handleActivate = () => {
-    useNavigationStore.getState().setActiveNavId(id);
+    useNavigationStore.getState().setActiveModuleId(id);
   };
 
   return (

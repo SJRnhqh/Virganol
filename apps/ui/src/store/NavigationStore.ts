@@ -9,6 +9,6 @@ import { NAV_ITEMS } from "@/constants";
  * 工作台导航的状态容器。
  */
 export const useNavigationStore = create<NavigationState>((set) => ({
-  activeNavId: NAV_ITEMS[0].id,
-  setActiveNavId: (navId) => set({ activeNavId: navId }),
+  activeModuleId: NAV_ITEMS[0].id,
+  setActiveModuleId: (moduleId) => set({ activeModuleId: moduleId }),
 }));

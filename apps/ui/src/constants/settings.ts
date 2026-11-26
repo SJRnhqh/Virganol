@@ -43,7 +43,7 @@ const MODULE_TABS: SettingsTabItem[] = NAV_ITEMS.map((item) => ({
   label: item.id, // 暂用模块 ID，后续统一处理展示名称
   icon: item.icon, // 复用导航栏的图标
   // 根据 ID 决定面板类型
-  panelType: item.id === "scispirit" ? "spirit" : "comingSoon",
+  panelType: item.id === "spirit" ? "spirit" : "comingSoon",
   // ComingSoon 面板的显示名称
   panelDisplayName: item.id,
 }));

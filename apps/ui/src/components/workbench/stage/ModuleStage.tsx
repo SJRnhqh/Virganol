@@ -13,7 +13,7 @@ import { DevelopingView } from "./DevelopingView";
  * 工作台的模块工作区。
  */
 export function ModuleStage(): JSX.Element {
-  const activeId = useNavigationStore((state) => state.activeNavId);
+  const activeId = useNavigationStore((state) => state.activeModuleId);
 
   return (
     <main className="flex-1 h-full bg-main-bg isolate relative min-w-0">
@@ -39,14 +39,14 @@ export function ModuleStage(): JSX.Element {
  */
 function renderContent(activeId: string) {
   switch (activeId) {
-    case "scispirit":
-      return <BotDashboard key="scispirit" />;
+    case "spirit":
+      return <BotDashboard key="spirit" />;
 
-    case "sciapiary":
+    case "apiary":
       return (
         <DevelopingView
           icon={Construction}
-          key="sciapiary"
+          key="apiary"
           title="SciApiary (Orchestration Hub)"
         />
       );

@@ -14,13 +14,13 @@ import type { NavItemConfig } from "@/types";
 export const NAV_ITEMS: NavItemConfig[] = [
   // --- High Frequency: Interaction & Creation (高频区：交互与创造) ---
   {
-    id: "scispirit", // 建议统一 ID 前缀，方便代码全局搜索
+    id: "spirit",
     fullName: "SciSpirit",
     icon: Bot,
     description: "AI Assistant & Robots",
   },
   {
-    id: "sciscript",
+    id: "script",
     fullName: "SciScript",
     icon: ScrollText,
     description: "Code Editor & Notebook",
@@ -28,13 +28,13 @@ export const NAV_ITEMS: NavItemConfig[] = [
 
   // --- Core Workflow: Production (核心区：生产流水线) ---
   {
-    id: "scicomb",
+    id: "comb",
     fullName: "SciComb",
     icon: Hexagon,
     description: "Data Refinery & Processing Workflow",
   },
   {
-    id: "scimead",
+    id: "mead",
     fullName: "SciMead",
     icon: FlaskConical,
     description: "Model Training & Evaluation Workflow",
@@ -42,14 +42,14 @@ export const NAV_ITEMS: NavItemConfig[] = [
 
   // --- Support: Storage & Infra (支撑区：存储与基建) ---
   {
-    id: "scicellar",
+    id: "cellar",
     fullName: "SciCellar",
     icon: Warehouse,
     description: "Asset Vault & Storage",
   },
 
   {
-    id: "sciapiary",
+    id: "apiary",
     fullName: "SciApiary",
     icon: Network,
     description: "Computing Cluster & Nodes",
@@ -57,7 +57,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
 
   // --- External: Community (外部区：社区) ---
   {
-    id: "scibar",
+    id: "bar",
     fullName: "SciBar",
     icon: Beer,
     description: "Plugin, Dataset, Model, Agent Marketplace",

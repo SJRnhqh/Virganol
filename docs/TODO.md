@@ -18,6 +18,10 @@
 
 ## Completed
 
+- [x] Move the module identifier into `types/common/id.ts` as `ModuleId`
+      (formerly `NavId`), rename the navigation store fields to
+      `activeModuleId`/`setActiveModuleId`, and strip the `sci` prefix from the
+      seven module id values; the navigation mechanism layer keeps its naming.
 - [x] Rename `SidebarState` to `DockState` and `SidebarShortcutDeps` to
       `DockShortcutDeps` in the types layer, switching the shortcut dispatcher
       field to `dock`; hook function names stay untouched for later passes.

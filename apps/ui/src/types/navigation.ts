@@ -1,6 +1,8 @@
 // apps/ui/src/types/navigation.ts
 import type { LucideIcon } from "lucide-react";
 
+import type { ModuleId } from "./common";
+
 /** Presentation config of a workbench navigation item.
  *
  * 工作台导航项的展示配置。
@@ -10,7 +12,7 @@ export interface NavItemConfig {
    *
    * 导航项标识。
    */
-  id: NavId;
+  id: ModuleId;
   /** Full name shown in the tooltip.
    *
    * Tooltip 中显示的完整名。
@@ -35,16 +37,3 @@ export interface NavItemConfig {
    */
   description?: string;
 }
-
-/** Workbench navigation item identifier.
- *
- * 工作台导航项标识。
- */
-export type NavId =
-  | "scispirit"
-  | "sciscript"
-  | "scicomb"
-  | "scimead"
-  | "scicellar"
-  | "sciapiary"
-  | "scibar";
