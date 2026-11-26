@@ -129,14 +129,6 @@ export const dockItemStyles = create({ // TBD
     height: "2.75rem",
     width: "100%",
   },
-  motion: {
-    alignItems: "center",
-    display: "flex",
-    justifyContent: "center",
-    position: "relative",
-    height: "2.75rem",
-    width: "2.75rem",
-  },
   icon: {
     borderRadius: "1rem",
     alignItems: "center",

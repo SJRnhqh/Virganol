@@ -11,13 +11,16 @@
 ## Planned
 
 - [ ] Review `ModuleStage` internals, including placeholder display names.
-- [ ] Review `DockItem` JSX composition and the remaining motion details.
+- [ ] Review the remaining `DockItem` JSX and motion details.
 - [ ] Review `NavigationDock` and `DockMark` details marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Merge the `DockItem` icon wrappers into one `motion.span` so the
+      background and icon translate and scale together. Remove the duplicate
+      wrapper styles and verify matching dimensions and transforms in WKWebView.
 - [x] Replace `NAV_ITEMS`/`NavItemConfig` with a `MODULE_IDS` tuple and a
       `MODULE_ICONS` mapping (`satisfies Record<ModuleId, LucideIcon>`); make
       `DockItem` self-fetch its icon by id, keep settings constants icon-free

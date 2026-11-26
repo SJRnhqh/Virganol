@@ -36,16 +36,15 @@ export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：
     <button {...props(dockItemStyles.root)} onClick={() => handleActivate(id)} ref={ref}>
       {isActive && <DockMark />}
 
-      <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>
-        <div
-          {...props(
-            dockItemStyles.icon,
-            isActive ? dockItemStyles.iconActive : dockItemStyles.iconInactive
-          )}
-        >
-          <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
-        </div>
-      </motion.div>
+      <motion.span
+        {...props(
+          dockItemStyles.icon,
+          isActive ? dockItemStyles.iconActive : dockItemStyles.iconInactive
+        )}
+        style={{ x, scale }}
+      >
+        <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
+      </motion.span>
     </button>
   );
 }
