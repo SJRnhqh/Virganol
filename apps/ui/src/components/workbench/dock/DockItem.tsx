@@ -2,15 +2,17 @@
 import { props } from "@stylexjs/stylex";
 import { motion, type MotionValue } from "framer-motion";
 import type { JSX } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import type { NavItemConfig } from "@/types";
+import type { ModuleId } from "@/types";
 import { useNavigationStore } from "@/store";
 import { useDockMotion } from "@/hooks";
 import { dockItemStyles } from "@/styles";
+import { MODULE_ICONS } from "@/icons";
 import { DockMark } from "./DockMark";
 
 interface DockItemProps {
-  item: NavItemConfig;
+  id: ModuleId;
   mouseY: MotionValue<number>;
 }
 
@@ -18,19 +20,20 @@ interface DockItemProps {
  *
  * 工作台的导航项。
  */
-export function DockItem({ item, mouseY }: DockItemProps): JSX.Element { // TBD：Store/Hooks/JSX/Styles
-  const activeModuleId = useNavigationStore((state) => state.activeModuleId);
-  const isActive = activeModuleId === item.id;
+export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：Hooks/JSX/Styles
+  const { activeModuleId, setActiveModuleId: handleActivate } = useNavigationStore(
+    useShallow((state) => ({
+      activeModuleId: state.activeModuleId,
+      setActiveModuleId: state.setActiveModuleId,
+    }))
+  );
+  const isActive = activeModuleId === id;
 
   const { ref, x, scale } = useDockMotion(mouseY);
-  const { icon: Icon, id } = item;
-
-  const handleActivate = () => {
-    useNavigationStore.getState().setActiveModuleId(id);
-  };
+  const Icon = MODULE_ICONS[id];
 
   return (
-    <button {...props(dockItemStyles.root)} onClick={handleActivate} ref={ref}>
+    <button {...props(dockItemStyles.root)} onClick={() => handleActivate(id)} ref={ref}>
       {isActive && <DockMark />}
 
       <motion.div {...props(dockItemStyles.motion)} style={{ x, scale }}>

@@ -1,10 +1,11 @@
 // apps/ui/src/components/workbench/stage/ModuleStage.tsx
 import { AnimatePresence, motion } from "framer-motion";
-import { Construction, Rocket } from "lucide-react";
+import { Construction } from "lucide-react";
 import type { JSX } from "react";
 
-import { NAV_ITEMS } from "@/constants";
+import type { ModuleId } from "@/types";
 import { useNavigationStore } from "@/store";
+import { MODULE_ICONS } from "@/icons";
 import { BotDashboard } from "@/features";
 import { DevelopingView } from "./DevelopingView";
 
@@ -33,11 +34,11 @@ export function ModuleStage(): JSX.Element {
   );
 }
 
-/** Assembles the stage content for the given active navigation item.
+/** Assembles the stage content for the given active module.
  *
- * 按激活的导航项装配舞台内容。
+ * 按激活的模块装配舞台内容。
  */
-function renderContent(activeId: string) {
+function renderContent(activeId: ModuleId) {
   switch (activeId) {
     case "spirit":
       return <BotDashboard key="spirit" />;
@@ -51,15 +52,13 @@ function renderContent(activeId: string) {
         />
       );
 
-    default: {
-      const config = NAV_ITEMS.find((i) => i.id === activeId);
+    default:
       return (
         <DevelopingView
-          icon={config?.icon || Rocket}
+          icon={MODULE_ICONS[activeId]}
           key={activeId}
           title={activeId}
         />
       );
-    }
   }
 }

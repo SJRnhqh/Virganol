@@ -18,6 +18,11 @@
 
 ## Completed
 
+- [x] Replace `NAV_ITEMS`/`NavItemConfig` with a `MODULE_IDS` tuple and a
+      `MODULE_ICONS` mapping (`satisfies Record<ModuleId, LucideIcon>`); make
+      `DockItem` self-fetch its icon by id, keep settings constants icon-free
+      with consumers resolving icons, and add the refined module/common files
+      to the oxfmt and ESLint allowlists.
 - [x] Move the module identifier into `types/common/id.ts` as `ModuleId`
       (formerly `NavId`), rename the navigation store fields to
       `activeModuleId`/`setActiveModuleId`, and strip the `sci` prefix from the

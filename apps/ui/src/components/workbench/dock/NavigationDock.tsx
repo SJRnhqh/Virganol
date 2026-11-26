@@ -4,7 +4,7 @@ import { useMotionValue } from "framer-motion";
 import type { JSX, MouseEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { NAV_ITEMS } from "@/constants";
+import { MODULE_IDS } from "@/constants";
 import { useDockStore } from "@/store";
 import { navigationDockStyles } from "@/styles";
 import { DockItem } from "./DockItem";
@@ -51,8 +51,8 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
               : navigationDockStyles.navigationRight
           )}
         >
-          {NAV_ITEMS.map((item) => (
-            <DockItem item={item} key={item.id} mouseY={mouseY} />
+          {MODULE_IDS.map((id) => (
+            <DockItem id={id} key={id} mouseY={mouseY} />
           ))}
         </nav>
       </div>
