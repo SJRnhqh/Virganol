@@ -7,7 +7,7 @@ import type { ModuleId } from "@/types";
 import { useNavigationStore } from "@/store";
 import { useDockMotion } from "@/hooks";
 import { dockItemStyles } from "@/styles";
-import { MODULE_ICONS } from "@/icons";
+import { dockItemIcons } from "@/icons";
 import { DockMark } from "./DockMark";
 
 interface DockItemProps {
@@ -24,7 +24,6 @@ export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：
   const isActive = useNavigationStore((state) => state.activeModuleId === id);
 
   const { ref, x, scale } = useDockMotion(mouseY);
-  const Icon = MODULE_ICONS[id];
 
   return (
     <button {...props(dockItemStyles.root)} onClick={() => handleActivate(id)} ref={ref}>
@@ -37,7 +36,7 @@ export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：
         )}
         style={{ x, scale }}
       >
-        <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
+        {dockItemIcons[id]}
       </motion.span>
     </button>
   );

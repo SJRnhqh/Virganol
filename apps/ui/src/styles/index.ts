@@ -7,6 +7,7 @@ export {
 } from "./header";
 export { mainLayoutStyles } from "./layouts";
 export {
+  dockItemIconStyles,
   dockItemStyles,
   mainWorkbenchStyles,
   navigationDockStyles,

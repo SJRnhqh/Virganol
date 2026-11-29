@@ -1,4 +1,5 @@
 // apps/ui/src/icons/modules.ts
+import { props } from "@stylexjs/stylex";
 import {
   Beer,
   Bot,
@@ -9,8 +10,10 @@ import {
   ScrollText,
   Warehouse,
 } from "lucide-react";
+import { createElement, type ReactElement } from "react";
 
 import type { ModuleId } from "@/types";
+import { dockItemIconStyles } from "@/styles";
 
 /** Workbench module identifier icons.
  *
@@ -25,3 +28,14 @@ export const MODULE_ICONS = {
   apiary: Network,
   bar: Beer,
 } satisfies Record<ModuleId, LucideIcon>;
+
+/** Navigation item icons of the workbench.
+ *
+ * 工作台的导航项图标。
+ */
+export const dockItemIcons = Object.fromEntries(
+  Object.entries(MODULE_ICONS).map(([id, Icon]) => [
+    id,
+    createElement(Icon, props(dockItemIconStyles.icon)),
+  ])
+) as Record<ModuleId, ReactElement>;

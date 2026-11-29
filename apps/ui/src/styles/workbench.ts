@@ -162,6 +162,17 @@ export const dockItemStyles = create({ // TBD
   },
 });
 
+/** Navigation item icon styles of the workbench.
+ *
+ * 工作台的导航项图标样式。
+ */
+export const dockItemIconStyles = create({
+  icon: {
+    height: 18,
+    width: 18,
+  },
+});
+
 /** Navigation mark styles of the workbench.
  *
  * 工作台的导航标记样式。

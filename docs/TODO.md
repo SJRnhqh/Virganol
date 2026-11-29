@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Render `DockItem` icons from the `dockItemIcons` map and use
+      `dockItemIconStyles` for their 18 px dimensions. Use the default Lucide
+      stroke for both active and inactive icons.
 - [x] Split `DockItem` navigation subscriptions into the activation action and
       the derived `isActive` value. In an isolated React Profiler test, button
       updates per module switch dropped from seven to two.
