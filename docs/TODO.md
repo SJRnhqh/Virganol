@@ -6,13 +6,13 @@
 
 ## Current
 
-- [ ] Polish the Dock component details and interaction behavior.
+- [ ] Review the remaining `DockItem` JSX and motion details.
+- [ ] Review `DockMark` details marked TBD.
 
 ## Planned
 
 - [ ] Review `ModuleStage` internals, including placeholder display names.
-- [ ] Review the remaining `DockItem` JSX and motion details.
-- [ ] Review `NavigationDock` and `DockMark` details marked TBD.
+- [ ] Review `NavigationDock` details marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
