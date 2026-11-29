@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Split `DockItem` navigation subscriptions into the activation action and
+      the derived `isActive` value. In an isolated React Profiler test, button
+      updates per module switch dropped from seven to two.
 - [x] Merge the `DockItem` icon wrappers into one `motion.span` so the
       background and icon translate and scale together. Remove the duplicate
       wrapper styles and verify matching dimensions and transforms in WKWebView.

@@ -2,7 +2,6 @@
 import { props } from "@stylexjs/stylex";
 import { motion, type MotionValue } from "framer-motion";
 import type { JSX } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import type { ModuleId } from "@/types";
 import { useNavigationStore } from "@/store";
@@ -21,13 +20,8 @@ interface DockItemProps {
  * 工作台的导航项。
  */
 export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：Hooks/JSX/Styles
-  const { activeModuleId, setActiveModuleId: handleActivate } = useNavigationStore(
-    useShallow((state) => ({
-      activeModuleId: state.activeModuleId,
-      setActiveModuleId: state.setActiveModuleId,
-    }))
-  );
-  const isActive = activeModuleId === id;
+  const handleActivate = useNavigationStore((state) => state.setActiveModuleId);
+  const isActive = useNavigationStore((state) => state.activeModuleId === id);
 
   const { ref, x, scale } = useDockMotion(mouseY);
   const Icon = MODULE_ICONS[id];
