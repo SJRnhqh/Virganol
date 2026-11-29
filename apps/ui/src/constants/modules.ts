@@ -1,9 +1,9 @@
 // apps/ui/src/constants/modules.ts
 import type { ModuleId } from "@/types";
 
-/** Workbench module identifier constants.
+/** Module identifier constants.
  *
- * 工作台模块标识常量。
+ * 模块标识常量。
  */
 export const MODULE_IDS = [
   "spirit",

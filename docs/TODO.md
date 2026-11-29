@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Move `dockItemIcons` to `icons/workbench.ts` to separate workbench icon
+      styling from the shared module icon mapping. Align module identifier
+      comments across types, constants, and icons.
 - [x] Render `DockItem` icons from the `dockItemIcons` map and use
       `dockItemIconStyles` for their 18 px dimensions. Use the default Lucide
       stroke for both active and inactive icons.

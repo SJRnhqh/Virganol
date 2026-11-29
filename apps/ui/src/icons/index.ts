@@ -5,4 +5,5 @@ export {
   sideSwitchButtonIcon,
   windowControlsIcons,
 } from "./header";
-export { dockItemIcons, MODULE_ICONS } from "./modules";
+export { MODULE_ICONS } from "./modules";
+export { dockItemIcons } from "./workbench";
