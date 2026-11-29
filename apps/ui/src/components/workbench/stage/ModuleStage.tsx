@@ -1,6 +1,6 @@
 // apps/ui/src/components/workbench/stage/ModuleStage.tsx
-import { AnimatePresence, motion } from "framer-motion";
 import { Construction } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import type { JSX } from "react";
 
 import type { ModuleId } from "@/types";

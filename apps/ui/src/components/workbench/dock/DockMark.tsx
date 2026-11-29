@@ -1,6 +1,6 @@
 // apps/ui/src/components/workbench/dock/DockMark.tsx
 import { props } from "@stylexjs/stylex";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import type { JSX } from "react";
 
 import { useDockStore } from "@/store";

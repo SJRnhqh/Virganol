@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Migrate the UI animation dependency from `framer-motion` to the `motion`
+      package, switch all imports to `motion/react`, and refresh the lockfile;
+      the UI build, ESLint, and format checks pass.
 - [x] Move `dockItemIcons` to `icons/workbench.ts` to separate workbench icon
       styling from the shared module icon mapping. Align module identifier
       comments across types, constants, and icons.

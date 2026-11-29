@@ -1,5 +1,5 @@
 // apps/ui/src/lib/animations/common.ts
-import type { Variants } from "framer-motion";
+import type { Variants } from "motion/react";
 
 /* === 通用动画 === */
 

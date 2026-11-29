@@ -1,6 +1,6 @@
 // apps/ui/src/components/workbench/dock/NavigationDock.tsx
 import { props } from "@stylexjs/stylex";
-import { useMotionValue } from "framer-motion";
+import { useMotionValue } from "motion/react";
 import type { JSX, MouseEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 

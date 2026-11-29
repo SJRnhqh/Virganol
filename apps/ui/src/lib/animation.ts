@@ -1,5 +1,5 @@
 // apps/ui/src/lib/animation.ts
-import type { Variants } from "framer-motion";
+import type { Variants } from "motion/react";
 
 {
   /* === 1. Settings窗口动画 === */

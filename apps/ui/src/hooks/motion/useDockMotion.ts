@@ -1,5 +1,5 @@
 // apps/ui/src/hooks/motion/useDockMotion.ts
-import { type MotionValue, useSpring, useTransform } from "framer-motion";
+import { type MotionValue, useSpring, useTransform } from "motion/react";
 import { useRef } from "react";
 
 import { useDockStore } from "@/store";

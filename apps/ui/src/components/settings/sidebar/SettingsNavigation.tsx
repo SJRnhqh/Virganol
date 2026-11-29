@@ -1,6 +1,6 @@
 // apps/ui/src/components/settings/sidebar/SettingsNavigation.tsx
-import { motion } from "framer-motion";
 import { Settings2 } from "lucide-react";
+import { motion } from "motion/react";
 
 import { SETTINGS_TABS } from "@/constants";
 import { useSettingsStore } from "@/store";

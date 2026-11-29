@@ -1,6 +1,6 @@
 // apps/ui/src/components/workbench/dock/DockItem.tsx
 import { props } from "@stylexjs/stylex";
-import { motion, type MotionValue } from "framer-motion";
+import { motion, type MotionValue } from "motion/react";
 import type { JSX } from "react";
 
 import type { ModuleId } from "@/types";
