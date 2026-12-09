@@ -20,6 +20,10 @@
 
 ## Completed
 
+- [x] Split `NavigationDock` and `DockToggleButton` store selectors while
+      preserving `DockItem`'s derived `isActive` subscription; paired WKWebView
+      and Chromium trials confirm identical commits and lower selector overhead,
+      with declarations ordered by JSX consumption.
 - [x] Move `DockItemProps` into `types/props/workbench.ts`, standardize the
       `moduleId` contract with bilingual documentation, and add `types/props`
       to the oxfmt and ESLint allowlists; UI build, targeted ESLint, and format

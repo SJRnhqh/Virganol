@@ -1,7 +1,6 @@
 // apps/ui/src/components/workbench/dock/NavigationDock.tsx
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { MODULE_IDS } from "@/constants";
 import { useDockStore } from "@/store";
@@ -14,9 +13,8 @@ import { DockMark } from "./DockMark";
  * 工作台的导航坞。
  */
 export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
-  const { isOpen, dockSide } = useDockStore(
-    useShallow(({ isOpen, dockSide }) => ({ isOpen, dockSide }))
-  );
+  const isOpen = useDockStore((state) => state.isOpen);
+  const dockSide = useDockStore((state) => state.dockSide);
 
   return (
     <aside

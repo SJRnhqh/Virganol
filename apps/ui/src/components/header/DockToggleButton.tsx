@@ -1,7 +1,6 @@
 // apps/ui/src/components/header/DockToggleButton.tsx
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { useDockStore } from "@/store";
 import { dockToggleButtonStyles, headerSharedStyles } from "@/styles";
@@ -12,11 +11,9 @@ import { dockToggleButtonIcon } from "@/icons";
  * 应用的导航坞开合按钮。
  */
 export function DockToggleButton(): JSX.Element {
-  const {
-    isOpen,
-    dockSide,
-    toggle: handleToggle,
-  } = useDockStore(useShallow(({ isOpen, dockSide, toggle }) => ({ isOpen, dockSide, toggle })));
+  const dockSide = useDockStore((state) => state.dockSide);
+  const isOpen = useDockStore((state) => state.isOpen);
+  const handleToggle = useDockStore((state) => state.toggle);
 
   return (
     <button
