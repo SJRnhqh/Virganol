@@ -6,11 +6,15 @@
 
 ## Current
 
-- [ ] Review the remaining `DockItem` JSX and motion details.
-- [ ] Review `DockMark` details marked TBD.
+- [ ] Review `DockItem` JSX and motion details, together with
+      `dockItemStyles`, `dockItemIconStyles`, and `dockItemIcons`.
+- [ ] Resolve the remaining `DockMark` geometry TBDs alongside the Item
+      dimensions and the related `navigationDockStyles` gap and padding.
 
 ## Planned
 
+- [ ] Evaluate the refined dock components and related style files for the
+      oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
 - [ ] Review `NavigationDock` details marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
