@@ -20,6 +20,10 @@
 
 ## Completed
 
+- [x] Move `DockItemProps` into `types/props/workbench.ts`, standardize the
+      `moduleId` contract with bilingual documentation, and add `types/props`
+      to the oxfmt and ESLint allowlists; UI build, targeted ESLint, and format
+      checks pass.
 - [x] Remove the DockItem proximity animation and its Motion pipeline,
       simplifying the component to a native button with an `id`-only props
       contract; delete `useDockMotion` and all `mouseY` plumbing.

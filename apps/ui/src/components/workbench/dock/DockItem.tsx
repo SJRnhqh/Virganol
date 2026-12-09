@@ -2,21 +2,17 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import type { ModuleId } from "@/types";
+import type { DockItemProps } from "@/types";
 import { useNavigationStore } from "@/store";
 import { dockItemStyles } from "@/styles";
 import { dockItemIcons } from "@/icons";
-
-interface DockItemProps {
-  id: ModuleId;
-}
 
 /** Navigation item of the workbench.
  *
  * 工作台的导航项。
  */
-export function DockItem({ id }: DockItemProps): JSX.Element {
-  const isActive = useNavigationStore((state) => state.activeModuleId === id);
+export function DockItem({ moduleId }: DockItemProps): JSX.Element {
+  const isActive = useNavigationStore((state) => state.activeModuleId === moduleId);
   const handleActivate = useNavigationStore((state) => state.setActiveModuleId);
 
   return (
@@ -25,9 +21,9 @@ export function DockItem({ id }: DockItemProps): JSX.Element {
         dockItemStyles.root,
         isActive && dockItemStyles.active
       )}
-      onClick={() => handleActivate(id)}
+      onClick={() => handleActivate(moduleId)}
     >
-      {dockItemIcons[id]}
+      {dockItemIcons[moduleId]}
     </button>
   );
 }

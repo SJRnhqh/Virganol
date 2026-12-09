@@ -26,6 +26,7 @@
     "!apps/ui/src/constants/modules.ts",
     "!apps/ui/src/types/index.ts",
     "!apps/ui/src/types/common/**",
+    "!apps/ui/src/types/props/**",
     "!apps/ui/src/types/state/**",
     "!apps/ui/src/types/settings.ts",
     "node_modules",

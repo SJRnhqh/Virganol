@@ -34,6 +34,7 @@ const refinedFiles = [
   "src/constants/modules.ts",
   "src/types/index.ts",
   "src/types/common/**",
+  "src/types/props/**",
   "src/types/state/**",
   "src/types/settings.ts",
 ];

@@ -44,8 +44,8 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
               : navigationDockStyles.navigationRight
           )}
         >
-          {MODULE_IDS.map((id) => (
-            <DockItem id={id} key={id} />
+          {MODULE_IDS.map((moduleId) => (
+            <DockItem key={moduleId} moduleId={moduleId} />
           ))}
 
           <DockMark />
