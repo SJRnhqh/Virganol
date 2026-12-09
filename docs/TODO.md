@@ -11,8 +11,6 @@
 
 ## Planned
 
-- [ ] Review the `DockItemProps` interface and component contract separately.
-- [ ] Review `useDockMotion` and the DockItem animation behavior.
 - [ ] Review the dock color roles and alpha values marked TBD.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
@@ -22,6 +20,9 @@
 
 ## Completed
 
+- [x] Remove the DockItem proximity animation and its Motion pipeline,
+      simplifying the component to a native button with an `id`-only props
+      contract; delete `useDockMotion` and all `mouseY` plumbing.
 - [x] Refine `DockItem` into a single `motion.button` with a unified StyleX
       `root`, default-plus-active variants, and semantic dock color tokens;
       remove redundant resets and transitions, and verify pointer motion,

@@ -1,7 +1,6 @@
 // apps/ui/src/components/workbench/dock/NavigationDock.tsx
 import { props } from "@stylexjs/stylex";
-import { useMotionValue } from "motion/react";
-import type { JSX, MouseEvent } from "react";
+import type { JSX } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { MODULE_IDS } from "@/constants";
@@ -19,11 +18,6 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
     useShallow(({ isOpen, dockSide }) => ({ isOpen, dockSide }))
   );
 
-  const mouseY = useMotionValue(Infinity);
-
-  const resetMouseY = () => mouseY.set(Infinity);
-  const trackMouseY = (event: MouseEvent<HTMLElement>) => mouseY.set(event.pageY);
-
   return (
     <aside
       {...props(
@@ -31,8 +25,6 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
         isOpen ? navigationDockStyles.rootOpen : navigationDockStyles.rootClosed,
         dockSide === "left" ? navigationDockStyles.alignRight : navigationDockStyles.alignLeft
       )}
-      onMouseLeave={resetMouseY}
-      onMouseMove={trackMouseY}
     >
       <div
         {...props(
@@ -53,7 +45,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
           )}
         >
           {MODULE_IDS.map((id) => (
-            <DockItem id={id} key={id} mouseY={mouseY} />
+            <DockItem id={id} key={id} />
           ))}
 
           <DockMark />
