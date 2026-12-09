@@ -14,7 +14,7 @@ export function DockMark(): JSX.Element {
   const activeIndex = useNavigationStore((state) =>
     MODULE_IDS.indexOf(state.activeModuleId)
   );
-  const dockSide = useDockStore((state) => state.side);
+  const dockSide = useDockStore((state) => state.dockSide);
 
   return (
     <span

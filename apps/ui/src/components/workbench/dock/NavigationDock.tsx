@@ -15,8 +15,8 @@ import { DockMark } from "./DockMark";
  * 工作台的导航坞。
  */
 export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
-  const { isOpen, side } = useDockStore(
-    useShallow(({ isOpen, side }) => ({ isOpen, side }))
+  const { isOpen, dockSide } = useDockStore(
+    useShallow(({ isOpen, dockSide }) => ({ isOpen, dockSide }))
   );
 
   const mouseY = useMotionValue(Infinity);
@@ -29,7 +29,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
       {...props(
         navigationDockStyles.root,
         isOpen ? navigationDockStyles.rootOpen : navigationDockStyles.rootClosed,
-        side === "left" ? navigationDockStyles.alignRight : navigationDockStyles.alignLeft
+        dockSide === "left" ? navigationDockStyles.alignRight : navigationDockStyles.alignLeft
       )}
       onMouseLeave={resetMouseY}
       onMouseMove={trackMouseY}
@@ -39,7 +39,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
           navigationDockStyles.dock,
           isOpen ? navigationDockStyles.dockOpen : navigationDockStyles.dockClosed,
           !isOpen &&
-            (side === "left"
+            (dockSide === "left"
               ? navigationDockStyles.dockClosedLeft
               : navigationDockStyles.dockClosedRight)
         )}
@@ -47,7 +47,7 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
         <nav
           {...props(
             navigationDockStyles.navigation,
-            side === "left"
+            dockSide === "left"
               ? navigationDockStyles.navigationLeft
               : navigationDockStyles.navigationRight
           )}

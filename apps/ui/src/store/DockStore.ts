@@ -12,9 +12,9 @@ export const useDockStore = create<DockState>((set) => ({
   isOpen: true,
   ...createDisclosure(set),
 
-  side: "left",
-  toggleSide: () =>
+  dockSide: "left",
+  toggleDockSide: () =>
     set((state) => ({
-      side: state.side === "left" ? "right" : "left",
+      dockSide: state.dockSide === "left" ? "right" : "left",
     })),
 }));

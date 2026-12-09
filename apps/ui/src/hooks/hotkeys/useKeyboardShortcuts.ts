@@ -17,10 +17,10 @@ export function useKeyboardShortcuts() {
       close: state.close,
     })),
   );
-  const { toggle, toggleSide } = useDockStore(
+  const { toggle, toggleDockSide } = useDockStore(
     useShallow((state) => ({
       toggle: state.toggle,
-      toggleSide: state.toggleSide,
+      toggleDockSide: state.toggleDockSide,
     })),
   );
 
@@ -28,10 +28,10 @@ export function useKeyboardShortcuts() {
     const onKeyDown = (event: KeyboardEvent) =>
       handleKeyDown(event, {
         settings: { isOpen, open, close },
-        dock: { toggle, toggleSide },
+        dock: { toggle, toggleDockSide },
       });
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, open, close, toggle, toggleSide]);
+  }, [isOpen, open, close, toggle, toggleDockSide]);
 }

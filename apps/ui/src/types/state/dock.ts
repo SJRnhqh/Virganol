@@ -10,10 +10,10 @@ export interface DockState extends DisclosureState {
    *
    * 导航坞的停靠侧。
    */
-  side: "left" | "right";
+  dockSide: "left" | "right";
   /** Toggles the docking side.
    *
    * 切换停靠侧。
    */
-  toggleSide: () => void;
+  toggleDockSide: () => void;
 }

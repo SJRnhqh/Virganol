@@ -18,6 +18,9 @@
 
 ## Completed
 
+- [x] Rename the dock state contract to `dockSide`/`toggleDockSide` across the
+      store, header and workbench components, motion hook, and shortcut
+      dependencies, with no stale references; UI build and targeted ESLint pass.
 - [x] Hoist `DockMark` into `NavigationDock` as a persistent sibling, derive
       `activeIndex` from the navigation store, and replace Motion shared-layout
       animation with a StyleX dynamic `offset`; use `dockMarkStyles[dockSide]`

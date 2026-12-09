@@ -11,7 +11,7 @@ import { sideSwitchButtonIcon } from "@/icons";
  * 应用的导航坞换边按钮。
  */
 export function SideSwitchButton(): JSX.Element {
-  const handleSwitch = useDockStore((state) => state.toggleSide);
+  const handleSwitch = useDockStore((state) => state.toggleDockSide);
 
   return (
     <button

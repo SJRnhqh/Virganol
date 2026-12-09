@@ -21,7 +21,7 @@ export function handleSidebarKeyDown(
 
     case "e":
       event.preventDefault();
-      deps.toggleSide();
+      deps.toggleDockSide();
       return true;
 
     default:

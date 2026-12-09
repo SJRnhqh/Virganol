@@ -14,16 +14,16 @@ import { dockToggleButtonIcon } from "@/icons";
 export function DockToggleButton(): JSX.Element {
   const {
     isOpen,
-    side,
+    dockSide,
     toggle: handleToggle,
-  } = useDockStore(useShallow(({ isOpen, side, toggle }) => ({ isOpen, side, toggle })));
+  } = useDockStore(useShallow(({ isOpen, dockSide, toggle }) => ({ isOpen, dockSide, toggle })));
 
   return (
     <button
       {...props(
         headerSharedStyles.button,
         headerSharedStyles.buttonBg,
-        side === "right" && dockToggleButtonStyles.mirrored,
+        dockSide === "right" && dockToggleButtonStyles.mirrored,
         !isOpen && dockToggleButtonStyles.closed
       )}
       onClick={handleToggle}

@@ -23,4 +23,4 @@ export type SettingsShortcutDeps = Pick<
  *
  * 导航坞快捷键处理器的依赖。
  */
-export type DockShortcutDeps = Pick<DockState, "toggle" | "toggleSide">;
+export type DockShortcutDeps = Pick<DockState, "toggle" | "toggleDockSide">;

@@ -12,10 +12,10 @@ import { ModuleStage } from "./stage";
  * 应用的主工作台。
  */
 export function MainWorkbench(): JSX.Element {
-  const side = useDockStore((state) => state.side);
+  const dockSide = useDockStore((state) => state.dockSide);
 
   return (
-    <div {...props(mainWorkbenchStyles.root, side === "right" && mainWorkbenchStyles.mirrored)}>
+    <div {...props(mainWorkbenchStyles.root, dockSide === "right" && mainWorkbenchStyles.mirrored)}>
       <NavigationDock />
       <ModuleStage />
     </div>

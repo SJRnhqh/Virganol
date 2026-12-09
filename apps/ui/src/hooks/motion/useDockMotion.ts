@@ -9,7 +9,7 @@ import { useDockStore } from "@/store";
  * 工作台的导航项动效。
  */
 export function useDockMotion(mouseY: MotionValue<number>) { // TBD
-  const side = useDockStore((state) => state.side);
+  const dockSide = useDockStore((state) => state.dockSide);
 
   const ref = useRef<HTMLButtonElement>(null);
 
@@ -17,7 +17,7 @@ export function useDockMotion(mouseY: MotionValue<number>) { // TBD
     const bounds = ref.current?.getBoundingClientRect() ?? { y: 0, height: 0 };
     return value - bounds.y - bounds.height / 2;
   });
-  const xOffset = side === "left" ? 16 : -16;
+  const xOffset = dockSide === "left" ? 16 : -16;
   const targetX = useTransform(distance, [-80, 0, 80], [0, xOffset, 0]);
   const targetScale = useTransform(distance, [-80, 0, 80], [1, 1.15, 1]);
   const springConfig = { stiffness: 800, damping: 35, mass: 0.1 };
