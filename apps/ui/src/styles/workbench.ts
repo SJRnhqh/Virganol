@@ -1,6 +1,8 @@
 // apps/ui/src/styles/workbench.ts
 import { create } from "@stylexjs/stylex";
 
+import { colorTokens } from "./token.stylex";
+
 /** Main workbench styles of the application.
  *
  * 应用的主工作台样式。
@@ -141,7 +143,7 @@ export const dockItemStyles = create({ // TBD
     width: "2.75rem",
   },
   iconActive: {
-    backgroundColor: "var(--sidebar-active-bg)",
+    backgroundColor: colorTokens.dockActiveBg,
     color: "var(--sidebar-active-fg)",
   },
   iconInactive: {
@@ -179,21 +181,22 @@ export const dockItemIconStyles = create({
  */
 export const dockMarkStyles = create({
   root: {
-    backgroundColor: "var(--sidebar-active-bg)",
-    boxShadow: "0 0 10px var(--sidebar-active-bg)",
+    borderRadius: "0.125rem",
+    backgroundColor: colorTokens.dockActiveBg,
     position: "absolute",
-    zIndex: 50,
-    height: "1.75rem",
-    width: "0.25rem",
+    transitionDuration: "0.25s",
+    transitionProperty: "transform",
+    height: "1.75rem", // TBD
+    top: "2.5rem", // TBD
+    width: "0.25rem", // TBD
   },
+  offset: (activeIndex: number) => ({
+    transform: `translateY(calc(${activeIndex} * 4rem))`, // TBD
+  }),
   left: {
-    borderBottomLeftRadius: "9999px",
-    borderTopLeftRadius: "9999px",
-    right: "-0.75rem",
+    right: 0,
   },
   right: {
-    borderBottomRightRadius: "9999px",
-    borderTopRightRadius: "9999px",
-    left: "-0.75rem",
+    left: 0,
   },
 });

@@ -18,6 +18,14 @@
 
 ## Completed
 
+- [x] Hoist `DockMark` into `NavigationDock` as a persistent sibling, derive
+      `activeIndex` from the navigation store, and replace Motion shared-layout
+      animation with a StyleX dynamic `offset`; use `dockMarkStyles[dockSide]`
+      for the docking-side variants.
+- [x] Move the dock active background to `colorTokens.dockActiveBg` and
+      streamline `DockMark` presentation around `root`, `offset`, and side
+      variants, keeping only the required transform transition fields and
+      marking the remaining geometry values TBD for the Item/style review.
 - [x] Migrate the UI animation dependency from `framer-motion` to the `motion`
       package, switch all imports to `motion/react`, and refresh the lockfile;
       the UI build, ESLint, and format checks pass.

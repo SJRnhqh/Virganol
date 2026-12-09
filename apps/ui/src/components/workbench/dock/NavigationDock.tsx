@@ -8,6 +8,7 @@ import { MODULE_IDS } from "@/constants";
 import { useDockStore } from "@/store";
 import { navigationDockStyles } from "@/styles";
 import { DockItem } from "./DockItem";
+import { DockMark } from "./DockMark";
 
 /** Navigation dock of the workbench.
  *
@@ -54,6 +55,8 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
           {MODULE_IDS.map((id) => (
             <DockItem id={id} key={id} mouseY={mouseY} />
           ))}
+
+          <DockMark />
         </nav>
       </div>
     </aside>

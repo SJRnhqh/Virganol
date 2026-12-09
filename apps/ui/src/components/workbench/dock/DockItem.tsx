@@ -8,7 +8,6 @@ import { useNavigationStore } from "@/store";
 import { useDockMotion } from "@/hooks";
 import { dockItemStyles } from "@/styles";
 import { dockItemIcons } from "@/icons";
-import { DockMark } from "./DockMark";
 
 interface DockItemProps {
   id: ModuleId;
@@ -27,8 +26,6 @@ export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：
 
   return (
     <button {...props(dockItemStyles.root)} onClick={() => handleActivate(id)} ref={ref}>
-      {isActive && <DockMark />}
-
       <motion.span
         {...props(
           dockItemStyles.icon,

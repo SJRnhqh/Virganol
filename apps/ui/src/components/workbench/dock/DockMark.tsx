@@ -1,26 +1,28 @@
 // apps/ui/src/components/workbench/dock/DockMark.tsx
 import { props } from "@stylexjs/stylex";
-import { motion } from "motion/react";
 import type { JSX } from "react";
 
-import { useDockStore } from "@/store";
+import { MODULE_IDS } from "@/constants";
+import { useDockStore, useNavigationStore } from "@/store";
 import { dockMarkStyles } from "@/styles";
 
 /** Navigation mark of the workbench.
  *
  * 工作台的导航标记。
  */
-export function DockMark(): JSX.Element { // TBD
-  const side = useDockStore((state) => state.side);
+export function DockMark(): JSX.Element {
+  const activeIndex = useNavigationStore((state) =>
+    MODULE_IDS.indexOf(state.activeModuleId)
+  );
+  const dockSide = useDockStore((state) => state.side);
 
   return (
-    <motion.div
+    <span
       {...props(
         dockMarkStyles.root,
-        side === "left" ? dockMarkStyles.left : dockMarkStyles.right
+        dockMarkStyles.offset(activeIndex),
+        dockMarkStyles[dockSide]
       )}
-      layoutId="active-pill"
-      transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.2 }}
     />
   );
 }
