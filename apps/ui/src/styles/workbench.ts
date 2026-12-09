@@ -117,50 +117,31 @@ export const navigationDockStyles = create({ // TBD
  *
  * 工作台的导航项样式。
  */
-export const dockItemStyles = create({ // TBD
+export const dockItemStyles = create({
   root: {
-    padding: 0,
-    borderWidth: 0,
-    outline: "none",
-    alignItems: "center",
-    backgroundColor: "transparent",
-    cursor: "pointer",
-    display: "flex",
-    justifyContent: "center",
-    position: "relative",
-    height: "2.75rem",
-    width: "100%",
-  },
-  icon: {
-    borderRadius: "1rem",
-    alignItems: "center",
-    display: "flex",
-    justifyContent: "center",
-    transitionDuration: "0.2s",
-    transitionProperty: "color, background-color",
-    transitionTimingFunction: "ease-in-out",
-    height: "2.75rem",
-    width: "2.75rem",
-  },
-  iconActive: {
-    backgroundColor: colorTokens.dockActiveBg,
-    color: "var(--sidebar-active-fg)",
-  },
-  iconInactive: {
+    borderRadius: "1rem", // TBD
+    placeItems: "center",
     backgroundColor: {
       default: "transparent",
       ":hover": {
         default: null,
-        "@media (hover: hover)": "var(--color-parchment-fade)",
+        "@media (hover: hover)": colorTokens.dockHoverBg,
       },
     },
     color: {
-      default: "color-mix(in srgb, var(--sidebar-fg), transparent 50%)",
+      default: colorTokens.dockFg,
       ":hover": {
         default: null,
-        "@media (hover: hover)": "var(--sidebar-fg)",
+        "@media (hover: hover)": colorTokens.dockHoverFg,
       },
     },
+    display: "grid",
+    height: "2.75rem", // TBD
+    width: "2.75rem", // TBD
+  },
+  active: {
+    backgroundColor: colorTokens.dockActiveBg,
+    color: colorTokens.dockActiveFg,
   },
 });
 

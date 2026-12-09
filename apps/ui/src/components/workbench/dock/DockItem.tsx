@@ -18,23 +18,23 @@ interface DockItemProps {
  *
  * 工作台的导航项。
  */
-export function DockItem({ id, mouseY }: DockItemProps): JSX.Element { // TBD：Hooks/JSX/Styles
-  const handleActivate = useNavigationStore((state) => state.setActiveModuleId);
+export function DockItem({ id, mouseY }: DockItemProps): JSX.Element {
   const isActive = useNavigationStore((state) => state.activeModuleId === id);
+  const handleActivate = useNavigationStore((state) => state.setActiveModuleId);
 
-  const { ref, x, scale } = useDockMotion(mouseY);
+  const { ref, x, scale } = useDockMotion(mouseY); // TBD
 
   return (
-    <button {...props(dockItemStyles.root)} onClick={() => handleActivate(id)} ref={ref}>
-      <motion.span
-        {...props(
-          dockItemStyles.icon,
-          isActive ? dockItemStyles.iconActive : dockItemStyles.iconInactive
-        )}
-        style={{ x, scale }}
-      >
-        {dockItemIcons[id]}
-      </motion.span>
-    </button>
+    <motion.button
+      {...props(
+        dockItemStyles.root,
+        isActive && dockItemStyles.active
+      )}
+      onClick={() => handleActivate(id)}
+      ref={ref}
+      style={{ x, scale }}
+    >
+      {dockItemIcons[id]}
+    </motion.button>
   );
 }

@@ -6,22 +6,26 @@
 
 ## Current
 
-- [ ] Review `DockItem` JSX and motion details, together with
-      `dockItemStyles`, `dockItemIconStyles`, and `dockItemIcons`.
-- [ ] Resolve the remaining `DockMark` geometry TBDs alongside the Item
-      dimensions and the related `navigationDockStyles` gap and padding.
+- [ ] Review `NavigationDock` JSX and styles, resolving the remaining DockItem
+      and `DockMark` geometry TBDs together.
 
 ## Planned
 
+- [ ] Review the `DockItemProps` interface and component contract separately.
+- [ ] Review `useDockMotion` and the DockItem animation behavior.
+- [ ] Review the dock color roles and alpha values marked TBD.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
-- [ ] Review `NavigationDock` details marked TBD.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Refine `DockItem` into a single `motion.button` with a unified StyleX
+      `root`, default-plus-active variants, and semantic dock color tokens;
+      remove redundant resets and transitions, and verify pointer motion,
+      hover/active colors, UI build, and targeted ESLint.
 - [x] Rename the dock state contract to `dockSide`/`toggleDockSide` across the
       store, header and workbench components, motion hook, and shortcut
       dependencies, with no stale references; UI build and targeted ESLint pass.
