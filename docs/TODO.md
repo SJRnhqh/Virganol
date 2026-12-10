@@ -22,6 +22,10 @@
 
 ## Completed
 
+- [x] Rename the supporting Bosquet roles to `melody`/`harmony`/`bass` and
+      `pad`, and align the light/dark role contracts with commented
+      `pine.white` placeholders for dark `subdominant` and `mediant`; UI build
+      passes.
 - [x] Add Vine `piaoxiang` (`#a4c2a8`) as `bosquet.light.mediant`, use it for
       `dockBgHover`, and align background token naming with
       `dockBgActive`/`dockBgHover`; UI build passes.

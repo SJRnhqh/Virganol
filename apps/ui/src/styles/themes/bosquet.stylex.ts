@@ -14,10 +14,10 @@ export const bosquet = unstable_defineVarsNested({
     dominant: vine.danmifen,
     subdominant: vine.ailv,
     mediant: vine.piaoxiang,
-    anchor: vine.qinghui,
-    tether: vine.white, // Placeholder for future connection lines.
-    buoy: vine.xiayunhui,
-    undertone: vine.danlvhui,
+    melody: vine.qinghui,
+    harmony: vine.white, // Placeholder for future connection lines.
+    bass: vine.xiayunhui,
+    pad: vine.danlvhui,
     prelude: vine.danhuilv,
     interlude: vine.shuilv,
     coda: vine.xiangyehong,
@@ -25,10 +25,12 @@ export const bosquet = unstable_defineVarsNested({
   dark: {
     tonic: pine.songlv,
     dominant: pine.hehui,
-    anchor: pine.xuebai,
-    tether: pine.white, // Placeholder for future connection lines.
-    buoy: pine.xingzihui,
-    undertone: pine.wasonglv,
+    subdominant: pine.white, // Placeholder for future dark-theme color.
+    mediant: pine.white, // Placeholder for future dark-theme color.
+    melody: pine.xuebai,
+    harmony: pine.white, // Placeholder for future connection lines.
+    bass: pine.xingzihui,
+    pad: pine.wasonglv,
     prelude: pine.caohuilv,
     interlude: pine.helv,
     coda: pine.shuangyehong,
