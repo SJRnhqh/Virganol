@@ -203,11 +203,6 @@ const tsResolver = {
 };
 
 const importRules = {
-  "import-x/first": "error",
-  "import-x/newline-after-import": [
-    "error",
-    { count: 1, exactCount: true, considerComments: true },
-  ],
   "import-x/no-empty-named-blocks": "error",
   "import-x/no-webpack-loader-syntax": "error",
   "import-x/no-named-default": "error",
@@ -215,10 +210,6 @@ const importRules = {
   "import-x/no-rename-default": "error",
   "import-x/no-self-import": "error",
   "import-x/no-duplicates": ["error", { "prefer-inline": true }],
-  "no-useless-rename": [
-    "error",
-    { ignoreExport: true, ignoreDestructuring: true },
-  ],
   "@typescript-eslint/consistent-type-imports": [
     "error",
     {
@@ -334,7 +325,6 @@ export default defineConfig([
       "no-restricted-syntax": ["error", ...sharedSyntax],
       "perfectionist/sort-jsx-props": "error",
       "local/no-comment-placement": "error",
-      "import-x/no-useless-path-segments": "error",
       "no-restricted-imports": [
         "error",
         {

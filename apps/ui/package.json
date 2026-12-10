@@ -8,7 +8,7 @@
     "build:doctor": "export RSDOCTOR=true && tsc -b && rsbuild build",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "lint": "eslint . && pnpm lint:css",
+    "lint": "eslint . && rslint . && pnpm lint:css",
     "lint:fix": "eslint . --fix && pnpm lint:css:fix",
     "lint:css": "stylelint .",
     "lint:css:fix": "stylelint . --fix"
@@ -34,6 +34,7 @@
     "@rsbuild/plugin-react": "2.1.1",
     "@rsbuild/plugin-tailwindcss": "2.0.3",
     "@rsdoctor/rspack-plugin": "^1.6.5",
+    "@rslint/core": "0.11.0",
     "@stylexjs/eslint-plugin": "^0.19.2",
     "@stylexjs/unplugin": "^0.19.2",
     "@types/node": "^26.6.6",

@@ -11,6 +11,8 @@
 
 ## Planned
 
+- [ ] Evaluate the remaining fully supported `import-x` rules for gradual
+      RSLint migration.
 - [ ] Review the dock color roles and alpha values marked TBD.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
@@ -20,6 +22,11 @@
 
 ## Completed
 
+- [x] Adopt `@rslint/core` 0.11.0 with an `rslint.config.ts` covering all
+      frontend TS/TSX files, integrate `rslint .` into UI lint and CI, and
+      migrate `import/first`, `import/newline-after-import`,
+      `import/no-useless-path-segments`, and `no-useless-rename` with matching
+      diagnostics and autofix behavior.
 - [x] Split `NavigationDock` and `DockToggleButton` store selectors while
       preserving `DockItem`'s derived `isActive` subscription; paired WKWebView
       and Chromium trials confirm identical commits and lower selector overhead,
