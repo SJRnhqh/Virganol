@@ -125,7 +125,7 @@ export const dockItemStyles = create({
       default: "transparent",
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.dockHoverBg,
+        "@media (hover: hover)": colorTokens.dockBgHover,
       },
     },
     color: {
@@ -140,7 +140,7 @@ export const dockItemStyles = create({
     width: "2.75rem", // TBD
   },
   active: {
-    backgroundColor: colorTokens.dockActiveBg,
+    backgroundColor: colorTokens.dockBgActive,
     color: colorTokens.dockIconActive,
   },
 });
@@ -163,7 +163,7 @@ export const dockItemIconStyles = create({
 export const dockMarkStyles = create({
   root: {
     borderRadius: "0.125rem",
-    backgroundColor: colorTokens.dockActiveBg,
+    backgroundColor: colorTokens.dockBgActive,
     position: "absolute",
     transitionDuration: "0.25s",
     transitionProperty: "transform",

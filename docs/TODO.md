@@ -13,8 +13,7 @@
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Review `dockHoverBg` and the remaining dock color roles and alpha values
-      marked TBD.
+- [ ] Review the remaining dock background and border color roles.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
@@ -23,6 +22,9 @@
 
 ## Completed
 
+- [x] Add Vine `piaoxiang` (`#a4c2a8`) as `bosquet.light.mediant`, use it for
+      `dockBgHover`, and align background token naming with
+      `dockBgActive`/`dockBgHover`; UI build passes.
 - [x] Add Vine `ailv` (`#cad3c3`) as `bosquet.light.subdominant`, use it for
       the default dock icon, and rename the dock foreground tokens to
       `dockIcon`/`dockIconActive`/`dockIconHover`; UI build passes.

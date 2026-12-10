@@ -9,11 +9,11 @@ import { bosquet } from "./themes/bosquet.stylex";
  */
 export const colorTokens = defineVars({
   bg: bosquet.light.dominant,
+  dockBgActive: bosquet.light.dominant,
+  dockBgHover: bosquet.light.mediant,
   dockIcon: bosquet.light.subdominant,
   dockIconActive: bosquet.light.anchor,
   dockIconHover: bosquet.light.dominant,
-  dockActiveBg: bosquet.light.dominant,
-  dockHoverBg: `color-mix(in srgb, ${bosquet.light.dominant}, transparent 80%)`, // TBD
   headerBg: bosquet.light.tonic,
   headerIcon: bosquet.light.buoy,
   headerIconHover: bosquet.light.anchor,

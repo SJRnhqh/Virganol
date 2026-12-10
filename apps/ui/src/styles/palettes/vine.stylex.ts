@@ -9,6 +9,7 @@ export const vine = defineConsts({
   songshuanglv: "#83a78d",
   danmifen: "#fbeee2",
   ailv: "#cad3c3",
+  piaoxiang: "#a4c2a8",
   qinghui: "#2b333e",
   xiayunhui: "#617172",
   danlvhui: "#70887d",
