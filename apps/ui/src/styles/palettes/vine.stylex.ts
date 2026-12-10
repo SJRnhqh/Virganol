@@ -8,6 +8,7 @@ import { defineConsts } from "@stylexjs/stylex";
 export const vine = defineConsts({
   songshuanglv: "#83a78d",
   danmifen: "#fbeee2",
+  ailv: "#cad3c3",
   qinghui: "#2b333e",
   xiayunhui: "#617172",
   danlvhui: "#70887d",

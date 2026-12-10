@@ -129,10 +129,10 @@ export const dockItemStyles = create({
       },
     },
     color: {
-      default: colorTokens.dockFg,
+      default: colorTokens.dockIcon,
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.dockHoverFg,
+        "@media (hover: hover)": colorTokens.dockIconHover,
       },
     },
     display: "grid",
@@ -141,7 +141,7 @@ export const dockItemStyles = create({
   },
   active: {
     backgroundColor: colorTokens.dockActiveBg,
-    color: colorTokens.dockActiveFg,
+    color: colorTokens.dockIconActive,
   },
 });
 

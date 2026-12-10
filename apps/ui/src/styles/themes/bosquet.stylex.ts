@@ -12,6 +12,7 @@ export const bosquet = unstable_defineVarsNested({
   light: {
     tonic: vine.songshuanglv,
     dominant: vine.danmifen,
+    subdominant: vine.ailv,
     anchor: vine.qinghui,
     tether: vine.white, // Placeholder for future connection lines.
     buoy: vine.xiayunhui,

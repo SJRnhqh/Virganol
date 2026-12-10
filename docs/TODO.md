@@ -13,7 +13,8 @@
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Review the dock color roles and alpha values marked TBD.
+- [ ] Review `dockHoverBg` and the remaining dock color roles and alpha values
+      marked TBD.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
@@ -22,6 +23,9 @@
 
 ## Completed
 
+- [x] Add Vine `ailv` (`#cad3c3`) as `bosquet.light.subdominant`, use it for
+      the default dock icon, and rename the dock foreground tokens to
+      `dockIcon`/`dockIconActive`/`dockIconHover`; UI build passes.
 - [x] Adopt `@rslint/core` 0.11.0 with an `rslint.config.ts` covering all
       frontend TS/TSX files, integrate `rslint .` into UI lint and CI, and
       migrate `import/first`, `import/newline-after-import`,
