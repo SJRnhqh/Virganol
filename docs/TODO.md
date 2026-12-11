@@ -6,23 +6,24 @@
 
 ## Current
 
-- [ ] Resolve the remaining geometry TBDs in `navigation` width/gap/padding
-      and `capsuleLeft`/`capsuleRight` radii, then review DockItem and
-      `DockMark` geometry together.
+- [ ] Evaluate the refined dock components and related style files for the
+      oxfmt and ESLint allowlists.
 
 ## Planned
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
 - [ ] Clean up the legacy Sidebar CSS variables after the Dock token migration.
-- [ ] Evaluate the refined dock components and related style files for the
-      oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Finalize compact Dock geometry with 40px items, 16px icons, 12px gaps,
+      16px block padding, 20px capsule radii, and synchronized 24px Mark
+      height/52px offsets; remove navigation width and all completed geometry
+      TBDs, with full UI lint and build passing.
 - [x] Merge `NavigationDock` into root/navigation layers, use grid for root
       and navigation alignment, remove the capsule border and obsolete shrink
       logic, rename side variants to `dockedLeft`/`capsuleLeft`/`capsuleRight`,

@@ -12,7 +12,7 @@ import { DockMark } from "./DockMark";
  *
  * 工作台的导航坞。
  */
-export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
+export function NavigationDock(): JSX.Element {
   const isOpen = useDockStore((state) => state.isOpen);
   const dockSide = useDockStore((state) => state.dockSide);
 

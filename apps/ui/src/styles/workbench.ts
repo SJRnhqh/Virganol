@@ -26,7 +26,7 @@ export const navigationDockStyles = create({
     transition: "width 0.5s ease-in-out",
     alignItems: "center",
     display: "grid",
-    width: "4.5rem",
+    width: "4rem",
   },
   closed: {
     overflow: "hidden",
@@ -36,22 +36,21 @@ export const navigationDockStyles = create({
     justifyContent: "end",
   },
   navigation: {
-    gap: "1.25rem", // TBD
-    paddingBlock: "2rem", // TBD
-    paddingInline: "0.75rem", // TBD
+    gap: "0.75rem",
+    paddingBlock: "1rem",
+    paddingInline: "0.75rem",
     backgroundColor: colorTokens.dockBg,
     display: "grid",
     justifyItems: "center",
     position: "relative",
-    width: "4.5rem", // TBD
   },
   capsuleLeft: {
-    borderBottomRightRadius: "1.5rem", // TBD
-    borderTopRightRadius: "1.5rem", // TBD
+    borderBottomRightRadius: "1.25rem",
+    borderTopRightRadius: "1.25rem",
   },
   capsuleRight: {
-    borderBottomLeftRadius: "1.5rem", // TBD
-    borderTopLeftRadius: "1.5rem", // TBD
+    borderBottomLeftRadius: "1.25rem",
+    borderTopLeftRadius: "1.25rem",
   },
 });
 
@@ -61,7 +60,7 @@ export const navigationDockStyles = create({
  */
 export const dockItemStyles = create({
   root: {
-    borderRadius: "1rem", // TBD
+    borderRadius: "0.875rem",
     placeItems: "center",
     backgroundColor: {
       default: "transparent",
@@ -78,8 +77,8 @@ export const dockItemStyles = create({
       },
     },
     display: "grid",
-    height: "2.75rem", // TBD
-    width: "2.75rem", // TBD
+    height: "2.5rem",
+    width: "2.5rem",
   },
   active: {
     backgroundColor: colorTokens.dockBgActive,
@@ -93,8 +92,8 @@ export const dockItemStyles = create({
  */
 export const dockItemIconStyles = create({
   icon: {
-    height: 18,
-    width: 18,
+    height: 16,
+    width: 16,
   },
 });
 
@@ -108,12 +107,12 @@ export const dockMarkStyles = create({
     transition: "transform 0.25s",
     backgroundColor: colorTokens.dockBgActive,
     position: "absolute",
-    height: "1.75rem", // TBD
-    top: "2.5rem", // TBD
-    width: "0.25rem", // TBD
+    height: "1.5rem",
+    top: "1.5rem",
+    width: "0.25rem",
   },
   offset: (activeIndex: number) => ({
-    transform: `translateY(calc(${activeIndex} * 4rem))`, // TBD
+    transform: `translateY(calc(${activeIndex} * 3.25rem))`,
   }),
   left: {
     right: 0,
