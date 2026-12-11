@@ -13,13 +13,15 @@
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Clean up the legacy Sidebar CSS variables after the Dock token migration.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Remove unused Sidebar and Header CSS variable declarations and their
+      Tailwind mappings after the StyleX token migration; full UI lint and
+      build pass.
 - [x] Inset `DockMark` by 1px on both sides to compensate for the borderless
       capsule while preserving the compact geometry; no premature shared style
       abstraction is introduced, and full UI lint and build pass.
