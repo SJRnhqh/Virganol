@@ -26,6 +26,7 @@ const refinedFiles = [
   "src/components/header/**",
   "src/components/workbench/index.ts",
   "src/components/workbench/MainWorkbench.tsx",
+  "src/components/workbench/dock/**",
   "src/icons/**",
   "src/store/**",
   "src/lib/index.ts",

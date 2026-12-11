@@ -18,6 +18,7 @@
     "!apps/ui/src/components/header/**",
     "!apps/ui/src/components/workbench/index.ts",
     "!apps/ui/src/components/workbench/MainWorkbench.tsx",
+    "!apps/ui/src/components/workbench/dock/**",
     "!apps/ui/src/icons/**",
     "!apps/ui/src/store/**",
     "!apps/ui/src/lib/index.ts",

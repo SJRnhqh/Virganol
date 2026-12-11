@@ -29,7 +29,6 @@ export const navigationDockStyles = create({
     width: "4rem",
   },
   closed: {
-    overflow: "hidden",
     width: 0,
   },
   dockedLeft: {

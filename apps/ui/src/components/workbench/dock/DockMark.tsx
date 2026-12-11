@@ -11,18 +11,12 @@ import { dockMarkStyles } from "@/styles";
  * 工作台的导航标记。
  */
 export function DockMark(): JSX.Element {
-  const activeIndex = useNavigationStore((state) =>
-    MODULE_IDS.indexOf(state.activeModuleId)
-  );
+  const activeIndex = useNavigationStore((state) => MODULE_IDS.indexOf(state.activeModuleId));
   const dockSide = useDockStore((state) => state.dockSide);
 
   return (
     <span
-      {...props(
-        dockMarkStyles.root,
-        dockMarkStyles.offset(activeIndex),
-        dockMarkStyles[dockSide]
-      )}
+      {...props(dockMarkStyles.root, dockMarkStyles.offset(activeIndex), dockMarkStyles[dockSide])}
     />
   );
 }

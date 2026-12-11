@@ -17,10 +17,7 @@ export function DockItem({ moduleId }: DockItemProps): JSX.Element {
 
   return (
     <button
-      {...props(
-        dockItemStyles.root,
-        isActive && dockItemStyles.active
-      )}
+      {...props(dockItemStyles.root, isActive && dockItemStyles.active)}
       onClick={() => handleActivate(moduleId)}
     >
       {dockItemIcons[moduleId]}

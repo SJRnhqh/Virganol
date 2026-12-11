@@ -27,9 +27,7 @@ export function NavigationDock(): JSX.Element {
       <nav
         {...props(
           navigationDockStyles.navigation,
-          dockSide === "left"
-            ? navigationDockStyles.capsuleLeft
-            : navigationDockStyles.capsuleRight
+          dockSide === "left" ? navigationDockStyles.capsuleLeft : navigationDockStyles.capsuleRight
         )}
       >
         {MODULE_IDS.map((moduleId) => (

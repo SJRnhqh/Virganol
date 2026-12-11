@@ -6,19 +6,21 @@
 
 ## Current
 
-- [ ] Evaluate the refined dock components and related style files for the
-      oxfmt and ESLint allowlists.
+- [ ] Review `ModuleStage` internals, including placeholder display names.
 
 ## Planned
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Review `ModuleStage` internals, including placeholder display names.
 - [ ] Review the sidebar and navigation store/type contracts.
 - [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
+- [x] Complete the first-pass Dock refinement by adding the entire dock
+      directory to the oxfmt and ESLint refined scopes, formatting its
+      components, and removing redundant closed overflow from the borderless
+      capsule; full format checks, UI lint, and build pass.
 - [x] Remove unused Sidebar and Header CSS variable declarations and their
       Tailwind mappings after the StyleX token migration; full UI lint and
       build pass.
