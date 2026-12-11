@@ -23,74 +23,49 @@ export const mainWorkbenchStyles = create({
  */
 export const navigationDockStyles = create({
   root: {
+    transition: "width 0.5s ease-in-out",
     display: "flex",
-    transitionDuration: "0.5s",
-    transitionProperty: "width",
-    transitionTimingFunction: "ease-in-out",
-    width: "4.5rem", // TBD
+    width: "4.5rem",
   },
   closed: {
+    overflow: "hidden",
     width: 0,
   },
-  alignLeft: { // TBD
-    justifyContent: "flex-start",
-  },
-  alignRight: {
+  left: {
     justifyContent: "flex-end",
   },
   dock: {
     alignItems: "center",
-    display: "flex",
-    flexDirection: "column",
-    flexShrink: 0,
-    justifyContent: "center",
-    transform: "translateX(0)",
-    transitionDelay: "0.2s",
-    transitionDuration: "0.5s",
-    transitionProperty: "transform",
-    transitionTimingFunction: "ease-out",
-    willChange: "transform",
-    height: "100%",
-    width: "4.5rem",
+    display: "grid",
+    flexShrink: 0, // TBD
+    width: "4.5rem", // TBD
   },
-  dockClosedLeft: {
-    transform: "translateX(-2.5rem)",
-  },
-  dockClosedRight: {
-    transform: "translateX(2.5rem)",
-  },
-  navigation: {
+  navigation: { // TBD
     borderColor: "var(--sidebar-border)",
     borderStyle: "solid",
+    borderWidth: "1px",
     gap: "1.25rem",
-    paddingBlock: '2rem',
-    paddingInline: '0.75rem',
+    paddingBlock: "2rem",
+    paddingInline: "0.75rem",
     alignItems: "center",
     backgroundColor: "var(--sidebar-bg)",
     display: "flex",
     flexDirection: "column",
     position: "relative",
-    width: "100%",
   },
   navigationLeft: {
-    borderBottomLeftRadius: '0',
-    borderBottomRightRadius: '1.5rem',
-    borderBottomWidth: '1px',
-    borderLeftWidth: '0',
-    borderRightWidth: '1px',
-    borderTopLeftRadius: '0',
-    borderTopRightRadius: '1.5rem',
-    borderTopWidth: '1px',
+    borderBottomLeftRadius: "0",
+    borderBottomRightRadius: "1.5rem",
+    borderLeftWidth: 0,
+    borderTopLeftRadius: "0",
+    borderTopRightRadius: "1.5rem",
   },
   navigationRight: {
-    borderBottomLeftRadius: '1.5rem',
-    borderBottomRightRadius: '0',
-    borderBottomWidth: '1px',
-    borderLeftWidth: '1px',
-    borderRightWidth: '0',
-    borderTopLeftRadius: '1.5rem',
-    borderTopRightRadius: '0',
-    borderTopWidth: '1px',
+    borderBottomLeftRadius: "1.5rem",
+    borderBottomRightRadius: "0",
+    borderRightWidth: 0,
+    borderTopLeftRadius: "1.5rem",
+    borderTopRightRadius: "0",
   },
 });
 
@@ -144,10 +119,9 @@ export const dockItemIconStyles = create({
 export const dockMarkStyles = create({
   root: {
     borderRadius: "0.125rem",
+    transition: "transform 0.25s",
     backgroundColor: colorTokens.dockBgActive,
     position: "absolute",
-    transitionDuration: "0.25s",
-    transitionProperty: "transform",
     height: "1.75rem", // TBD
     top: "2.5rem", // TBD
     width: "0.25rem", // TBD

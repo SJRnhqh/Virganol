@@ -6,8 +6,9 @@
 
 ## Current
 
-- [ ] Continue the `NavigationDock` style review from `alignLeft`, then resolve
-      the remaining DockItem and `DockMark` geometry TBDs together.
+- [ ] Review `navigation` and dock width/`flexShrink` geometry, including the
+      remaining 3px min-content discrepancy, then resolve the DockItem and
+      `DockMark` geometry TBDs together.
 
 ## Planned
 
@@ -22,6 +23,10 @@
 
 ## Completed
 
+- [x] Streamline `NavigationDock` conditionals and styles, consolidate
+      transitions and borders, use grid for dock centering, and replace extra
+      closed transforms with root width/overflow; paired Chromium/WKWebView
+      experiments guide the removals, with full UI lint and build passing.
 - [x] Simplify `NavigationDock` root/dock styles with open-state defaults,
       removing redundant layout fields and the empty opacity variant, and
       renaming `rootClosed` to `closed`; paired Chromium/WKWebView experiments

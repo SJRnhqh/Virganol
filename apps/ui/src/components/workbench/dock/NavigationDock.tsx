@@ -21,18 +21,10 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
       {...props(
         navigationDockStyles.root,
         !isOpen && navigationDockStyles.closed,
-        dockSide === "left" ? navigationDockStyles.alignRight : navigationDockStyles.alignLeft
+        dockSide === "left" && navigationDockStyles.left
       )}
     >
-      <div
-        {...props(
-          navigationDockStyles.dock,
-          !isOpen &&
-            (dockSide === "left"
-              ? navigationDockStyles.dockClosedLeft
-              : navigationDockStyles.dockClosedRight)
-        )}
-      >
+      <div {...props(navigationDockStyles.dock)}>
         <nav
           {...props(
             navigationDockStyles.navigation,
