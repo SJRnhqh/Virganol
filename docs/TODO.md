@@ -18,6 +18,10 @@
 
 ## Completed
 
+- [x] Add bilingual field documentation to `DockItemProps.moduleId` and
+      `WindowControlsProps.isMaximized`, matching the `types/state` standard;
+      targeted oxfmt and ESLint checks pass.
+
 - [x] Migrate `ModuleStage` layout and its keyed enter animation to StyleX,
       consolidate the JSX into a single `main`, and inline the keyframes; full
       UI lint, format checks, and build pass.

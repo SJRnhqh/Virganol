@@ -6,5 +6,9 @@ import type { ModuleId } from "../common";
  * 工作台的导航项属性。
  */
 export interface DockItemProps {
+  /** Module identifier.
+   *
+   * 模块标识。
+   */
   moduleId: ModuleId;
 }
