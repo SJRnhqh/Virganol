@@ -12,8 +12,6 @@
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Review the sidebar and navigation store/type contracts.
-- [ ] Refine the sidebar-related hooks and their subscriptions.
 
 ## Completed
 
