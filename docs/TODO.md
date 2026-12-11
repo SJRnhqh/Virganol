@@ -20,6 +20,9 @@
 
 ## Completed
 
+- [x] Inset `DockMark` by 1px on both sides to compensate for the borderless
+      capsule while preserving the compact geometry; no premature shared style
+      abstraction is introduced, and full UI lint and build pass.
 - [x] Finalize compact Dock geometry with 40px items, 16px icons, 12px gaps,
       16px block padding, 20px capsule radii, and synchronized 24px Mark
       height/52px offsets; remove navigation width and all completed geometry

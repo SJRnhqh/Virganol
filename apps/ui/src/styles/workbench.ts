@@ -115,9 +115,9 @@ export const dockMarkStyles = create({
     transform: `translateY(calc(${activeIndex} * 3.25rem))`,
   }),
   left: {
-    right: 0,
+    right: "0.0625rem",
   },
   right: {
-    left: 0,
+    left: "0.0625rem",
   },
 });
