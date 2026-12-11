@@ -9,6 +9,7 @@ import { bosquet } from "./themes/bosquet.stylex";
  */
 export const colorTokens = defineVars({
   bg: bosquet.light.dominant,
+  dockBg: bosquet.light.tonic,
   dockBgActive: bosquet.light.dominant,
   dockBgHover: bosquet.light.mediant,
   dockIcon: bosquet.light.subdominant,

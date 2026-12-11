@@ -24,48 +24,34 @@ export const mainWorkbenchStyles = create({
 export const navigationDockStyles = create({
   root: {
     transition: "width 0.5s ease-in-out",
-    display: "flex",
+    alignItems: "center",
+    display: "grid",
     width: "4.5rem",
   },
   closed: {
     overflow: "hidden",
     width: 0,
   },
-  left: {
-    justifyContent: "flex-end",
+  dockedLeft: {
+    justifyContent: "end",
   },
-  dock: {
-    alignItems: "center",
+  navigation: {
+    gap: "1.25rem", // TBD
+    paddingBlock: "2rem", // TBD
+    paddingInline: "0.75rem", // TBD
+    backgroundColor: colorTokens.dockBg,
     display: "grid",
-    flexShrink: 0, // TBD
+    justifyItems: "center",
+    position: "relative",
     width: "4.5rem", // TBD
   },
-  navigation: { // TBD
-    borderColor: "var(--sidebar-border)",
-    borderStyle: "solid",
-    borderWidth: "1px",
-    gap: "1.25rem",
-    paddingBlock: "2rem",
-    paddingInline: "0.75rem",
-    alignItems: "center",
-    backgroundColor: "var(--sidebar-bg)",
-    display: "flex",
-    flexDirection: "column",
-    position: "relative",
+  capsuleLeft: {
+    borderBottomRightRadius: "1.5rem", // TBD
+    borderTopRightRadius: "1.5rem", // TBD
   },
-  navigationLeft: {
-    borderBottomLeftRadius: "0",
-    borderBottomRightRadius: "1.5rem",
-    borderLeftWidth: 0,
-    borderTopLeftRadius: "0",
-    borderTopRightRadius: "1.5rem",
-  },
-  navigationRight: {
-    borderBottomLeftRadius: "1.5rem",
-    borderBottomRightRadius: "0",
-    borderRightWidth: 0,
-    borderTopLeftRadius: "1.5rem",
-    borderTopRightRadius: "0",
+  capsuleRight: {
+    borderBottomLeftRadius: "1.5rem", // TBD
+    borderTopLeftRadius: "1.5rem", // TBD
   },
 });
 

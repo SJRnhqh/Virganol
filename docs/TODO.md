@@ -6,15 +6,15 @@
 
 ## Current
 
-- [ ] Review `navigation` and dock width/`flexShrink` geometry, including the
-      remaining 3px min-content discrepancy, then resolve the DockItem and
-      `DockMark` geometry TBDs together.
+- [ ] Resolve the remaining geometry TBDs in `navigation` width/gap/padding
+      and `capsuleLeft`/`capsuleRight` radii, then review DockItem and
+      `DockMark` geometry together.
 
 ## Planned
 
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
-- [ ] Review the remaining dock background and border color roles.
+- [ ] Clean up the legacy Sidebar CSS variables after the Dock token migration.
 - [ ] Evaluate the refined dock components and related style files for the
       oxfmt and ESLint allowlists after the geometry review.
 - [ ] Review `ModuleStage` internals, including placeholder display names.
@@ -23,6 +23,11 @@
 
 ## Completed
 
+- [x] Merge `NavigationDock` into root/navigation layers, use grid for root
+      and navigation alignment, remove the capsule border and obsolete shrink
+      logic, rename side variants to `dockedLeft`/`capsuleLeft`/`capsuleRight`,
+      and tokenize `dockBg`; paired Chromium/WKWebView geometry checks pass,
+      with full UI lint and build passing.
 - [x] Streamline `NavigationDock` conditionals and styles, consolidate
       transitions and borders, use grid for dock centering, and replace extra
       closed transforms with root width/overflow; paired Chromium/WKWebView

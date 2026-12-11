@@ -21,25 +21,23 @@ export function NavigationDock(): JSX.Element { // TBD：Store/Hooks/JSX/Styles
       {...props(
         navigationDockStyles.root,
         !isOpen && navigationDockStyles.closed,
-        dockSide === "left" && navigationDockStyles.left
+        dockSide === "left" && navigationDockStyles.dockedLeft
       )}
     >
-      <div {...props(navigationDockStyles.dock)}>
-        <nav
-          {...props(
-            navigationDockStyles.navigation,
-            dockSide === "left"
-              ? navigationDockStyles.navigationLeft
-              : navigationDockStyles.navigationRight
-          )}
-        >
-          {MODULE_IDS.map((moduleId) => (
-            <DockItem key={moduleId} moduleId={moduleId} />
-          ))}
+      <nav
+        {...props(
+          navigationDockStyles.navigation,
+          dockSide === "left"
+            ? navigationDockStyles.capsuleLeft
+            : navigationDockStyles.capsuleRight
+        )}
+      >
+        {MODULE_IDS.map((moduleId) => (
+          <DockItem key={moduleId} moduleId={moduleId} />
+        ))}
 
-          <DockMark />
-        </nav>
-      </div>
+        <DockMark />
+      </nav>
     </aside>
   );
 }
