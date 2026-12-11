@@ -1,5 +1,5 @@
 // apps/ui/src/styles/workbench.ts
-import { create } from "@stylexjs/stylex";
+import { create, keyframes } from "@stylexjs/stylex";
 
 import { colorTokens } from "./token.stylex";
 
@@ -118,5 +118,36 @@ export const dockMarkStyles = create({
   },
   right: {
     left: "0.0625rem",
+  },
+});
+
+/** Module workspace styles of the workbench.
+ *
+ * 工作台的模块工作区样式。
+ */
+export const moduleStageStyles = create({ // TBD: styles
+  root: {
+    padding: "1.5rem",
+    flex: "1",
+    animationDuration: "0.15s",
+    animationName: keyframes({
+      from: {
+        filter: "blur(4px)",
+        opacity: 0,
+        transform: "scale(1.01)",
+      },
+      to: {
+        filter: "blur(0px)",
+        opacity: 1,
+        transform: "scale(1)",
+      },
+    }),
+    animationTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    backgroundColor: colorTokens.bg,
+    isolation: "isolate",
+    position: "relative",
+    height: "100%",
+    minWidth: 0,
+    width: "100%",
   },
 });

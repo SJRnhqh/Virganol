@@ -10,6 +10,7 @@ export {
   dockItemIconStyles,
   dockItemStyles,
   mainWorkbenchStyles,
+  moduleStageStyles,
   navigationDockStyles,
   dockMarkStyles,
 } from "./workbench";

@@ -6,8 +6,8 @@
 
 ## Current
 
-- [ ] Migrate `ModuleStage` JSX styling to StyleX while preserving its layout and
-      transitions.
+- [ ] Resolve the `ModuleStage` JSX TBD.
+- [ ] Resolve the `moduleStageStyles` TBD.
 
 ## Planned
 
@@ -17,6 +17,10 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Migrate `ModuleStage` layout and its keyed enter animation to StyleX,
+      consolidate the JSX into a single `main`, and inline the keyframes; full
+      UI lint, format checks, and build pass.
 
 - [x] Decouple `ModuleStage` from feature implementations, temporarily render
       `DevelopingView` for every module including `spirit`, inline the minimal
