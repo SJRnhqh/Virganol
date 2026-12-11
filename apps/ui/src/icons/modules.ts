@@ -2,6 +2,7 @@
 import {
   Beer,
   Bot,
+  Castle,
   FlaskConical,
   Hexagon,
   type LucideIcon,
@@ -17,6 +18,7 @@ import type { ModuleId } from "@/types";
  * 模块标识图标。
  */
 export const MODULE_ICONS = {
+  manor: Castle,
   spirit: Bot,
   script: ScrollText,
   comb: Hexagon,

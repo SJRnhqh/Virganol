@@ -4,4 +4,12 @@
  *
  * 模块标识。
  */
-export type ModuleId = "spirit" | "script" | "comb" | "mead" | "cellar" | "apiary" | "bar";
+export type ModuleId =
+  | "manor"
+  | "spirit"
+  | "script"
+  | "comb"
+  | "mead"
+  | "cellar"
+  | "apiary"
+  | "bar";

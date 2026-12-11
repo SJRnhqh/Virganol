@@ -6,15 +6,22 @@
 
 ## Current
 
-- [ ] Review `ModuleStage` internals, including placeholder display names.
+- [ ] Decouple `ModuleStage` from feature implementations, temporarily render
+      `DevelopingView` for every module including `spirit`, and keep only
+      minimal shell contracts for module identity, icons, and view composition.
 
 ## Planned
 
+- [ ] Review feature internals and reintroduce feature views through minimal
+      module-view contracts after the workbench shell is stable.
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
 
 ## Completed
 
+- [x] Add `manor` as the eighth module with a `Castle` icon, registering its
+      identifier, module tuple, and icon mapping so it becomes the default
+      landing module; full format checks, UI lint, and build pass.
 - [x] Complete the first-pass Dock refinement by adding the entire dock
       directory to the oxfmt and ESLint refined scopes, formatting its
       components, and removing redundant closed overflow from the borderless

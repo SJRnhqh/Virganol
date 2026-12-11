@@ -6,6 +6,7 @@ import type { ModuleId } from "@/types";
  * 模块标识常量。
  */
 export const MODULE_IDS = [
+  "manor",
   "spirit",
   "script",
   "comb",
