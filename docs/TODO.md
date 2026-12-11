@@ -6,9 +6,8 @@
 
 ## Current
 
-- [ ] Decouple `ModuleStage` from feature implementations, temporarily render
-      `DevelopingView` for every module including `spirit`, and keep only
-      minimal shell contracts for module identity, icons, and view composition.
+- [ ] Migrate `ModuleStage` JSX styling to StyleX while preserving its layout and
+      transitions.
 
 ## Planned
 
@@ -18,6 +17,11 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Decouple `ModuleStage` from feature implementations, temporarily render
+      `DevelopingView` for every module including `spirit`, inline the minimal
+      view composition with `activeModuleId`, and retain only module identity
+      and icon contracts; targeted ESLint and UI build pass.
 
 - [x] Add `manor` as the eighth module with a `Castle` icon, registering its
       identifier, module tuple, and icon mapping so it becomes the default
