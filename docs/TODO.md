@@ -6,8 +6,8 @@
 
 ## Current
 
-- [ ] Review `NavigationDock` JSX and styles, resolving the remaining DockItem
-      and `DockMark` geometry TBDs together.
+- [ ] Continue the `NavigationDock` style review from `alignLeft`, then resolve
+      the remaining DockItem and `DockMark` geometry TBDs together.
 
 ## Planned
 
@@ -22,6 +22,11 @@
 
 ## Completed
 
+- [x] Simplify `NavigationDock` root/dock styles with open-state defaults,
+      removing redundant layout fields and the empty opacity variant, and
+      renaming `rootClosed` to `closed`; paired Chromium/WKWebView experiments
+      validate the layout and overflow decisions, with full UI lint and build
+      passing.
 - [x] Rename the supporting Bosquet roles to `melody`/`harmony`/`bass` and
       `pad`, and align the light/dark role contracts with commented
       `pine.white` placeholders for dark `subdominant` and `mediant`; UI build

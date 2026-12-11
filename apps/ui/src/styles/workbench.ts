@@ -21,26 +21,18 @@ export const mainWorkbenchStyles = create({
  *
  * 工作台的导航坞样式。
  */
-export const navigationDockStyles = create({ // TBD
+export const navigationDockStyles = create({
   root: {
     display: "flex",
-    flexShrink: 0,
-    position: "relative",
     transitionDuration: "0.5s",
     transitionProperty: "width",
     transitionTimingFunction: "ease-in-out",
-    zIndex: 40,
-    height: "100%",
-    width: "4.5rem",
+    width: "4.5rem", // TBD
   },
-  rootClosed: {
-    overflow: "hidden",
+  closed: {
     width: 0,
   },
-  rootOpen: {
-    overflow: "visible",
-  },
-  alignLeft: {
+  alignLeft: { // TBD
     justifyContent: "flex-start",
   },
   alignRight: {
@@ -52,25 +44,14 @@ export const navigationDockStyles = create({ // TBD
     flexDirection: "column",
     flexShrink: 0,
     justifyContent: "center",
-    transform: "translateZ(0)",
-    transitionProperty: "all",
-    transitionTimingFunction: "ease-in-out",
-    willChange: "transform",
-    height: "100%",
-    width: "4.5rem",
-  },
-  dockOpen: {
-    opacity: 1,
     transform: "translateX(0)",
     transitionDelay: "0.2s",
     transitionDuration: "0.5s",
+    transitionProperty: "transform",
     transitionTimingFunction: "ease-out",
-  },
-  dockClosed: {
-    opacity: 0,
-    transitionDelay: "0s",
-    transitionDuration: "0.2s",
-    transitionTimingFunction: "ease-in",
+    willChange: "transform",
+    height: "100%",
+    width: "4.5rem",
   },
   dockClosedLeft: {
     transform: "translateX(-2.5rem)",
