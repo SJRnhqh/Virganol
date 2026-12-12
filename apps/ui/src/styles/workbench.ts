@@ -151,3 +151,74 @@ export const moduleStageStyles = create({ // TBD: styles
     width: "100%",
   },
 });
+
+/** Developing view styles of the workbench.
+ *
+ * 工作台的开发中视图样式。
+ */
+export const developingViewStyles = create({ // TBD: styles
+  root: {
+    alignItems: "center",
+    animationDuration: "0.5s",
+    animationName: keyframes({
+      from: {
+        opacity: 0,
+        transform: "scale(0.95)",
+      },
+      to: {
+        opacity: 1,
+        transform: "scale(1)",
+      },
+    }),
+    backgroundColor: colorTokens.bg,
+    display: "flex",
+    flexDirection: "column",
+    height: "100%",
+    justifyContent: "center",
+    width: "100%",
+  },
+  illustration: {
+    marginBottom: "1.5rem",
+    position: "relative",
+  },
+  icon: {
+    color: colorTokens.fg,
+    height: 80,
+    width: 80,
+  },
+  rocket: {
+    animationDuration: "1s",
+    animationIterationCount: "infinite",
+    animationName: keyframes({
+      "0%, 100%": {
+        animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)",
+        transform: "translateY(-25%)",
+      },
+      "50%": {
+        animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
+        transform: "none",
+      },
+    }),
+    color: colorTokens.developingRocket,
+    height: 24,
+    position: "absolute",
+    right: "-0.5rem",
+    top: "-0.5rem",
+    width: 24,
+  },
+  title: {
+    color: colorTokens.fg,
+    fontSize: "1.25rem",
+    fontWeight: 500,
+    letterSpacing: "-0.025em",
+    lineHeight: "1.75rem",
+  },
+  description: {
+    color: colorTokens.fg,
+    fontSize: "0.875rem",
+    fontStyle: "italic",
+    fontWeight: 300,
+    lineHeight: "1.25rem",
+    marginTop: "0.5rem",
+  },
+});

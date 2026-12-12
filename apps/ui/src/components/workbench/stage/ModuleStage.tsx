@@ -4,7 +4,6 @@ import type { JSX } from "react";
 
 import { useNavigationStore } from "@/store";
 import { moduleStageStyles } from "@/styles";
-import { MODULE_ICONS } from "@/icons";
 import { DevelopingView } from "./DevelopingView";
 
 /** Module workspace of the workbench.
@@ -16,7 +15,7 @@ export function ModuleStage(): JSX.Element {
 
   return ( // TBD: JSX
     <main {...props(moduleStageStyles.root)} key={activeModuleId}>
-      <DevelopingView icon={MODULE_ICONS[activeModuleId]} title={activeModuleId} />
+      <DevelopingView moduleId={activeModuleId} />
     </main>
   );
 }

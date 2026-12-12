@@ -1,42 +1,32 @@
 // apps/ui/src/components/workbench/stage/DevelopingView.tsx
-import { type LucideIcon, Rocket } from "lucide-react";
+import { props } from "@stylexjs/stylex";
+import { Rocket } from "lucide-react";
+import { createElement } from "react";
 
-/** Placeholder view shown for decks that are still under development.
+import type { DevelopingViewProps } from "@/types";
+import { developingViewStyles } from "@/styles";
+import { MODULE_ICONS } from "@/icons";
+
+/** Developing view of the workbench.
  *
- * 尚未开发的工位所显示的占位视图。
+ * 工作台的开发中视图。
  */
-export const DevelopingView = ({ title, icon: Icon }: DevelopingViewProps) => {
-  return (
-    <div className="flex flex-col items-center justify-center h-full w-full bg-main-bg animate-in fade-in zoom-in duration-500">
-      <div className="relative mb-6">
-        <Icon className="text-primary/10" size={80} strokeWidth={1} />
-        <Rocket className="absolute -top-2 -right-2 text-rose-400 animate-bounce" size={24} />
+export const DevelopingView = ({ moduleId }: DevelopingViewProps) => {
+  return ( // TBD: JSX
+    <div {...props(developingViewStyles.root)}>
+      <div {...props(developingViewStyles.illustration)}>
+        {createElement(MODULE_ICONS[moduleId], {
+          ...props(developingViewStyles.icon),
+          strokeWidth: 1,
+        })}
+        <Rocket {...props(developingViewStyles.rocket)} />
       </div>
 
-      <h2 className="text-xl font-medium text-primary/60 tracking-tight">{title}</h2>
+      <h2 {...props(developingViewStyles.title)}>{moduleId}</h2>
 
-      <p className="mt-2 text-sm text-primary/30 font-light italic">
+      <p {...props(developingViewStyles.description)}>
         "Refining Nectar into specialized Mead... the brewing takes time."
       </p>
     </div>
   );
 };
-
-/** Props for the developing-deck placeholder view.
- *
- * 未开发工位占位视图的属性。
- */
-interface DevelopingViewProps {
-  /**
-   * Title displayed under the icon.
-   *
-   * 图标下方显示的标题。
-   */
-  title: string;
-  /**
-   * Lucide icon rendered as the background glyph.
-   *
-   * 作为背景大图标渲染的图标组件。
-   */
-  icon: LucideIcon;
-}

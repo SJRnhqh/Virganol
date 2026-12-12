@@ -6,8 +6,10 @@
 
 ## Current
 
-- [ ] Resolve the `ModuleStage` JSX TBD.
-- [ ] Resolve the `moduleStageStyles` TBD.
+- [ ] Review `ModuleStage` JSX against `moduleStageStyles`.
+- [ ] Review `DevelopingView` JSX against `developingViewStyles`.
+- [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
+      the JSX and style reviews.
 
 ## Planned
 
@@ -17,6 +19,11 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Migrate `DevelopingView` to StyleX with semantic `fg` and
+      `developingRocket` tokens and CSS keyframes, pass `moduleId` from
+      `ModuleStage` for internal icon resolution, and align its workbench
+      documentation; full UI lint and build pass.
 
 - [x] Extract a private `ModuleIdProps` in the types layer and expose
       `DockItemProps` and `DevelopingViewProps` as semantic aliases through the
