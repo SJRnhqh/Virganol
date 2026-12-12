@@ -18,6 +18,10 @@
 
 ## Completed
 
+- [x] Extract a private `ModuleIdProps` in the types layer and expose
+      `DockItemProps` and `DevelopingViewProps` as semantic aliases through the
+      types barrels.
+
 - [x] Add bilingual field documentation to `DockItemProps.moduleId` and
       `WindowControlsProps.isMaximized`, matching the `types/state` standard;
       targeted oxfmt and ESLint checks pass.
