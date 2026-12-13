@@ -13,8 +13,8 @@ import { DevelopingView } from "./DevelopingView";
 export function ModuleStage(): JSX.Element {
   const activeModuleId = useNavigationStore((state) => state.activeModuleId);
 
-  return ( // TBD: JSX
-    <main {...props(moduleStageStyles.root)} key={activeModuleId}>
+  return (
+    <main {...props(moduleStageStyles.root)}>
       <DevelopingView moduleId={activeModuleId} />
     </main>
   );

@@ -6,7 +6,6 @@
 
 ## Current
 
-- [ ] Review `ModuleStage` JSX against `moduleStageStyles`.
 - [ ] Review `DevelopingView` JSX against `developingViewStyles`.
 - [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
       the JSX and style reviews.
@@ -19,6 +18,10 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Simplify `ModuleStage` to a single unkeyed `main`, remove its enter
+      animation and redundant layout declarations, and inherit the default
+      foreground from `MainWorkbench`; full UI lint and build pass.
 
 - [x] Ignore `dev/resources/plugins/` so locally managed plugin logo assets stay
       out of version control.

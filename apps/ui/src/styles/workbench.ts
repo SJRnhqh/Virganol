@@ -10,6 +10,7 @@ import { colorTokens } from "./token.stylex";
 export const mainWorkbenchStyles = create({
   root: {
     flex: "1",
+    color: colorTokens.fg,
     display: "flex",
   },
   mirrored: {
@@ -125,30 +126,9 @@ export const dockMarkStyles = create({
  *
  * 工作台的模块工作区样式。
  */
-export const moduleStageStyles = create({ // TBD: styles
+export const moduleStageStyles = create({
   root: {
-    padding: "1.5rem",
     flex: "1",
-    animationDuration: "0.15s",
-    animationName: keyframes({
-      from: {
-        filter: "blur(4px)",
-        opacity: 0,
-        transform: "scale(1.01)",
-      },
-      to: {
-        filter: "blur(0px)",
-        opacity: 1,
-        transform: "scale(1)",
-      },
-    }),
-    animationTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-    backgroundColor: colorTokens.bg,
-    isolation: "isolate",
-    position: "relative",
-    height: "100%",
-    minWidth: 0,
-    width: "100%",
   },
 });
 
