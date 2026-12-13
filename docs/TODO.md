@@ -19,6 +19,11 @@
 
 ## Completed
 
+- [x] Replace the `DevelopingView` title and Rocket with a centered module icon,
+      a two-line tagline, and an inline Barrel with three staggered rising
+      bubbles; simplify the root and icon styles, rename the accent token,
+      support reduced motion, and pass full UI lint and build.
+
 - [x] Simplify `ModuleStage` to a single unkeyed `main`, remove its enter
       animation and redundant layout declarations, and inherit the default
       foreground from `MainWorkbench`; full UI lint and build pass.

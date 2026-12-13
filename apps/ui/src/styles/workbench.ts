@@ -136,69 +136,60 @@ export const moduleStageStyles = create({
  *
  * 工作台的开发中视图样式。
  */
-export const developingViewStyles = create({ // TBD: styles
+export const developingViewStyles = create({
   root: {
-    alignItems: "center",
-    animationDuration: "0.5s",
-    animationName: keyframes({
-      from: {
-        opacity: 0,
-        transform: "scale(0.95)",
-      },
-      to: {
-        opacity: 1,
-        transform: "scale(1)",
-      },
-    }),
-    backgroundColor: colorTokens.bg,
-    display: "flex",
-    flexDirection: "column",
+    placeContent: "center",
+    display: "grid",
+    justifyItems: "center",
     height: "100%",
-    justifyContent: "center",
-    width: "100%",
   },
-  illustration: {
-    marginBottom: "1.5rem",
-    position: "relative",
-  },
-  icon: {
-    color: colorTokens.fg,
+  moduleIcon: {
     height: 80,
     width: 80,
   },
-  rocket: {
-    animationDuration: "1s",
+  barrel: { // TBD
+    color: colorTokens.developingAccent,
+    display: "inline-block",
+    position: "relative",
+    verticalAlign: "middle",
+    height: 20,
+    marginLeft: "0.5rem",
+    width: 20,
+  },
+  bubble: {
+    borderRadius: "50%",
+    animationDuration: "2.4s",
     animationIterationCount: "infinite",
-    animationName: keyframes({
-      "0%, 100%": {
-        animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)",
-        transform: "translateY(-25%)",
-      },
-      "50%": {
-        animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
-        transform: "none",
-      },
-    }),
-    color: colorTokens.developingRocket,
-    height: 24,
+    animationName: {
+      default: keyframes({
+        "0%": {
+          opacity: 0,
+          transform: "translateY(0) scale(0.7)",
+        },
+        "100%": {
+          opacity: 0,
+          transform: "translateY(-10px) scale(1)",
+        },
+        "50%": {
+          opacity: 0.8,
+        },
+      }),
+      "@media (prefers-reduced-motion: reduce)": "none",
+    },
+    animationTimingFunction: "ease-out",
+    backgroundColor: colorTokens.developingAccent,
+    opacity: 0,
     position: "absolute",
-    right: "-0.5rem",
-    top: "-0.5rem",
-    width: 24,
+    bottom: "0.875rem",
   },
-  title: {
-    color: colorTokens.fg,
-    fontSize: "1.25rem",
-    fontWeight: 500,
-    letterSpacing: "-0.025em",
-    lineHeight: "1.75rem",
-  },
-  description: {
-    color: colorTokens.fg,
-    fontSize: "0.875rem",
+  bubbleVariant: (left: number, size: number, delay: number) => ({
+    animationDelay: `${delay}s`,
+    height: size,
+    left,
+    width: size,
+  }),
+  tagline: {
     fontStyle: "italic",
-    fontWeight: 300,
-    lineHeight: "1.25rem",
-    marginTop: "0.5rem",
+    textAlign: "center",
   },
 });

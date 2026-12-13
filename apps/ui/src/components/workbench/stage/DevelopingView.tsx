@@ -1,6 +1,6 @@
 // apps/ui/src/components/workbench/stage/DevelopingView.tsx
 import { props } from "@stylexjs/stylex";
-import { Rocket } from "lucide-react";
+import { Barrel } from "lucide-react";
 import { createElement } from "react";
 
 import type { DevelopingViewProps } from "@/types";
@@ -12,20 +12,38 @@ import { MODULE_ICONS } from "@/icons";
  * 工作台的开发中视图。
  */
 export const DevelopingView = ({ moduleId }: DevelopingViewProps) => {
-  return ( // TBD: JSX
+  return (
     <div {...props(developingViewStyles.root)}>
-      <div {...props(developingViewStyles.illustration)}>
-        {createElement(MODULE_ICONS[moduleId], {
-          ...props(developingViewStyles.icon),
-          strokeWidth: 1,
-        })}
-        <Rocket {...props(developingViewStyles.rocket)} />
-      </div>
+      {createElement(MODULE_ICONS[moduleId], {
+        ...props(developingViewStyles.moduleIcon),
+        strokeWidth: 1,
+      })}
 
-      <h2 {...props(developingViewStyles.title)}>{moduleId}</h2>
-
-      <p {...props(developingViewStyles.description)}>
-        "Refining Nectar into specialized Mead... the brewing takes time."
+      <p {...props(developingViewStyles.tagline)}>
+        "Refining Nectar into specialized Mead...
+        <br />
+        the brewing takes time."
+        <span {...props(developingViewStyles.barrel)}>
+          <Barrel height={20} width={20} />
+          <span
+            {...props(
+              developingViewStyles.bubble,
+              developingViewStyles.bubbleVariant(5, 3, 0)
+            )}
+          />
+          <span
+            {...props(
+              developingViewStyles.bubble,
+              developingViewStyles.bubbleVariant(9, 3, 0.8)
+            )}
+          />
+          <span
+            {...props(
+              developingViewStyles.bubble,
+              developingViewStyles.bubbleVariant(13, 4, 1.6)
+            )}
+          />
+        </span>
       </p>
     </div>
   );
