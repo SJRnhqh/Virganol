@@ -53,3 +53,6 @@ bin/
 
 # CodeGraph
 .codegraph/
+
+# Local plugin resources
+dev/resources/plugins/

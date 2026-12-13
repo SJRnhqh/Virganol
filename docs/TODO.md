@@ -20,6 +20,9 @@
 
 ## Completed
 
+- [x] Ignore `dev/resources/plugins/` so locally managed plugin logo assets stay
+      out of version control.
+
 - [x] Migrate `DevelopingView` to StyleX with semantic `fg` and
       `developingRocket` tokens and CSS keyframes, pass `moduleId` from
       `ModuleStage` for internal icon resolution, and align its workbench
