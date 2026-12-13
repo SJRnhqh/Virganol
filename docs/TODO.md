@@ -28,8 +28,8 @@
       animation and redundant layout declarations, and inherit the default
       foreground from `MainWorkbench`; full UI lint and build pass.
 
-- [x] Ignore `dev/resources/plugins/` so locally managed plugin logo assets stay
-      out of version control.
+- [x] Ignore `dev/resources/logos/` and `dev/resources/plugins/` so locally
+      managed logo and plugin assets stay out of version control.
 
 - [x] Migrate `DevelopingView` to StyleX with semantic `fg` and
       `developingRocket` tokens and CSS keyframes, pass `moduleId` from
