@@ -28,7 +28,4 @@ export type DockShortcutDeps = Pick<DockState, "toggle" | "toggleDockSide">;
  *
  * 设置快捷键处理器的依赖。
  */
-export type SettingsShortcutDeps = Pick<
-  SettingsState,
-  "isOpen" | "open" | "close"
->;
+export type SettingsShortcutDeps = Pick<SettingsState, "isOpen" | "open" | "close">;

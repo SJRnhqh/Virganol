@@ -8,7 +8,7 @@ import { handleMainLayoutKeyDown } from "./handleMainLayoutKeyDown";
  *
  * 管理应用的外壳布局快捷键。
  */
-export function useMainLayoutShortcuts() {
+export function useMainLayoutShortcuts(): void {
   const toggle = useDockStore((state) => state.toggle);
   const toggleDockSide = useDockStore((state) => state.toggleDockSide);
   const isOpen = useSettingsStore((state) => state.isOpen);
@@ -20,12 +20,12 @@ export function useMainLayoutShortcuts() {
       dock: { toggle, toggleDockSide },
       settings: { isOpen, open, close },
     }),
-    [toggle, toggleDockSide, isOpen, open, close],
+    [toggle, toggleDockSide, isOpen, open, close]
   );
 
   const onKeyDown = useCallback(
     (event: KeyboardEvent) => handleMainLayoutKeyDown(event, deps),
-    [deps],
+    [deps]
   );
 
   useEffect(() => {

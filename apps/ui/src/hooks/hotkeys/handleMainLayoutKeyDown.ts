@@ -10,7 +10,7 @@ import { handleSettingsKeyDown } from "./handleSettingsKeyDown";
  */
 export function handleMainLayoutKeyDown(
   event: KeyboardEvent,
-  deps: MainLayoutShortcutDeps,
+  deps: MainLayoutShortcutDeps
 ): boolean {
   const target = event.target;
   const isEditable =

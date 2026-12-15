@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the `hooks` dependency allowlist for platform utilities.
+- [ ] Review `useWindowState` behavior and dependency contracts.
 
 ## Planned
 
@@ -25,3 +25,5 @@
 - [x] Memoize main layout shortcut dependency assembly to keep the event callback focused and stable.
 - [x] Simplify main layout shortcut dispatch with platform-aware modifiers, editable filtering, and Dock-first boolean short-circuiting.
 - [x] Align Dock handler naming and finalize Settings shortcut handling.
+- [x] Add `hooks/hotkeys` and all type modules to the ESLint and oxfmt refinement allowlists.
+- [x] Complete hotkeys and types refinement coverage with explicit return types and formatter alignment.

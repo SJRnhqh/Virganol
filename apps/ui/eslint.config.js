@@ -27,15 +27,12 @@ const refinedFiles = [
   "src/components/workbench/**",
   "src/icons/**",
   "src/store/**",
+  "src/hooks/hotkeys/**",
   "src/lib/index.ts",
   "src/lib/platform/**",
   "src/constants/index.ts",
   "src/constants/modules.ts",
-  "src/types/index.ts",
-  "src/types/common/**",
-  "src/types/props/**",
-  "src/types/state/**",
-  "src/types/settings.ts",
+  "src/types/**",
 ];
 
 const barrelFiles = [`src/${moduleDirs}/**/index.ts`];
