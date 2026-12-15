@@ -11,6 +11,7 @@ export function handleSidebarKeyDown(
   key: string,
   deps: DockShortcutDeps
 ): boolean {
+  // TBD
   if (!isMod || event.shiftKey) return false;
 
   switch (key) {

@@ -1,13 +1,14 @@
-// apps/ui/src/hooks/hotkeys/handleKeyDown.ts
-import type { ShortcutDeps } from "@/types";
+// apps/ui/src/hooks/hotkeys/handleMainLayoutKeyDown.ts
+import type { MainLayoutShortcutDeps } from "@/types";
 import { handleSettingsKeyDown } from "./handleSettingsKeyDown";
 import { handleSidebarKeyDown } from "./handleSidebarKeyDown";
 
-/** Dispatches global keyboard shortcuts.
+/** Handles keyboard shortcuts for the application's shell layout.
  *
- * 分发全局键盘快捷键。
+ * 处理应用的外壳布局快捷键。
  */
-export function handleKeyDown(event: KeyboardEvent, deps: ShortcutDeps) {
+export function handleMainLayoutKeyDown(event: KeyboardEvent, deps: MainLayoutShortcutDeps) {
+  // TBD
   const target = event.target;
   const isEditable =
     target instanceof HTMLElement &&
@@ -18,8 +19,8 @@ export function handleKeyDown(event: KeyboardEvent, deps: ShortcutDeps) {
 
   const { isMod, key } = normalizeShortcutKey(event);
 
-  if (handleSettingsKeyDown(event, isMod, key, deps.settings)) return;
-  handleSidebarKeyDown(event, isMod, key, deps.dock);
+  if (handleSidebarKeyDown(event, isMod, key, deps.dock)) return;
+  handleSettingsKeyDown(event, isMod, key, deps.settings);
 }
 
 /** Normalizes shortcut input.
@@ -27,6 +28,7 @@ export function handleKeyDown(event: KeyboardEvent, deps: ShortcutDeps) {
  * 规范化快捷键输入。
  */
 function normalizeShortcutKey(event: KeyboardEvent) {
+  // TBD
   const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.userAgent);
   const isMod = isMac ? event.metaKey : event.ctrlKey;
   const key = event.key.toLowerCase();

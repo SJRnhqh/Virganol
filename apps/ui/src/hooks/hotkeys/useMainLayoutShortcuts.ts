@@ -1,37 +1,31 @@
 // apps/ui/src/hooks/hotkeys/useMainLayoutShortcuts.ts
-import { useEffect } from "react";
-import { useShallow } from "zustand/react/shallow";
+import { useCallback, useEffect } from "react";
 
 import { useDockStore, useSettingsStore } from "@/store";
-import { handleKeyDown } from "./handleKeyDown";
+import { handleMainLayoutKeyDown } from "./handleMainLayoutKeyDown";
 
 /** Manages keyboard shortcuts for the application's shell layout.
  *
  * 管理应用的外壳布局快捷键。
  */
-export function useMainLayoutShortcuts() { // TBD
-  const { isOpen, open, close } = useSettingsStore(
-    useShallow((state) => ({
-      isOpen: state.isOpen,
-      open: state.open,
-      close: state.close,
-    })),
-  );
-  const { toggle, toggleDockSide } = useDockStore(
-    useShallow((state) => ({
-      toggle: state.toggle,
-      toggleDockSide: state.toggleDockSide,
-    })),
+export function useMainLayoutShortcuts() {
+  const toggle = useDockStore((state) => state.toggle);
+  const toggleDockSide = useDockStore((state) => state.toggleDockSide);
+  const isOpen = useSettingsStore((state) => state.isOpen);
+  const open = useSettingsStore((state) => state.open);
+  const close = useSettingsStore((state) => state.close);
+
+  const onKeyDown = useCallback(
+    (event: KeyboardEvent) =>
+      handleMainLayoutKeyDown(event, {
+        dock: { toggle, toggleDockSide },
+        settings: { isOpen, open, close },
+      }),
+    [toggle, toggleDockSide, isOpen, open, close],
   );
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) =>
-      handleKeyDown(event, {
-        settings: { isOpen, open, close },
-        dock: { toggle, toggleDockSide },
-      });
-
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen, open, close, toggle, toggleDockSide]);
+  }, [onKeyDown]);
 }

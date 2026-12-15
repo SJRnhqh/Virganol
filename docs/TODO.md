@@ -21,3 +21,4 @@
 - [x] Migrate two TypeScript import rules and six ESLint Core rules to RSLint, fixing two type-only side-effect imports in bot hooks.
 - [x] Migrate `no-restricted-imports` and `no-restricted-exports` to RSLint with 216/213-file coverage, completing 17 of 81 candidates.
 - [x] Rename the layout shortcut hook to `useMainLayoutShortcuts` and align its application-shell documentation.
+- [x] Refine main layout shortcut subscriptions, dispatcher naming, and dependency types; mark remaining hotkey handlers for detailed review.

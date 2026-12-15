@@ -11,6 +11,7 @@ export function handleSettingsKeyDown(
   key: string,
   deps: SettingsShortcutDeps
 ): boolean {
+  // TBD
   switch (key) {
     case ",":
       if (!isMod) return false;
