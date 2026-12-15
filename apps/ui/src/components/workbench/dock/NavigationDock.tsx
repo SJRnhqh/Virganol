@@ -16,20 +16,11 @@ export function NavigationDock(): JSX.Element {
   const isOpen = useDockStore((state) => state.isOpen);
   const dockSide = useDockStore((state) => state.dockSide);
 
+  const { root, closed, dockedLeft, navigation, capsuleLeft, capsuleRight } = navigationDockStyles;
+
   return (
-    <aside
-      {...props(
-        navigationDockStyles.root,
-        !isOpen && navigationDockStyles.closed,
-        dockSide === "left" && navigationDockStyles.dockedLeft
-      )}
-    >
-      <nav
-        {...props(
-          navigationDockStyles.navigation,
-          dockSide === "left" ? navigationDockStyles.capsuleLeft : navigationDockStyles.capsuleRight
-        )}
-      >
+    <aside {...props(root, !isOpen && closed, dockSide === "left" && dockedLeft)}>
+      <nav {...props(navigation, dockSide === "left" ? capsuleLeft : capsuleRight)}>
         {MODULE_IDS.map((moduleId) => (
           <DockItem key={moduleId} moduleId={moduleId} />
         ))}

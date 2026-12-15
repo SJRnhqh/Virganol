@@ -10,8 +10,10 @@ import { DevelopingView } from "./DevelopingView";
  * 工作台的模块工作区。
  */
 export function ModuleStage(): JSX.Element {
+  const { root } = moduleStageStyles;
+
   return (
-    <main {...props(moduleStageStyles.root)}>
+    <main {...props(root)}>
       <DevelopingView />
     </main>
   );

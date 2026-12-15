@@ -15,11 +15,10 @@ export function DockItem({ moduleId }: DockItemProps): JSX.Element {
   const isActive = useNavigationStore((state) => state.activeModuleId === moduleId);
   const handleActivate = useNavigationStore((state) => state.setActiveModuleId);
 
+  const { root, active } = dockItemStyles;
+
   return (
-    <button
-      {...props(dockItemStyles.root, isActive && dockItemStyles.active)}
-      onClick={() => handleActivate(moduleId)}
-    >
+    <button {...props(root, isActive && active)} onClick={() => handleActivate(moduleId)}>
       {dockItemIcons[moduleId]}
     </button>
   );

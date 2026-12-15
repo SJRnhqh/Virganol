@@ -14,8 +14,10 @@ import { ModuleStage } from "./stage";
 export function MainWorkbench(): JSX.Element {
   const dockSide = useDockStore((state) => state.dockSide);
 
+  const { root, mirrored } = mainWorkbenchStyles;
+
   return (
-    <div {...props(mainWorkbenchStyles.root, dockSide === "right" && mainWorkbenchStyles.mirrored)}>
+    <div {...props(root, dockSide === "right" && mirrored)}>
       <NavigationDock />
       <ModuleStage />
     </div>

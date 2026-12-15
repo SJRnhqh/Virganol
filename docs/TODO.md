@@ -6,16 +6,16 @@
 
 ## Current
 
-- [ ] Review `store/**`.
-- [ ] Review `lib/index.ts` and `lib/platform/**`.
-- [ ] Review `constants/index.ts` and remaining shared types.
-
-## Planned
-
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
 
+## Planned
+
 ## Completed
+
+- [x] Complete the refined allowlist review across layouts, Header, Workbench,
+      icons, store, lib/platform, constants, and shared types; full format
+      checks, UI lint, and build pass.
 
 - [x] Standardize style destructuring across `MainLayout` and all Header
       components; full format checks, UI lint, and build pass.
