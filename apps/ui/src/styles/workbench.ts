@@ -136,43 +136,59 @@ export const moduleStageStyles = create({
  *
  * 工作台的开发中视图样式。
  */
-export const developingViewStyles = create({
-  shared: {
-    height: 24,
-    width: 24,
-  },
+export const developingViewStyles = create({ // TBD
   root: {
+    paddingInline: 16,
     placeContent: "center",
-    display: "grid",
-    justifyItems: "center",
+    alignItems: "center",
+    columnGap: 16,
+    containerType: "inline-size",
+    display: "flex",
+    flexWrap: "wrap",
     height: "100%",
   },
-  moduleIcon: {
+  tagline: {
+    flexBasis: {
+      default: null,
+      "@container (max-width: 25rem)": "100%",
+    },
+    fontStyle: "italic",
+    textAlign: {
+      default: "start",
+      "@container (max-width: 25rem)": "center",
+    },
+  },
+});
+
+/** Developing view icon styles of the workbench.
+ *
+ * 工作台的开发中视图图标样式。
+ */
+export const developingViewIconStyles = create({ // TBD
+  shared: {
     height: 80,
     width: 80,
   },
-  tagline: {
-    fontStyle: "italic",
-    textAlign: "center",
-  },
-  barrel: {
-    color: colorTokens.developingBarrel,
+  root: {
+    placeItems: "center",
+    display: "grid",
     position: "relative",
-    marginTop: "0.25rem",
+  },
+  cask: {
+    color: colorTokens.developingBarrel,
   },
   bubble: {
-    borderRadius: "50%",
-    animationDuration: "2.4s",
+    animationDuration: "3s",
     animationIterationCount: "infinite",
     animationName: {
       default: keyframes({
         "0%": {
           opacity: 0,
-          transform: "translateY(0) scale(0.7)",
+          transform: "translateY(6px) scale(0.7)",
         },
         "100%": {
           opacity: 0,
-          transform: "translateY(-10px) scale(1)",
+          transform: "translateY(-6px) scale(1)",
         },
         "50%": {
           opacity: 0.8,
@@ -181,12 +197,14 @@ export const developingViewStyles = create({
       "@media (prefers-reduced-motion: reduce)": "none",
     },
     animationTimingFunction: "ease-out",
-    backgroundColor: colorTokens.developingBubble,
+    color: colorTokens.developingBubble,
     opacity: 0,
     position: "absolute",
-    left: 5,
-    bottom: "1rem",
-    height: 3,
-    width: 3,
+    bottom: "100%",
+    height: 20,
+    width: 20,
+  },
+  moduleIcon: {
+    position: "absolute",
   },
 });

@@ -6,4 +6,4 @@ export {
   windowControlsIcons,
 } from "./header";
 export { MODULE_ICONS } from "./modules";
-export { dockItemIcons } from "./workbench";
+export { DevelopingViewIcon, dockItemIcons } from "./workbench";

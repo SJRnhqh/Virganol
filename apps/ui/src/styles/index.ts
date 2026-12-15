@@ -11,6 +11,7 @@ export {
   dockItemIconStyles,
   dockItemStyles,
   mainWorkbenchStyles,
+  developingViewIconStyles,
   moduleStageStyles,
   navigationDockStyles,
   dockMarkStyles,
