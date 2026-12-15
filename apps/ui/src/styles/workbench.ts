@@ -136,27 +136,15 @@ export const moduleStageStyles = create({
  *
  * 工作台的开发中视图样式。
  */
-export const developingViewStyles = create({ // TBD
+export const developingViewStyles = create({
   root: {
-    paddingInline: 16,
     placeContent: "center",
     alignItems: "center",
-    columnGap: 16,
-    containerType: "inline-size",
     display: "flex",
-    flexWrap: "wrap",
     height: "100%",
   },
   tagline: {
-    flexBasis: {
-      default: null,
-      "@container (max-width: 25rem)": "100%",
-    },
     fontStyle: "italic",
-    textAlign: {
-      default: "start",
-      "@container (max-width: 25rem)": "center",
-    },
   },
 });
 

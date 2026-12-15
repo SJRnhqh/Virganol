@@ -6,7 +6,6 @@
 
 ## Current
 
-- [ ] Review `DevelopingView` JSX against `developingViewStyles`.
 - [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
       the JSX and style reviews.
 
@@ -20,6 +19,10 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Simplify `DevelopingView` to style-destructured composition and a minimal
+      flex root, removing padding, container queries, wrapping, and column gap;
+      validate UI lint and build.
 
 - [x] Consolidate `ModuleBrewingCaskIcon` with private `BrewingBubblesIcon`,
       self-owned Grid/relative positioning, semantic `seal`, and three phased

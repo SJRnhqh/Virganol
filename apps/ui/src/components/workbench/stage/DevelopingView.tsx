@@ -9,11 +9,13 @@ import { ModuleBrewingCaskIcon } from "@/icons";
  * 工作台的开发中视图。
  */
 export const DevelopingView = () => {
-  return ( // TBD
-    <div {...props(developingViewStyles.root)}>
+  const { root, tagline } = developingViewStyles;
+
+  return (
+    <div {...props(root)}>
       <ModuleBrewingCaskIcon />
 
-      <p {...props(developingViewStyles.tagline)}>
+      <p {...props(tagline)}>
         "Refining Nectar into specialized Mead...
         <br />
         the brewing takes time."
