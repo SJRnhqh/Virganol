@@ -2,16 +2,19 @@
 import { props } from "@stylexjs/stylex";
 
 import { developingViewStyles } from "@/styles";
-import { DevelopingViewIcon } from "@/icons";
+import { BrewingBubblesIcon, ModuleBrewingCaskIcon } from "@/icons";
 
 /** Developing view of the workbench.
  *
  * 工作台的开发中视图。
  */
 export const DevelopingView = () => {
-  return (
+  return ( // TBD
     <div {...props(developingViewStyles.root)}>
-      <DevelopingViewIcon />
+      <div {...props(developingViewStyles.brewing)}>
+        <ModuleBrewingCaskIcon />
+        <BrewingBubblesIcon />
+      </div>
 
       <p {...props(developingViewStyles.tagline)}>
         "Refining Nectar into specialized Mead...

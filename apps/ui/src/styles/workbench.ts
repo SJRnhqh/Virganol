@@ -147,6 +147,11 @@ export const developingViewStyles = create({ // TBD
     flexWrap: "wrap",
     height: "100%",
   },
+  brewing: {
+    placeItems: "center",
+    display: "grid",
+    position: "relative",
+  },
   tagline: {
     flexBasis: {
       default: null,
@@ -160,24 +165,27 @@ export const developingViewStyles = create({ // TBD
   },
 });
 
-/** Developing view icon styles of the workbench.
+/** Module brewing cask icon styles of the workbench.
  *
- * 工作台的开发中视图图标样式。
+ * 工作台的模块酿酒桶图标样式。
  */
-export const developingViewIconStyles = create({ // TBD
-  shared: {
+export const moduleBrewingCaskIconStyles = create({ // TBD
+  cask: {
+    color: colorTokens.developingBarrel,
     height: 80,
     width: 80,
   },
+  moduleIcon: {
+    position: "absolute",
+  },
+});
+
+/** Brewing bubbles icon styles of the workbench.
+ *
+ * 工作台的酿酒气泡图标样式。
+ */
+export const brewingBubblesIconStyles = create({ // TBD
   root: {
-    placeItems: "center",
-    display: "grid",
-    position: "relative",
-  },
-  cask: {
-    color: colorTokens.developingBarrel,
-  },
-  bubble: {
     animationDuration: "3s",
     animationIterationCount: "infinite",
     animationName: {
@@ -203,8 +211,5 @@ export const developingViewIconStyles = create({ // TBD
     bottom: "100%",
     height: 20,
     width: 20,
-  },
-  moduleIcon: {
-    position: "absolute",
   },
 });

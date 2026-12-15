@@ -6,9 +6,10 @@
 
 ## Current
 
-- [ ] Review `DevelopingViewIcon` and the private `ModuleBrewingCask` in
-      `icons/workbench.ts`.
-- [ ] Review `developingViewStyles` and `developingViewIconStyles`.
+- [ ] Review `DevelopingView` JSX against `developingViewStyles`.
+- [ ] Review `ModuleBrewingCaskIcon` JSX against
+      `moduleBrewingCaskIconStyles`.
+- [ ] Review `BrewingBubblesIcon` JSX against `brewingBubblesIconStyles`.
 - [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
       the JSX and style reviews.
 
@@ -22,6 +23,11 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Split the developing scene into view-managed composition and two workbench
+      icons, with store-connected `ModuleBrewingCaskIcon` and independent
+      `BrewingBubblesIcon`; simplify style boundaries and validate UI lint and
+      build.
 
 - [x] Replace the placeholder composition with a custom `HollowBrewingCask`,
       store-connected `DevelopingViewIcon`, private `ModuleBrewingCask`, and

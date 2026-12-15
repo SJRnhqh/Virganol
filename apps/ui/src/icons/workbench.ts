@@ -5,7 +5,11 @@ import { createElement, Fragment, type ReactElement } from "react";
 
 import type { ModuleId } from "@/types";
 import { useNavigationStore } from "@/store";
-import { developingViewIconStyles, dockItemIconStyles } from "@/styles";
+import {
+  brewingBubblesIconStyles,
+  dockItemIconStyles,
+  moduleBrewingCaskIconStyles,
+} from "@/styles";
 import { HollowBrewingCask } from "./HollowBrewingCask";
 import { MODULE_ICONS } from "./modules";
 
@@ -20,35 +24,26 @@ export const dockItemIcons = Object.fromEntries(
   ])
 ) as Record<ModuleId, ReactElement>;
 
-/** Developing view icon of the workbench.
- *
- * 工作台的开发中视图图标。
- */
-export const DevelopingViewIcon = (): ReactElement => {
-  // TBD
-  return createElement(
-    "span",
-    props(developingViewIconStyles.shared, developingViewIconStyles.root),
-    createElement(ModuleBrewingCask),
-    createElement(Bubbles, props(developingViewIconStyles.bubble))
-  );
-};
-
 /** Module brewing cask icon of the workbench.
  *
  * 工作台的模块酿酒桶图标。
  */
-const ModuleBrewingCask = (): ReactElement => {
-  //TBD
+export const ModuleBrewingCaskIcon = (): ReactElement => {
+  // TBD
   const activeModuleId = useNavigationStore((state) => state.activeModuleId);
 
   return createElement(
     Fragment,
     null,
-    createElement(
-      HollowBrewingCask,
-      props(developingViewIconStyles.shared, developingViewIconStyles.cask)
-    ),
-    createElement(MODULE_ICONS[activeModuleId], props(developingViewIconStyles.moduleIcon))
+    createElement(HollowBrewingCask, props(moduleBrewingCaskIconStyles.cask)),
+    createElement(MODULE_ICONS[activeModuleId], props(moduleBrewingCaskIconStyles.moduleIcon))
   );
 };
+
+/** Brewing bubbles icon of the workbench.
+ *
+ * 工作台的酿酒气泡图标。
+ */
+export const BrewingBubblesIcon = (): ReactElement =>
+  // TBD
+  createElement(Bubbles, props(brewingBubblesIconStyles.root));
