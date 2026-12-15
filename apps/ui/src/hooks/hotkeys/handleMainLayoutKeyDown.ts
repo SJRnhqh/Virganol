@@ -1,5 +1,6 @@
 // apps/ui/src/hooks/hotkeys/handleMainLayoutKeyDown.ts
 import type { MainLayoutShortcutDeps } from "@/types";
+import { isMac } from "@/lib";
 import { handleSettingsKeyDown } from "./handleSettingsKeyDown";
 import { handleSidebarKeyDown } from "./handleSidebarKeyDown";
 
@@ -7,31 +8,24 @@ import { handleSidebarKeyDown } from "./handleSidebarKeyDown";
  *
  * 处理应用的外壳布局快捷键。
  */
-export function handleMainLayoutKeyDown(event: KeyboardEvent, deps: MainLayoutShortcutDeps) {
-  // TBD
+export function handleMainLayoutKeyDown(
+  event: KeyboardEvent,
+  deps: MainLayoutShortcutDeps,
+): boolean {
   const target = event.target;
   const isEditable =
     target instanceof HTMLElement &&
     (target.tagName === "INPUT" ||
       target.tagName === "TEXTAREA" ||
+      target.tagName === "SELECT" ||
       target.isContentEditable);
-  if (isEditable) return;
+  if (isEditable) return false;
 
-  const { isMod, key } = normalizeShortcutKey(event);
-
-  if (handleSidebarKeyDown(event, isMod, key, deps.dock)) return;
-  handleSettingsKeyDown(event, isMod, key, deps.settings);
-}
-
-/** Normalizes shortcut input.
- *
- * 规范化快捷键输入。
- */
-function normalizeShortcutKey(event: KeyboardEvent) {
-  // TBD
-  const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.userAgent);
   const isMod = isMac ? event.metaKey : event.ctrlKey;
   const key = event.key.toLowerCase();
 
-  return { isMod, key };
+  return (
+    handleSidebarKeyDown(event, isMod, key, deps.dock) ||
+    handleSettingsKeyDown(event, isMod, key, deps.settings)
+  );
 }

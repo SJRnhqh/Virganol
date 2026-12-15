@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review `handleMainLayoutKeyDown` and its Dock/Settings handlers in detail.
+- [ ] Review `handleSidebarKeyDown` and `handleSettingsKeyDown` behavior and shortcut semantics.
 
 ## Planned
 
@@ -23,3 +23,4 @@
 - [x] Rename the layout shortcut hook to `useMainLayoutShortcuts` and align its application-shell documentation.
 - [x] Refine main layout shortcut subscriptions, dispatcher naming, and dependency types; mark remaining hotkey handlers for detailed review.
 - [x] Memoize main layout shortcut dependency assembly to keep the event callback focused and stable.
+- [x] Simplify main layout shortcut dispatch with platform-aware modifiers, editable filtering, and Dock-first boolean short-circuiting.
