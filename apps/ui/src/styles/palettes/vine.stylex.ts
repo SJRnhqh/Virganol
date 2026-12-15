@@ -16,6 +16,8 @@ export const vine = defineConsts({
   danhuilv: "#ad9e5f",
   shuilv: "#8cc269",
   xiangyehong: "#f07c82",
+  guipidanzong: "#C09351",
+  ruanmuhuang: "#DE9E44",
 
   // Temporary placeholders: pure white, not named palette colors.
   white: "#ffffff",

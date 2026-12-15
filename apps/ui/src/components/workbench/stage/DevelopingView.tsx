@@ -1,7 +1,7 @@
 // apps/ui/src/components/workbench/stage/DevelopingView.tsx
 import { props } from "@stylexjs/stylex";
 import { Barrel } from "lucide-react";
-import { createElement } from "react";
+import { type AnimationEventHandler, createElement } from "react";
 
 import type { DevelopingViewProps } from "@/types";
 import { developingViewStyles } from "@/styles";
@@ -12,6 +12,10 @@ import { MODULE_ICONS } from "@/icons";
  * 工作台的开发中视图。
  */
 export const DevelopingView = ({ moduleId }: DevelopingViewProps) => {
+  const handleBubbleIteration: AnimationEventHandler<HTMLSpanElement> = (event) => {
+    event.currentTarget.style.left = `${5 + Math.random() * 8}px`;
+  };
+
   return (
     <div {...props(developingViewStyles.root)}>
       {createElement(MODULE_ICONS[moduleId], {
@@ -23,28 +27,15 @@ export const DevelopingView = ({ moduleId }: DevelopingViewProps) => {
         "Refining Nectar into specialized Mead...
         <br />
         the brewing takes time."
-        <span {...props(developingViewStyles.barrel)}>
-          <Barrel height={20} width={20} />
-          <span
-            {...props(
-              developingViewStyles.bubble,
-              developingViewStyles.bubbleVariant(5, 3, 0)
-            )}
-          />
-          <span
-            {...props(
-              developingViewStyles.bubble,
-              developingViewStyles.bubbleVariant(9, 3, 0.8)
-            )}
-          />
-          <span
-            {...props(
-              developingViewStyles.bubble,
-              developingViewStyles.bubbleVariant(13, 4, 1.6)
-            )}
-          />
-        </span>
       </p>
+
+      <span {...props(developingViewStyles.shared, developingViewStyles.barrel)}>
+        <Barrel {...props(developingViewStyles.shared)} />
+        <span
+          {...props(developingViewStyles.bubble)}
+          onAnimationIteration={handleBubbleIteration}
+        />
+      </span>
     </div>
   );
 };

@@ -6,18 +6,25 @@
 
 ## Current
 
-- [ ] Review `DevelopingView` JSX against `developingViewStyles`.
 - [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
       the JSX and style reviews.
 
 ## Planned
 
+- [ ] Revisit the `DevelopingView` brewing scene to evaluate a more declarative
+      and systematically elegant animation and design approach.
 - [ ] Review feature internals and reintroduce feature views through minimal
       module-view contracts after the workbench shell is stable.
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
 
 ## Completed
+
+- [x] Settle `DevelopingView` as an acceptable brewing composition with a
+      standalone 24px Barrel, one randomized rising bubble, shared sizing,
+      reduced-motion support, and Vine/Bosquet/color-token layering; use
+      DOM-driven iteration updates to avoid extra React renders, with full UI
+      lint and build passing.
 
 - [x] Replace the `DevelopingView` title and Rocket with a centered module icon,
       a two-line tagline, and an inline Barrel with three staggered rising

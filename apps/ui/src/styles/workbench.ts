@@ -137,6 +137,10 @@ export const moduleStageStyles = create({
  * 工作台的开发中视图样式。
  */
 export const developingViewStyles = create({
+  shared: {
+    height: 24,
+    width: 24,
+  },
   root: {
     placeContent: "center",
     display: "grid",
@@ -147,14 +151,14 @@ export const developingViewStyles = create({
     height: 80,
     width: 80,
   },
-  barrel: { // TBD
-    color: colorTokens.developingAccent,
-    display: "inline-block",
+  tagline: {
+    fontStyle: "italic",
+    textAlign: "center",
+  },
+  barrel: {
+    color: colorTokens.developingBarrel,
     position: "relative",
-    verticalAlign: "middle",
-    height: 20,
-    marginLeft: "0.5rem",
-    width: 20,
+    marginTop: "0.25rem",
   },
   bubble: {
     borderRadius: "50%",
@@ -177,19 +181,12 @@ export const developingViewStyles = create({
       "@media (prefers-reduced-motion: reduce)": "none",
     },
     animationTimingFunction: "ease-out",
-    backgroundColor: colorTokens.developingAccent,
+    backgroundColor: colorTokens.developingBubble,
     opacity: 0,
     position: "absolute",
-    bottom: "0.875rem",
-  },
-  bubbleVariant: (left: number, size: number, delay: number) => ({
-    animationDelay: `${delay}s`,
-    height: size,
-    left,
-    width: size,
-  }),
-  tagline: {
-    fontStyle: "italic",
-    textAlign: "center",
+    left: 5,
+    bottom: "1rem",
+    height: 3,
+    width: 3,
   },
 });

@@ -21,6 +21,8 @@ export const bosquet = unstable_defineVarsNested({
     prelude: vine.danhuilv,
     interlude: vine.shuilv,
     coda: vine.xiangyehong,
+    pastorale: vine.guipidanzong,
+    pizzicato: vine.ruanmuhuang,
   },
   dark: {
     tonic: pine.songlv,
@@ -34,5 +36,7 @@ export const bosquet = unstable_defineVarsNested({
     prelude: pine.caohuilv,
     interlude: pine.helv,
     coda: pine.shuangyehong,
+    pastorale: pine.white, // Placeholder for future dark-theme color.
+    pizzicato: pine.white, // Placeholder for future dark-theme color.
   },
 });
