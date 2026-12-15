@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Evaluate the remaining fully supported `import-x` rules for gradual RSLint migration.
+- [ ] Verify and migrate `@typescript-eslint/consistent-type-imports` with inline type imports.
 
 ## Planned
 
@@ -16,3 +16,4 @@
 ## Completed
 
 - [x] Migrate `react-hooks/rules-of-hooks` to RSLint, unify all five rules across UI TS/TSX files, and enforce sorted keys in RSLint and Rsbuild configs.
+- [x] Migrate six supported `import-x` rules to RSLint with tsconfig alias resolution and equivalence probes; keep `import-x/no-rename-default` in ESLint.

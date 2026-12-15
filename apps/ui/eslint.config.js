@@ -202,13 +202,7 @@ const tsResolver = {
 };
 
 const importRules = {
-  "import-x/no-empty-named-blocks": "error",
-  "import-x/no-webpack-loader-syntax": "error",
-  "import-x/no-named-default": "error",
-  "import-x/no-namespace": "error",
   "import-x/no-rename-default": "error",
-  "import-x/no-self-import": "error",
-  "import-x/no-duplicates": ["error", { "prefer-inline": true }],
   "@typescript-eslint/consistent-type-imports": [
     "error",
     {
