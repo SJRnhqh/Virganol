@@ -2,22 +2,21 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import { useSidebarStore } from "@/store";
+import { useDockStore } from "@/store";
 import { headerSharedStyles } from "@/styles";
 import { sideSwitchButtonIcon } from "@/icons";
 
 /** Side switch button of the application.
  *
- * 应用的侧栏换边按钮。
+ * 应用的导航坞换边按钮。
  */
 export function SideSwitchButton(): JSX.Element {
-  const handleSwitch = useSidebarStore((state) => state.toggleSide);
+  const handleSwitch = useDockStore((state) => state.toggleDockSide);
+
+  const { button, buttonBg } = headerSharedStyles;
 
   return (
-    <button
-      {...props(headerSharedStyles.button, headerSharedStyles.buttonBg)}
-      onClick={handleSwitch}
-    >
+    <button {...props(button, buttonBg)} onClick={handleSwitch}>
       {sideSwitchButtonIcon}
     </button>
   );

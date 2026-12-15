@@ -2,13 +2,13 @@
 import { create } from "zustand";
 
 import type { NavigationState } from "@/types";
-import { NAV_ITEMS } from "@/constants";
+import { MODULE_IDS } from "@/constants";
 
 /** State container of the workbench navigation.
  *
  * 工作台导航的状态容器。
  */
 export const useNavigationStore = create<NavigationState>((set) => ({
-  activeNavId: NAV_ITEMS[0].id,
-  setActiveNavId: (navId) => set({ activeNavId: navId }),
+  activeModuleId: MODULE_IDS[0],
+  setActiveModuleId: (moduleId) => set({ activeModuleId: moduleId }),
 }));

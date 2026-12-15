@@ -1,8 +1,19 @@
 // apps/ui/src/styles/index.ts
 export {
+  dockToggleButtonStyles,
   headerSharedStyles,
-  sidebarToggleButtonStyles,
   windowControlsStyles,
   windowHeaderStyles,
 } from "./header";
 export { mainLayoutStyles } from "./layouts";
+export {
+  developingViewStyles,
+  dockItemIconStyles,
+  dockItemStyles,
+  mainWorkbenchStyles,
+  brewingBubblesIconStyles,
+  moduleBrewingCaskIconStyles,
+  moduleStageStyles,
+  navigationDockStyles,
+  dockMarkStyles,
+} from "./workbench";

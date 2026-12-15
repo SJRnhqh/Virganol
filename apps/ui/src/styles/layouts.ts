@@ -14,11 +14,4 @@ export const mainLayoutStyles = create({
     flexDirection: "column",
     height: "100vh",
   },
-  workspace: {
-    flex: "1",
-    display: "flex",
-  },
-  workspaceMirrored: {
-    flexDirection: "row-reverse",
-  },
 });

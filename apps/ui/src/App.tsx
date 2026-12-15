@@ -9,6 +9,6 @@ import { MainLayout } from "@/layouts";
  * 应用的根组件。
  */
 export default function App(): JSX.Element {
-  useProviderStartup();
+  useProviderStartup(); // TBD
   return <MainLayout />;
 }

@@ -1,5 +1,5 @@
 // apps/ui/src/components/settings/SettingsModal.tsx
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 
 import { cn, modalBackdrop, paperUnfoldVariants } from "@/lib";
 import { useSettingsStore } from "@/store";

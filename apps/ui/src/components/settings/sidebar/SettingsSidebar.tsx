@@ -1,5 +1,5 @@
 // apps/ui/src/components/settings/sidebar/SettingsSidebar.tsx
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 import { cn } from "@/lib";
 import { SettingsNavigation } from "./SettingsNavigation";

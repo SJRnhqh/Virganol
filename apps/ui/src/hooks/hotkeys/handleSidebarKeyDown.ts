@@ -1,5 +1,5 @@
 // apps/ui/src/hooks/hotkeys/handleSidebarKeyDown.ts
-import type { SidebarShortcutDeps } from "@/types";
+import type { DockShortcutDeps } from "@/types";
 
 /** Handles sidebar shortcuts.
  *
@@ -9,7 +9,7 @@ export function handleSidebarKeyDown(
   event: KeyboardEvent,
   isMod: boolean,
   key: string,
-  deps: SidebarShortcutDeps
+  deps: DockShortcutDeps
 ): boolean {
   if (!isMod || event.shiftKey) return false;
 
@@ -21,7 +21,7 @@ export function handleSidebarKeyDown(
 
     case "e":
       event.preventDefault();
-      deps.toggleSide();
+      deps.toggleDockSide();
       return true;
 
     default:

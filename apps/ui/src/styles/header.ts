@@ -73,11 +73,11 @@ export const windowHeaderStyles = create({
   },
 });
 
-/** Sidebar toggle button styles of the application.
+/** Dock toggle button styles of the application.
  *
- * 应用的侧栏开合按钮样式。
+ * 应用的导航坞开合按钮样式。
  */
-export const sidebarToggleButtonStyles = create({
+export const dockToggleButtonStyles = create({
   mirrored: {
     transform: "scaleX(-1)",
   },

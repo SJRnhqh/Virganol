@@ -1,23 +1,6 @@
 /* apps/ui/src/styles/tokens.css */
 
 @theme {
-    /* === 1. 侧边栏 === */
-    --color-sidebar-bg: var(--sidebar-bg);
-    --color-sidebar-fg: var(--sidebar-fg);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-active-bg: var(--sidebar-active-bg);
-    --color-sidebar-active-fg: var(--sidebar-active-fg);
-
-    /* === 2. 顶部栏 === */
-
-    /* 面包屑字体颜色 */
-    --color-header-fg: var(--header-fg);
-
-    /* 顶部栏图标和背景颜色 */
-    --color-header-icon: var(--header-icon);
-    --color-header-icon-muted: var(--header-icon-muted);
-    --color-header-icon-bg: var(--header-icon-bg);
-
     /* === 3. 主体背景 === */
 
     /* 主体区域背景色 */

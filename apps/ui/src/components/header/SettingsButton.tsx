@@ -13,11 +13,10 @@ import { settingsButtonIcon } from "@/icons";
 export function SettingsButton(): JSX.Element {
   const handleOpenSettings = useSettingsStore((state) => state.open);
 
+  const { button, buttonBg } = headerSharedStyles;
+
   return (
-    <button
-      {...props(headerSharedStyles.button, headerSharedStyles.buttonBg)}
-      onClick={handleOpenSettings}
-    >
+    <button {...props(button, buttonBg)} onClick={handleOpenSettings}>
       {settingsButtonIcon}
     </button>
   );

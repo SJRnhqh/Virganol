@@ -1,7 +1,9 @@
 // apps/ui/src/icons/index.ts
 export {
+  dockToggleButtonIcon,
   settingsButtonIcon,
-  sidebarToggleButtonIcon,
   sideSwitchButtonIcon,
   windowControlsIcons,
 } from "./header";
+export { MODULE_ICONS } from "./modules";
+export { dockItemIcons, ModuleBrewingCaskIcon } from "./workbench";

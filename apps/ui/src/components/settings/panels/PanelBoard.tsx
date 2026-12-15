@@ -1,9 +1,10 @@
 // apps/ui/src/components/settings/panels/PanelBoard.tsx
-import { type LucideIcon, Monitor } from "lucide-react";
+import { type LucideIcon, Monitor, Settings2 } from "lucide-react";
 import type { ReactElement } from "react";
 
 import { type PanelType, SETTINGS_TABS } from "@/constants";
 import { useSettingsStore } from "@/store";
+import { MODULE_ICONS } from "@/icons";
 import { ComingSoonPanel } from "./ComingSoonPanel";
 import { SpiritPanel } from "./SpiritPanel";
 
@@ -37,7 +38,9 @@ export const PanelBoard = () => {
           renderPanel(
             currentTabInfo.panelType,
             currentTabInfo.panelDisplayName,
-            currentTabInfo.icon,
+            currentTabInfo.id === "general"
+              ? Settings2
+              : MODULE_ICONS[currentTabInfo.id],
           )}
       </div>
     </div>

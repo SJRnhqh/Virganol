@@ -1,7 +1,7 @@
 // apps/ui/src/features/bot/components/settings/provider/content/ProviderTitle.tsx
 // 外部依赖
 import { RefreshCw } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 
 // 内部引用
 import {

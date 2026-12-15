@@ -24,11 +24,16 @@ const refinedFiles = [
   "src/layouts/**",
   "src/components/index.ts",
   "src/components/header/**",
+  "src/components/workbench/**",
   "src/icons/**",
+  "src/store/**",
   "src/lib/index.ts",
   "src/lib/platform/**",
-  "src/store/**",
+  "src/constants/index.ts",
+  "src/constants/modules.ts",
   "src/types/index.ts",
+  "src/types/common/**",
+  "src/types/props/**",
   "src/types/state/**",
   "src/types/settings.ts",
 ];
@@ -148,9 +153,9 @@ const dependencyAllows = {
   lib: [],
   store: ["types", "constants"],
   hooks: ["types", "constants", "store"],
-  icons: ["styles"],
+  icons: ["types", "styles", "store"],
   components: ["types", "constants", "lib", "store", "hooks", "styles", "icons", "features"],
-  layouts: ["lib", "store", "hooks", "components", "styles"],
+  layouts: ["lib", "hooks", "components", "styles"],
   app: ["features", "layouts", "styles"],
 };
 
@@ -197,11 +202,6 @@ const tsResolver = {
 };
 
 const importRules = {
-  "import-x/first": "error",
-  "import-x/newline-after-import": [
-    "error",
-    { count: 1, exactCount: true, considerComments: true },
-  ],
   "import-x/no-empty-named-blocks": "error",
   "import-x/no-webpack-loader-syntax": "error",
   "import-x/no-named-default": "error",
@@ -209,10 +209,6 @@ const importRules = {
   "import-x/no-rename-default": "error",
   "import-x/no-self-import": "error",
   "import-x/no-duplicates": ["error", { "prefer-inline": true }],
-  "no-useless-rename": [
-    "error",
-    { ignoreExport: true, ignoreDestructuring: true },
-  ],
   "@typescript-eslint/consistent-type-imports": [
     "error",
     {
@@ -328,7 +324,6 @@ export default defineConfig([
       "no-restricted-syntax": ["error", ...sharedSyntax],
       "perfectionist/sort-jsx-props": "error",
       "local/no-comment-placement": "error",
-      "import-x/no-useless-path-segments": "error",
       "no-restricted-imports": [
         "error",
         {

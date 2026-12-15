@@ -1,37 +1,6 @@
 /* apps/ui/src/styles/themes/light.css */
 
 :root {
-    /* === 1. 侧边栏 (Sidebar) === */
-
-    /* 侧边栏背景色 */
-    --sidebar-bg: var(--color-songshuanglv);
-
-    /* 图标默认颜色、激活背景颜色、激活颜色 */
-    --sidebar-fg: var(--color-danmifen);
-    --sidebar-active-bg: var(--color-danmifen);
-    --sidebar-active-fg: var(--color-qinghui);
-
-    /* 边框颜色 */
-    --sidebar-border: color-mix(
-        in srgb,
-        var(--color-songshuanglv),
-        transparent 80%
-    );
-
-    /* === 2. 顶部栏 (Header) === */
-
-    /* 文字颜色 */
-    --header-fg: var(--color-qinghui);
-
-    /* 图标默认颜色（静默60%透明度的青灰色）和背景色 */
-    --header-icon-muted: color-mix(
-        in srgb,
-        var(--header-icon),
-        transparent 40%
-    );
-    --header-icon: var(--color-qinghui);
-    --header-icon-bg: var(--color-danlvhui);
-
     /* === 3. 主体背景  === */
 
     /* 主体区域背景色 */

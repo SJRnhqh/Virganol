@@ -1,6 +1,6 @@
 // apps/ui/src/features/bot/types/provider/custom/button.ts
 // 外部依赖
-import type { Variants } from "framer-motion";
+import type { Variants } from "motion/react";
 
 // 内部引用
 import type { IconSlot } from "./icon";

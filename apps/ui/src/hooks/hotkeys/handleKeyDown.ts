@@ -19,7 +19,7 @@ export function handleKeyDown(event: KeyboardEvent, deps: ShortcutDeps) {
   const { isMod, key } = normalizeShortcutKey(event);
 
   if (handleSettingsKeyDown(event, isMod, key, deps.settings)) return;
-  handleSidebarKeyDown(event, isMod, key, deps.sidebar);
+  handleSidebarKeyDown(event, isMod, key, deps.dock);
 }
 
 /** Normalizes shortcut input.

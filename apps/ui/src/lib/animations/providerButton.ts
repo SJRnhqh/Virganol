@@ -1,5 +1,5 @@
 // apps/ui/src/lib/animations/providerButton.ts
-import type { Variants } from "framer-motion";
+import type { Variants } from "motion/react";
 
 /* === Provider Button 动画组 === */
 

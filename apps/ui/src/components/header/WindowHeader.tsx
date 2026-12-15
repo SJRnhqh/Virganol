@@ -6,8 +6,8 @@ import type { JSX, MouseEvent } from "react";
 import { isMac, isTahoeOrNewer, isWindows } from "@/lib";
 import { useWindowState } from "@/hooks";
 import { headerSharedStyles, windowHeaderStyles } from "@/styles";
+import { DockToggleButton } from "./DockToggleButton";
 import { SettingsButton } from "./SettingsButton";
-import { SidebarToggleButton } from "./SidebarToggleButton";
 import { SideSwitchButton } from "./SideSwitchButton";
 import { WindowControls } from "./WindowControls";
 
@@ -30,23 +30,24 @@ export function WindowHeader(): JSX.Element {
     }
   };
 
+  const { root: sharedRoot } = headerSharedStyles;
+  const { root, preTahoeHeight, trafficLightInset, windowEdgeAlignment, actions } =
+    windowHeaderStyles;
+
   return (
     <header
       {...props(
-        headerSharedStyles.root,
-        windowHeaderStyles.root,
-        isMac && [
-          !isTahoeOrNewer && windowHeaderStyles.preTahoeHeight,
-          !isFullscreen && windowHeaderStyles.trafficLightInset,
-        ],
-        isWindows && windowHeaderStyles.windowEdgeAlignment
+        sharedRoot,
+        root,
+        isMac && [!isTahoeOrNewer && preTahoeHeight, !isFullscreen && trafficLightInset],
+        isWindows && windowEdgeAlignment
       )}
       onDoubleClick={handleDoubleClick}
       onMouseDown={handleMouseDown}
     >
-      <div {...props(windowHeaderStyles.actions)}>
+      <div {...props(actions)}>
         <SideSwitchButton />
-        <SidebarToggleButton />
+        <DockToggleButton />
         <SettingsButton />
       </div>
 

@@ -1,5 +1,5 @@
 // apps/ui/src/lib/animations/providerLifecycle.ts
-import type { Variants } from "framer-motion";
+import type { Variants } from "motion/react";
 
 /* === Provider 生命周期动画 === */
 

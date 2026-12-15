@@ -1,19 +1,19 @@
 // apps/ui/src/types/state/navigation.ts
-import type { NavId } from "../navigation";
+import type { ModuleId } from "../common";
 
 /** Workbench navigation state.
  *
  * 工作台导航状态。
  */
 export interface NavigationState {
-  /** Active navigation item identifier.
+  /** Active module identifier.
    *
-   * 当前导航项标识。
+   * 当前模块标识。
    */
-  activeNavId: NavId;
-  /** Sets the active navigation item.
+  activeModuleId: ModuleId;
+  /** Sets the active module.
    *
-   * 设置当前导航项。
+   * 设置当前模块。
    */
-  setActiveNavId: (navId: NavId) => void;
+  setActiveModuleId: (moduleId: ModuleId) => void;
 }

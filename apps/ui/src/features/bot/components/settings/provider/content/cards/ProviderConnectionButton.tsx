@@ -1,6 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderConnectionButton.tsx
 // 外部依赖
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useState } from "react";
 
 // 内部引用
