@@ -268,6 +268,9 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.recommended,
     ],
+    rules: {
+      "react-hooks/rules-of-hooks": "off",
+    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,

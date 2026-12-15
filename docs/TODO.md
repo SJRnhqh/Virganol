@@ -14,3 +14,5 @@
 - [ ] Review SettingsModal JSX, state, styles, and settings constants.
 
 ## Completed
+
+- [x] Migrate `react-hooks/rules-of-hooks` to RSLint, unify all five rules across UI TS/TSX files, and enforce sorted keys in RSLint and Rsbuild configs.

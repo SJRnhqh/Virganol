@@ -8,16 +8,23 @@ import { defineConfig, globalIgnores } from "@rslint/core";
 export default defineConfig([
   globalIgnores(["dist"]),
   {
-    files: ["src/**/*.{ts,tsx,css}"],
-    plugins: ["import"],
+    files: ["**/*.{ts,tsx}"],
+    plugins: ["import", "react-hooks"],
     rules: {
-      "no-useless-rename": "error",
       "import/first": "error",
       "import/newline-after-import": [
         "error",
-        { "count": 1, "exactCount": true, "considerComments": true }
+        { "considerComments": true, "count": 1, "exactCount": true }
       ],
       "import/no-useless-path-segments": "error",
+      "no-useless-rename": "error",
+      "react-hooks/rules-of-hooks": "error",
+    },
+  },
+  {
+    files: ["rsbuild.config.ts", "rslint.config.ts"],
+    rules: {
+      "sort-keys": "error",
     },
   },
 ]);
