@@ -10,8 +10,13 @@ export default defineConfig([
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: { parserOptions: { project: "./tsconfig.app.json" } },
-    plugins: ["import", "react-hooks"],
+    plugins: ["@typescript-eslint", "import", "react-hooks"],
     rules: {
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { "fixStyle": "inline-type-imports", "prefer": "type-imports" }
+      ],
+      "@typescript-eslint/no-import-type-side-effects": "error",
       "import/first": "error",
       "import/newline-after-import": [
         "error",
@@ -24,7 +29,16 @@ export default defineConfig([
       "import/no-self-import": "error",
       "import/no-useless-path-segments": "error",
       "import/no-webpack-loader-syntax": "error",
+      "no-debugger": "error",
+      "no-useless-catch": "error",
       "no-useless-rename": "error",
+      "no-var": "error",
+      "prefer-const": [
+        "error",
+        { "destructuring": "any", "ignoreReadBeforeAssign": false }
+      ],
+      "prefer-rest-params": "error",
+      "prefer-spread": "error",
       "react-hooks/rules-of-hooks": "error",
     },
   },

@@ -203,14 +203,6 @@ const tsResolver = {
 
 const importRules = {
   "import-x/no-rename-default": "error",
-  "@typescript-eslint/consistent-type-imports": [
-    "error",
-    {
-      prefer: "type-imports",
-      fixStyle: "inline-type-imports",
-    },
-  ],
-  "@typescript-eslint/no-import-type-side-effects": "error",
   "simple-import-sort/imports": [
     "error",
     {
@@ -263,6 +255,12 @@ export default defineConfig([
       reactRefresh.configs.recommended,
     ],
     rules: {
+      "no-debugger": "off",
+      "no-useless-catch": "off",
+      "no-var": "off",
+      "prefer-const": "off",
+      "prefer-rest-params": "off",
+      "prefer-spread": "off",
       "react-hooks/rules-of-hooks": "off",
     },
     languageOptions: {
