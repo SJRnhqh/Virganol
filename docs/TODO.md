@@ -6,19 +6,18 @@
 
 ## Current
 
-- [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
-      the JSX and style reviews.
+- [ ] Review the refined allowlists to ensure the overall design remains elegant.
 
 ## Planned
 
-- [ ] Revisit the `DevelopingView` brewing scene to evaluate a more declarative
-      and systematically elegant animation and design approach.
-- [ ] Review feature internals and reintroduce feature views through minimal
-      module-view contracts after the workbench shell is stable.
 - [ ] Evaluate the remaining fully supported `import-x` rules for gradual
       RSLint migration.
 
 ## Completed
+
+- [x] Expand oxfmt and ESLint refined scopes to the entire
+      `components/workbench/**` tree and add the `DevelopingView` return type;
+      full format checks, UI lint, and build pass.
 
 - [x] Simplify `DevelopingView` to style-destructured composition and a minimal
       flex root, removing padding, container queries, wrapping, and column gap;
