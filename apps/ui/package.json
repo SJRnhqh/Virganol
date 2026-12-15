@@ -34,7 +34,7 @@
     "@rsbuild/plugin-react": "2.1.1",
     "@rsbuild/plugin-tailwindcss": "2.0.5",
     "@rsdoctor/rspack-plugin": "^1.6.5",
-    "@rslint/core": "0.11.0",
+    "@rslint/core": "0.11.1",
     "@stylexjs/eslint-plugin": "^0.19.2",
     "@stylexjs/unplugin": "^0.19.2",
     "@types/node": "^26.6.6",

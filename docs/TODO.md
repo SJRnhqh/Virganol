@@ -15,6 +15,11 @@
 
 ## Completed
 
+- [x] Upgrade `@rslint/core` to 0.11.1 for expanded TypeScript 6 API support,
+      performance improvements, directive parsing, and rule correctness fixes;
+      RSLint, UI build, and full repository tests pass, with the branch diff at
+      146,561 characters remaining under the 150,000-character budget.
+
 - [x] Upgrade `@rsbuild/core` to 2.3.10 and `@rsbuild/plugin-tailwindcss` to
       2.0.5; full format checks, UI lint, build, and repository tests pass.
 
