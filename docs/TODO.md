@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review keyboard shortcut hooks and refine their dependency contracts.
+- [ ] Review and refactor the entire `hooks/hotkeys` directory.
 
 ## Planned
 
@@ -20,3 +20,4 @@
 - [x] Migrate six supported `import-x` rules to RSLint with tsconfig alias resolution and equivalence probes; keep `import-x/no-rename-default` in ESLint.
 - [x] Migrate two TypeScript import rules and six ESLint Core rules to RSLint, fixing two type-only side-effect imports in bot hooks.
 - [x] Migrate `no-restricted-imports` and `no-restricted-exports` to RSLint with 216/213-file coverage, completing 17 of 81 candidates.
+- [x] Rename the layout shortcut hook to `useMainLayoutShortcuts` and align its application-shell documentation.

@@ -1,15 +1,15 @@
-// apps/ui/src/hooks/hotkeys/useKeyboardShortcuts.ts
+// apps/ui/src/hooks/hotkeys/useMainLayoutShortcuts.ts
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDockStore, useSettingsStore } from "@/store";
 import { handleKeyDown } from "./handleKeyDown";
 
-/** Manages the global keyboard shortcut listener.
+/** Manages keyboard shortcuts for the application's shell layout.
  *
- * 管理全局键盘快捷键监听。
+ * 管理应用的外壳布局快捷键。
  */
-export function useKeyboardShortcuts() {
+export function useMainLayoutShortcuts() { // TBD
   const { isOpen, open, close } = useSettingsStore(
     useShallow((state) => ({
       isOpen: state.isOpen,
