@@ -1,5 +1,5 @@
 // apps/ui/src/hooks/hotkeys/useMainLayoutShortcuts.ts
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 
 import { useDockStore, useSettingsStore } from "@/store";
 import { handleMainLayoutKeyDown } from "./handleMainLayoutKeyDown";
@@ -15,13 +15,17 @@ export function useMainLayoutShortcuts() {
   const open = useSettingsStore((state) => state.open);
   const close = useSettingsStore((state) => state.close);
 
-  const onKeyDown = useCallback(
-    (event: KeyboardEvent) =>
-      handleMainLayoutKeyDown(event, {
-        dock: { toggle, toggleDockSide },
-        settings: { isOpen, open, close },
-      }),
+  const deps = useMemo(
+    () => ({
+      dock: { toggle, toggleDockSide },
+      settings: { isOpen, open, close },
+    }),
     [toggle, toggleDockSide, isOpen, open, close],
+  );
+
+  const onKeyDown = useCallback(
+    (event: KeyboardEvent) => handleMainLayoutKeyDown(event, deps),
+    [deps],
   );
 
   useEffect(() => {

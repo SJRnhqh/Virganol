@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review and refactor the entire `hooks/hotkeys` directory.
+- [ ] Review `handleMainLayoutKeyDown` and its Dock/Settings handlers in detail.
 
 ## Planned
 
@@ -22,3 +22,4 @@
 - [x] Migrate `no-restricted-imports` and `no-restricted-exports` to RSLint with 216/213-file coverage, completing 17 of 81 candidates.
 - [x] Rename the layout shortcut hook to `useMainLayoutShortcuts` and align its application-shell documentation.
 - [x] Refine main layout shortcut subscriptions, dispatcher naming, and dependency types; mark remaining hotkey handlers for detailed review.
+- [x] Memoize main layout shortcut dependency assembly to keep the event callback focused and stable.
