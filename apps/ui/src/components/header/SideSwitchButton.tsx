@@ -13,11 +13,10 @@ import { sideSwitchButtonIcon } from "@/icons";
 export function SideSwitchButton(): JSX.Element {
   const handleSwitch = useDockStore((state) => state.toggleDockSide);
 
+  const { button, buttonBg } = headerSharedStyles;
+
   return (
-    <button
-      {...props(headerSharedStyles.button, headerSharedStyles.buttonBg)}
-      onClick={handleSwitch}
-    >
+    <button {...props(button, buttonBg)} onClick={handleSwitch}>
       {sideSwitchButtonIcon}
     </button>
   );

@@ -13,8 +13,10 @@ import { MainWorkbench, SettingsModal, WindowHeader } from "@/components";
 export function MainLayout(): JSX.Element {
   useKeyboardShortcuts(); // TBD
 
+  const { root } = mainLayoutStyles;
+
   return (
-    <div {...props(mainLayoutStyles.root)}>
+    <div {...props(root)}>
       <WindowHeader />
       <MainWorkbench />
       <SettingsModal />

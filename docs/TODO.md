@@ -6,7 +6,9 @@
 
 ## Current
 
-- [ ] Review the refined allowlists to ensure the overall design remains elegant.
+- [ ] Review `store/**`.
+- [ ] Review `lib/index.ts` and `lib/platform/**`.
+- [ ] Review `constants/index.ts` and remaining shared types.
 
 ## Planned
 
@@ -14,6 +16,9 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Standardize style destructuring across `MainLayout` and all Header
+      components; full format checks, UI lint, and build pass.
 
 - [x] Upgrade `@rslint/core` to 0.11.1 for expanded TypeScript 6 API support,
       performance improvements, directive parsing, and rule correctness fixes;

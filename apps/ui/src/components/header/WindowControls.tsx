@@ -18,26 +18,20 @@ export function WindowControls({ isMaximized }: WindowControlsProps): JSX.Elemen
 
   const handleClose = () => getCurrentWindow().close();
 
+  const { root: sharedRoot, button } = headerSharedStyles;
+  const { root, minimizeButton, maximizeButton, closeButton } = windowControlsStyles;
+
   return (
-    <div {...props(headerSharedStyles.root, windowControlsStyles.root)}>
-      <button
-        {...props(headerSharedStyles.button, windowControlsStyles.minimizeButton)}
-        onClick={handleMinimize}
-      >
+    <div {...props(sharedRoot, root)}>
+      <button {...props(button, minimizeButton)} onClick={handleMinimize}>
         {windowControlsIcons.minimize}
       </button>
 
-      <button
-        {...props(headerSharedStyles.button, windowControlsStyles.maximizeButton)}
-        onClick={handleToggleMaximize}
-      >
+      <button {...props(button, maximizeButton)} onClick={handleToggleMaximize}>
         {isMaximized ? windowControlsIcons.restore : windowControlsIcons.maximize}
       </button>
 
-      <button
-        {...props(headerSharedStyles.button, windowControlsStyles.closeButton)}
-        onClick={handleClose}
-      >
+      <button {...props(button, closeButton)} onClick={handleClose}>
         {windowControlsIcons.close}
       </button>
     </div>

@@ -30,21 +30,22 @@ export function WindowHeader(): JSX.Element {
     }
   };
 
+  const { root: sharedRoot } = headerSharedStyles;
+  const { root, preTahoeHeight, trafficLightInset, windowEdgeAlignment, actions } =
+    windowHeaderStyles;
+
   return (
     <header
       {...props(
-        headerSharedStyles.root,
-        windowHeaderStyles.root,
-        isMac && [
-          !isTahoeOrNewer && windowHeaderStyles.preTahoeHeight,
-          !isFullscreen && windowHeaderStyles.trafficLightInset,
-        ],
-        isWindows && windowHeaderStyles.windowEdgeAlignment
+        sharedRoot,
+        root,
+        isMac && [!isTahoeOrNewer && preTahoeHeight, !isFullscreen && trafficLightInset],
+        isWindows && windowEdgeAlignment
       )}
       onDoubleClick={handleDoubleClick}
       onMouseDown={handleMouseDown}
     >
-      <div {...props(windowHeaderStyles.actions)}>
+      <div {...props(actions)}>
         <SideSwitchButton />
         <DockToggleButton />
         <SettingsButton />
