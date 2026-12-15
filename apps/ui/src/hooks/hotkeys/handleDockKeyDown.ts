@@ -1,17 +1,16 @@
-// apps/ui/src/hooks/hotkeys/handleSidebarKeyDown.ts
+// apps/ui/src/hooks/hotkeys/handleDockKeyDown.ts
 import type { DockShortcutDeps } from "@/types";
 
-/** Handles sidebar shortcuts.
+/** Handles Dock shortcuts.
  *
- * 处理侧边栏快捷键。
+ * 处理导航坞快捷键。
  */
-export function handleSidebarKeyDown(
+export function handleDockKeyDown(
   event: KeyboardEvent,
   isMod: boolean,
   key: string,
   deps: DockShortcutDeps
 ): boolean {
-  // TBD
   if (!isMod || event.shiftKey) return false;
 
   switch (key) {

@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review `handleSidebarKeyDown` and `handleSettingsKeyDown` behavior and shortcut semantics.
+- [ ] Review the `hooks` dependency allowlist for platform utilities.
 
 ## Planned
 
@@ -24,3 +24,4 @@
 - [x] Refine main layout shortcut subscriptions, dispatcher naming, and dependency types; mark remaining hotkey handlers for detailed review.
 - [x] Memoize main layout shortcut dependency assembly to keep the event callback focused and stable.
 - [x] Simplify main layout shortcut dispatch with platform-aware modifiers, editable filtering, and Dock-first boolean short-circuiting.
+- [x] Align Dock handler naming and finalize Settings shortcut handling.

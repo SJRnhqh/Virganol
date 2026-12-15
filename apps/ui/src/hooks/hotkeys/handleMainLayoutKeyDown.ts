@@ -1,8 +1,8 @@
 // apps/ui/src/hooks/hotkeys/handleMainLayoutKeyDown.ts
 import type { MainLayoutShortcutDeps } from "@/types";
 import { isMac } from "@/lib";
+import { handleDockKeyDown } from "./handleDockKeyDown";
 import { handleSettingsKeyDown } from "./handleSettingsKeyDown";
-import { handleSidebarKeyDown } from "./handleSidebarKeyDown";
 
 /** Handles keyboard shortcuts for the application's shell layout.
  *
@@ -25,7 +25,7 @@ export function handleMainLayoutKeyDown(
   const key = event.key.toLowerCase();
 
   return (
-    handleSidebarKeyDown(event, isMod, key, deps.dock) ||
+    handleDockKeyDown(event, isMod, key, deps.dock) ||
     handleSettingsKeyDown(event, isMod, key, deps.settings)
   );
 }
