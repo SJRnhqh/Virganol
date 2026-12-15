@@ -15,6 +15,9 @@
 
 ## Completed
 
+- [x] Upgrade `@rsbuild/core` to 2.3.10 and `@rsbuild/plugin-tailwindcss` to
+      2.0.5; full format checks, UI lint, build, and repository tests pass.
+
 - [x] Expand oxfmt and ESLint refined scopes to the entire
       `components/workbench/**` tree and add the `DevelopingView` return type;
       full format checks, UI lint, and build pass.
