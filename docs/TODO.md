@@ -13,6 +13,9 @@
 
 ## Completed
 
+- [x] Update `ROADMAP.md` to reflect completed shell boundaries and RSLint
+      adoption, removing stale Sidebar/NavId/activeId tasks.
+
 - [x] Complete the refined allowlist review across layouts, Header, Workbench,
       icons, store, lib/platform, constants, and shared types; full format
       checks, UI lint, and build pass.
