@@ -147,11 +147,6 @@ export const developingViewStyles = create({ // TBD
     flexWrap: "wrap",
     height: "100%",
   },
-  brewing: {
-    placeItems: "center",
-    display: "grid",
-    position: "relative",
-  },
   tagline: {
     flexBasis: {
       default: null,
@@ -169,13 +164,18 @@ export const developingViewStyles = create({ // TBD
  *
  * 工作台的模块酿酒桶图标样式。
  */
-export const moduleBrewingCaskIconStyles = create({ // TBD
+export const moduleBrewingCaskIconStyles = create({
+  root: {
+    placeItems: "center",
+    display: "grid",
+    position: "relative",
+  },
   cask: {
     color: colorTokens.developingBarrel,
     height: 80,
     width: 80,
   },
-  moduleIcon: {
+  seal: {
     position: "absolute",
   },
 });
@@ -184,32 +184,51 @@ export const moduleBrewingCaskIconStyles = create({ // TBD
  *
  * 工作台的酿酒气泡图标样式。
  */
-export const brewingBubblesIconStyles = create({ // TBD
-  root: {
-    animationDuration: "3s",
+export const brewingBubblesIconStyles = create({
+  bubble: {
+    animationDuration: "4s",
     animationIterationCount: "infinite",
-    animationName: {
-      default: keyframes({
-        "0%": {
-          opacity: 0,
-          transform: "translateY(6px) scale(0.7)",
-        },
-        "100%": {
-          opacity: 0,
-          transform: "translateY(-6px) scale(1)",
-        },
-        "50%": {
-          opacity: 0.8,
-        },
-      }),
-      "@media (prefers-reduced-motion: reduce)": "none",
-    },
-    animationTimingFunction: "ease-out",
+    animationName: keyframes({
+      "0%": {
+        opacity: 0,
+        transform: "translateY(0) scale(0.6)",
+      },
+      "12%": {
+        opacity: 0.9,
+      },
+      "38%": {
+        opacity: 0.85,
+        transform: "translateY(-11px) scale(1)",
+      },
+      "78%, 100%": {
+        opacity: 0,
+        transform: "translateY(-24px) scale(1.08)",
+      },
+    }),
+    animationTimingFunction: "linear",
+    transformOrigin: "center bottom",
     color: colorTokens.developingBubble,
     opacity: 0,
     position: "absolute",
-    bottom: "100%",
-    height: 20,
-    width: 20,
+    bottom: "calc(100% - 0.25rem)",
+    strokeWidth: 4,
+  },
+  large: {
+    animationDelay: "-1.85s",
+    rotate: "-18deg",
+    height: 9,
+    width: 9,
+  },
+  medium: {
+    animationDelay: "-0.4s",
+    rotate: "22deg",
+    height: 7,
+    width: 7,
+  },
+  small: {
+    animationDelay: "-3.25s",
+    rotate: "-3deg",
+    height: 6,
+    width: 6,
   },
 });

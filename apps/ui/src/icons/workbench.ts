@@ -1,6 +1,6 @@
 // apps/ui/src/icons/workbench.ts
 import { props } from "@stylexjs/stylex";
-import { Bubbles } from "lucide-react";
+import { Circle } from "lucide-react";
 import { createElement, Fragment, type ReactElement } from "react";
 
 import type { ModuleId } from "@/types";
@@ -29,14 +29,16 @@ export const dockItemIcons = Object.fromEntries(
  * 工作台的模块酿酒桶图标。
  */
 export const ModuleBrewingCaskIcon = (): ReactElement => {
-  // TBD
   const activeModuleId = useNavigationStore((state) => state.activeModuleId);
 
+  const { root, cask, seal } = moduleBrewingCaskIconStyles;
+
   return createElement(
-    Fragment,
-    null,
-    createElement(HollowBrewingCask, props(moduleBrewingCaskIconStyles.cask)),
-    createElement(MODULE_ICONS[activeModuleId], props(moduleBrewingCaskIconStyles.moduleIcon))
+    "span",
+    props(root),
+    createElement(HollowBrewingCask, props(cask)),
+    createElement(MODULE_ICONS[activeModuleId], props(seal)),
+    createElement(BrewingBubblesIcon)
   );
 };
 
@@ -44,6 +46,14 @@ export const ModuleBrewingCaskIcon = (): ReactElement => {
  *
  * 工作台的酿酒气泡图标。
  */
-export const BrewingBubblesIcon = (): ReactElement =>
-  // TBD
-  createElement(Bubbles, props(brewingBubblesIconStyles.root));
+const BrewingBubblesIcon = (): ReactElement => {
+  const { bubble, large, medium, small } = brewingBubblesIconStyles;
+
+  return createElement(
+    Fragment,
+    null,
+    createElement(Circle, props(bubble, large)),
+    createElement(Circle, props(bubble, medium)),
+    createElement(Circle, props(bubble, small))
+  );
+};

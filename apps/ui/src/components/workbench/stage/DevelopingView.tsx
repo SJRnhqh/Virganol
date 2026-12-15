@@ -2,7 +2,7 @@
 import { props } from "@stylexjs/stylex";
 
 import { developingViewStyles } from "@/styles";
-import { BrewingBubblesIcon, ModuleBrewingCaskIcon } from "@/icons";
+import { ModuleBrewingCaskIcon } from "@/icons";
 
 /** Developing view of the workbench.
  *
@@ -11,10 +11,7 @@ import { BrewingBubblesIcon, ModuleBrewingCaskIcon } from "@/icons";
 export const DevelopingView = () => {
   return ( // TBD
     <div {...props(developingViewStyles.root)}>
-      <div {...props(developingViewStyles.brewing)}>
-        <ModuleBrewingCaskIcon />
-        <BrewingBubblesIcon />
-      </div>
+      <ModuleBrewingCaskIcon />
 
       <p {...props(developingViewStyles.tagline)}>
         "Refining Nectar into specialized Mead...

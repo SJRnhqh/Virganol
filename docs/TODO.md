@@ -7,9 +7,6 @@
 ## Current
 
 - [ ] Review `DevelopingView` JSX against `developingViewStyles`.
-- [ ] Review `ModuleBrewingCaskIcon` JSX against
-      `moduleBrewingCaskIconStyles`.
-- [ ] Review `BrewingBubblesIcon` JSX against `brewingBubblesIconStyles`.
 - [ ] Add the refined stage components to the oxfmt and ESLint allowlists after
       the JSX and style reviews.
 
@@ -23,6 +20,11 @@
       RSLint migration.
 
 ## Completed
+
+- [x] Consolidate `ModuleBrewingCaskIcon` with private `BrewingBubblesIcon`,
+      self-owned Grid/relative positioning, semantic `seal`, and three phased
+      Circle bubbles with shared keyframes and palette tokens; validate UI lint
+      and build.
 
 - [x] Split the developing scene into view-managed composition and two workbench
       icons, with store-connected `ModuleBrewingCaskIcon` and independent
