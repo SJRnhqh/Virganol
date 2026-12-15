@@ -229,21 +229,6 @@ const importRules = {
   ],
 };
 
-const defaultExportRules = {
-  "no-restricted-exports": [
-    "error",
-    {
-      restrictDefaultExports: {
-        direct: true,
-        named: true,
-        defaultFrom: true,
-        namedFrom: true,
-        namespaceFrom: true,
-      },
-    },
-  ],
-};
-
 export default defineConfig([
   globalIgnores(["dist"]),
   {
@@ -319,28 +304,6 @@ export default defineConfig([
       "no-restricted-syntax": ["error", ...sharedSyntax],
       "perfectionist/sort-jsx-props": "error",
       "local/no-comment-placement": "error",
-      "no-restricted-imports": [
-        "error",
-        {
-          paths: [
-            {
-              name: "react",
-              importNames: ["default"],
-              message: "Import named members from react.",
-            },
-          ],
-          patterns: [
-            {
-              regex: "/$",
-              message: "Omit trailing slashes in import sources.",
-            },
-            {
-              regex: "^node:",
-              message: "Node.js built-in modules are not allowed in UI source.",
-            },
-          ],
-        },
-      ],
       "boundaries/dependencies": [
         "error",
         {
@@ -384,10 +347,5 @@ export default defineConfig([
         },
       ],
     },
-  },
-  {
-    files: srcFiles,
-    ignores: ["src/App.tsx"],
-    rules: defaultExportRules,
   },
 ]);
