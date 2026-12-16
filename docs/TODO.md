@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review SettingsModal JSX in depth, especially SettingsSidebar and PanelBoard structure and responsibilities.
+- [ ] Start with SettingsNavigationPane JSX, then review PanelBoard and refine their child components and styles together.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Rename SettingsSidebar to SettingsNavigationPane, move its component family under `pane`, extract parent styles into StyleX, and retain TBD markers on parent components and modal styles.
 - [x] Refine SettingsModal conventions and store subscriptions, make sizing viewport-responsive, extract equivalent StyleX styles, and leave TBD markers for detailed review.
 - [x] Migrate `@typescript-eslint/no-array-constructor` to RSLint with matching diagnostics; 18 of 61 candidates remain.
 - [x] Migrate the remaining 11 ESLint Core rules to RSLint with per-rule equivalence probes, completing all 42 baseline Core candidates; 19 of 61 candidates remain.

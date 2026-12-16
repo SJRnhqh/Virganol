@@ -36,3 +36,29 @@ export const settingsModalStyles = create({ // TBD
     width: "100%",
   },
 });
+
+/** Settings navigation pane styles of the application.
+ *
+ * 设置的导航窗格样式。
+ */
+export const settingsNavigationPaneStyles = create({ // TBD
+  root: {
+    paddingBlock: "2rem",
+    backgroundColor: "var(--color-settings-sidebar)",
+    display: "flex",
+    flexDirection: "column",
+    zIndex: 10,
+    width: "15rem",
+  },
+  header: {
+    paddingInline: "1.75rem",
+    marginBottom: "1.5rem",
+  },
+  title: {
+    color: "var(--color-settings-sidebar-fg)",
+    fontSize: "1.25rem",
+    fontWeight: 600,
+    letterSpacing: "-0.025em",
+    lineHeight: "1.75rem",
+  },
+});

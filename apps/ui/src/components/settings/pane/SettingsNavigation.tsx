@@ -1,4 +1,4 @@
-// apps/ui/src/components/settings/sidebar/SettingsNavigation.tsx
+// apps/ui/src/components/settings/pane/SettingsNavigation.tsx
 import { Settings2 } from "lucide-react";
 import { motion } from "motion/react";
 

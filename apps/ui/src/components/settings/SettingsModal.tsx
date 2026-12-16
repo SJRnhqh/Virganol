@@ -6,8 +6,8 @@ import type { JSX } from "react";
 import { modalBackdrop, paperUnfoldVariants } from "@/lib";
 import { useSettingsStore } from "@/store";
 import { settingsModalStyles } from "@/styles";
+import { SettingsNavigationPane } from "./pane";
 import { PanelBoard } from "./panels";
-import { SettingsSidebar } from "./sidebar";
 
 /** Settings modal of the application.
  *
@@ -39,7 +39,7 @@ export function SettingsModal(): JSX.Element { // TBD
             initial="hidden"
             variants={paperUnfoldVariants}
           >
-            <SettingsSidebar />
+            <SettingsNavigationPane />
             <PanelBoard />
           </motion.div>
         </div>

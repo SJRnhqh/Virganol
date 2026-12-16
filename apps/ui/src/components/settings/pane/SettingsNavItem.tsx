@@ -1,4 +1,4 @@
-// apps/ui/src/components/settings/sidebar/SettingsNavItem.tsx
+// apps/ui/src/components/settings/pane/SettingsNavItem.tsx
 import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 

@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS_TAB: SettingsTab = "general";
 // 定义面板类型
 export type PanelType = "general" | "spirit" | "comingSoon";
 
-// 设置菜单项结构（用于渲染 SettingsSidebar）
+// 设置菜单项结构（用于渲染 SettingsNavigationPane）
 interface SettingsTabItem {
   id: SettingsTab;
   label: string;
