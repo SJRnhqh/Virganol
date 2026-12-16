@@ -62,3 +62,26 @@ export const settingsNavigationPaneStyles = create({ // TBD
     lineHeight: "1.75rem",
   },
 });
+
+/** Content panel styles of the settings.
+ *
+ * 设置的内容面板样式。
+ */
+export const settingsPanelBoardStyles = create({ // TBD
+  root: {
+    flex: "1",
+    backgroundColor: "var(--color-settings-panel-bg)",
+    display: "flex",
+    flexDirection: "column",
+    position: "relative",
+    zIndex: 0,
+    minHeight: 0,
+    minWidth: 0,
+  },
+  content: {
+    padding: "2rem",
+    flex: "1",
+    minHeight: 0,
+    overflowY: "auto",
+  },
+});

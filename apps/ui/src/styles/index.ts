@@ -6,7 +6,11 @@ export {
   windowHeaderStyles,
 } from "./header";
 export { mainLayoutStyles } from "./layouts";
-export { settingsModalStyles, settingsNavigationPaneStyles } from "./settings";
+export {
+  settingsModalStyles,
+  settingsNavigationPaneStyles,
+  settingsPanelBoardStyles,
+} from "./settings";
 export {
   developingViewStyles,
   dockItemIconStyles,

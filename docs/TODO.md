@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Start with SettingsNavigationPane JSX, then review PanelBoard and refine their child components and styles together.
+- [ ] Focus on SettingsNavigationPane JSX and its child components before further PanelBoard refinement.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Refine PanelBoard conventions, extract its content layout into StyleX, preserve the global scrollbar class, and retain TBD markers on the component and styles.
 - [x] Rename SettingsSidebar to SettingsNavigationPane, move its component family under `pane`, extract parent styles into StyleX, and retain TBD markers on parent components and modal styles.
 - [x] Refine SettingsModal conventions and store subscriptions, make sizing viewport-responsive, extract equivalent StyleX styles, and leave TBD markers for detailed review.
 - [x] Migrate `@typescript-eslint/no-array-constructor` to RSLint with matching diagnostics; 18 of 61 candidates remain.
