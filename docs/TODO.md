@@ -10,12 +10,13 @@
 
 ## Planned
 
-- [ ] Continue RSLint migration with 61 candidates: 42 ESLint Core rules, 17 TypeScript baseline rules, `no-restricted-syntax`, and `react-hooks/exhaustive-deps`.
+- [ ] Continue RSLint migration with 30 candidates: 11 ESLint Core rules, 17 TypeScript baseline rules, `no-restricted-syntax`, and `react-hooks/exhaustive-deps`.
 - [ ] Revalidate three deferred TypeScript rules after RSLint runtime changes: `no-unsafe-function-type`, `no-wrapper-object-types`, and `explicit-module-boundary-types`.
 - [ ] Review SettingsModal JSX, state, styles, and settings constants.
 
 ## Completed
 
+- [x] Migrate 31 ESLint Core rules to RSLint with per-rule equivalence probes, including parser-level checks for legacy octal syntax; 30 of 61 candidates remain.
 - [x] Migrate `react-hooks/rules-of-hooks` to RSLint, unify all five rules across UI TS/TSX files, and enforce sorted keys in RSLint and Rsbuild configs.
 - [x] Migrate six supported `import-x` rules to RSLint with tsconfig alias resolution and equivalence probes; keep `import-x/no-rename-default` in ESLint.
 - [x] Migrate two TypeScript import rules and six ESLint Core rules to RSLint, fixing two type-only side-effect imports in bot hooks.
