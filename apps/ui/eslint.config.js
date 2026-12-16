@@ -237,6 +237,7 @@ export default defineConfig([
       reactRefresh.configs.recommended,
     ],
     rules: {
+      "@typescript-eslint/no-array-constructor": "off",
       "for-direction": "off",
       "no-async-promise-executor": "off",
       "no-case-declarations": "off",

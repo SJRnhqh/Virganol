@@ -16,6 +16,7 @@ export default defineConfig([
         "error",
         { "fixStyle": "inline-type-imports", "prefer": "type-imports" }
       ],
+      "@typescript-eslint/no-array-constructor": "error",
       "@typescript-eslint/no-import-type-side-effects": "error",
       "for-direction": "error",
       "import/first": "error",
