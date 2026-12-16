@@ -9,4 +9,5 @@ export type {
   DockState,
   NavigationState,
   SettingsState,
+  WindowState,
 } from "./state";

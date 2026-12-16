@@ -1,12 +1,10 @@
 // apps/ui/src/hooks/useWindowState.ts
 import { useCallback, useEffect, useState } from "react";
 
+import type { WindowState } from "@/types";
 import { isWindowFullscreen, isWindowMaximized, onWindowResized } from "@/lib";
 
-export function useWindowState(): {
-  isMaximized: boolean;
-  isFullscreen: boolean;
-} {
+export function useWindowState(): WindowState {
   const [isMaximized, setIsMaximized] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
