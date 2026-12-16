@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Verify native macOS fullscreen insets and Windows maximize/restore controls.
+- [ ] Review SettingsModal JSX, state, styles, and settings constants.
 
 ## Planned
 
@@ -31,3 +31,4 @@
 - [x] Simplify window guards and subscriptions, then type the window state hook result.
 - [x] Expand ESLint and oxfmt refinement coverage to all hooks and order hooks between icons and store.
 - [x] Add `WindowState` typing and derive `WindowControlsProps` from it.
+- [x] Move `WindowOperation` into `types/logic` and allow lib to depend on types.

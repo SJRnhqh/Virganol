@@ -2,6 +2,8 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
+import type { WindowOperation } from "@/types";
+
 /** Checks whether the current window is maximized.
  *
  * 查询当前窗口是否最大化。
@@ -70,7 +72,7 @@ export function startWindowDragging(): Promise<void> {
  * 窗口调用操作的统一管理守卫。
  */
 async function withWindowGuard<T>(
-  operation: string,
+  operation: WindowOperation,
   execute: () => Promise<T> | T
 ): Promise<T | undefined> {
   if (!isTauri()) return; // TBD: 后续接入统一错误模型，按错误类型归因窗口操作失败。

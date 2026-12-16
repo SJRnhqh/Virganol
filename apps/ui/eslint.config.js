@@ -147,7 +147,7 @@ const reExportSyntax = [
 const dependencyAllows = {
   types: [],
   constants: ["types"],
-  lib: [],
+  lib: ["types"],
   store: ["types", "constants"],
   hooks: ["types", "constants", "lib", "store"],
   icons: ["types", "styles", "store"],

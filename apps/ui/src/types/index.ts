@@ -1,6 +1,11 @@
 // apps/ui/src/types/index.ts
 export type { ModuleId } from "./common";
-export type { DockShortcutDeps, MainLayoutShortcutDeps, SettingsShortcutDeps } from "./logic";
+export type {
+  DockShortcutDeps,
+  MainLayoutShortcutDeps,
+  SettingsShortcutDeps,
+  WindowOperation,
+} from "./logic";
 export type { DockItemProps, WindowControlsProps } from "./props";
 export type { SettingsTab } from "./settings";
 export type {
