@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review `useWindowState` behavior and dependency contracts.
+- [ ] Verify native macOS fullscreen insets and Windows maximize/restore controls.
 
 ## Planned
 
@@ -27,3 +27,5 @@
 - [x] Align Dock handler naming and finalize Settings shortcut handling.
 - [x] Add `hooks/hotkeys` and all type modules to the ESLint and oxfmt refinement allowlists.
 - [x] Complete hotkeys and types refinement coverage with explicit return types and formatter alignment.
+- [x] Centralize Tauri window access in `lib/platform/window` and synchronize maximized/fullscreen state in `useWindowState`.
+- [x] Simplify window guards and subscriptions, then type the window state hook result.

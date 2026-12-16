@@ -1,9 +1,9 @@
 // apps/ui/src/components/header/WindowControls.tsx
 import { props } from "@stylexjs/stylex";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { JSX } from "react";
 
 import type { WindowControlsProps } from "@/types";
+import { closeWindow, minimizeWindow, toggleWindowMaximize } from "@/lib";
 import { headerSharedStyles, windowControlsStyles } from "@/styles";
 import { windowControlsIcons } from "@/icons";
 
@@ -12,26 +12,20 @@ import { windowControlsIcons } from "@/icons";
  * 应用的窗口控制按钮组。
  */
 export function WindowControls({ isMaximized }: WindowControlsProps): JSX.Element {
-  const handleMinimize = () => getCurrentWindow().minimize();
-
-  const handleToggleMaximize = () => getCurrentWindow().toggleMaximize();
-
-  const handleClose = () => getCurrentWindow().close();
-
   const { root: sharedRoot, button } = headerSharedStyles;
   const { root, minimizeButton, maximizeButton, closeButton } = windowControlsStyles;
 
   return (
     <div {...props(sharedRoot, root)}>
-      <button {...props(button, minimizeButton)} onClick={handleMinimize}>
+      <button {...props(button, minimizeButton)} onClick={minimizeWindow}>
         {windowControlsIcons.minimize}
       </button>
 
-      <button {...props(button, maximizeButton)} onClick={handleToggleMaximize}>
+      <button {...props(button, maximizeButton)} onClick={toggleWindowMaximize}>
         {isMaximized ? windowControlsIcons.restore : windowControlsIcons.maximize}
       </button>
 
-      <button {...props(button, closeButton)} onClick={handleClose}>
+      <button {...props(button, closeButton)} onClick={closeWindow}>
         {windowControlsIcons.close}
       </button>
     </div>

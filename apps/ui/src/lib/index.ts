@@ -8,5 +8,16 @@ export {
   refreshButtonVariants,
   rotatingIconVariants,
 } from "./animations";
-export { isMac, isTahoeOrNewer, isWindows } from "./platform";
+export {
+  closeWindow,
+  isMac,
+  isTahoeOrNewer,
+  isWindowFullscreen,
+  isWindowMaximized,
+  isWindows,
+  minimizeWindow,
+  onWindowResized,
+  startWindowDragging,
+  toggleWindowMaximize,
+} from "./platform";
 export { cn } from "./utils";
