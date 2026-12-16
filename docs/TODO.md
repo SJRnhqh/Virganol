@@ -6,16 +6,16 @@
 
 ## Current
 
-- [ ] Review SettingsModal JSX, state, styles, and settings constants.
+- [ ] Review SettingsModal JSX in depth, especially SettingsSidebar and PanelBoard structure and responsibilities.
 
 ## Planned
 
 - [ ] Continue RSLint migration with 18 candidates: 16 TypeScript baseline rules (including the deferred `@typescript-eslint/ban-ts-comment` message-difference decision), `no-restricted-syntax`, and `react-hooks/exhaustive-deps`.
 - [ ] Revalidate three deferred TypeScript rules after RSLint runtime changes: `no-unsafe-function-type`, `no-wrapper-object-types`, and `explicit-module-boundary-types`.
-- [ ] Review SettingsModal JSX, state, styles, and settings constants.
 
 ## Completed
 
+- [x] Refine SettingsModal conventions and store subscriptions, make sizing viewport-responsive, extract equivalent StyleX styles, and leave TBD markers for detailed review.
 - [x] Migrate `@typescript-eslint/no-array-constructor` to RSLint with matching diagnostics; 18 of 61 candidates remain.
 - [x] Migrate the remaining 11 ESLint Core rules to RSLint with per-rule equivalence probes, completing all 42 baseline Core candidates; 19 of 61 candidates remain.
 - [x] Migrate 31 ESLint Core rules to RSLint with per-rule equivalence probes, including parser-level checks for legacy octal syntax; 30 of 61 candidates remain.

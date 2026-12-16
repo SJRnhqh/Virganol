@@ -20,6 +20,6 @@ export function MainLayout(): JSX.Element {
       <WindowHeader />
       <MainWorkbench />
       <SettingsModal />
-    </div> // TBD SettingsModal
+    </div>
   );
 }
