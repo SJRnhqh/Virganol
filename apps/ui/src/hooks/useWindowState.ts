@@ -11,10 +11,7 @@ export function useWindowState(): {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const updateState = useCallback(async () => {
-    const [max, full] = await Promise.all([
-      isWindowMaximized(),
-      isWindowFullscreen(),
-    ]);
+    const [max, full] = await Promise.all([isWindowMaximized(), isWindowFullscreen()]);
     if (max !== undefined) setIsMaximized(max);
     if (full !== undefined) setIsFullscreen(full);
     // TBD: 后续接入统一错误模型，按错误类型归因窗口操作失败。

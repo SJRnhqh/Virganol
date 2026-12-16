@@ -29,3 +29,4 @@
 - [x] Complete hotkeys and types refinement coverage with explicit return types and formatter alignment.
 - [x] Centralize Tauri window access in `lib/platform/window` and synchronize maximized/fullscreen state in `useWindowState`.
 - [x] Simplify window guards and subscriptions, then type the window state hook result.
+- [x] Expand ESLint and oxfmt refinement coverage to all hooks and order hooks between icons and store.
