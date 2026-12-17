@@ -1,6 +1,8 @@
 // apps/ui/src/styles/settings.ts
 import { create, when } from "@stylexjs/stylex";
 
+import { colorTokens } from "./token.stylex";
+
 /** Settings modal styles of the application.
  *
  * 应用的设置模态窗口样式。
@@ -41,25 +43,18 @@ export const settingsModalStyles = create({ // TBD
  *
  * 设置的导航窗格样式。
  */
-export const settingsNavigationPaneStyles = create({ // TBD
+export const settingsNavigationPaneStyles = create({
   root: {
-    paddingBlock: "2rem",
-    backgroundColor: "var(--color-settings-sidebar)",
+    paddingBlock: "1rem", // TBD
+    backgroundColor: colorTokens.settingsPaneBg,
     display: "flex",
     flexDirection: "column",
-    zIndex: 10,
-    width: "15rem",
+    width: "20%", // TBD
   },
-  header: {
-    paddingInline: "1.75rem",
-    marginBottom: "1.5rem",
-  },
-  title: {
-    color: "var(--color-settings-sidebar-fg)",
-    fontSize: "1.25rem",
-    fontWeight: 600,
-    letterSpacing: "-0.025em",
-    lineHeight: "1.75rem",
+  label: {
+    paddingInline: "1.5rem", // TBD
+    color: colorTokens.settingsPaneFg,
+    marginBottom: "1rem", // TBD
   },
 });
 
