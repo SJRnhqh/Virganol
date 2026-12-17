@@ -6,7 +6,7 @@ export type {
   SettingsShortcutDeps,
   WindowOperation,
 } from "./logic";
-export type { DockItemProps, WindowControlsProps } from "./props";
+export type { DockItemProps, SettingsTabItemProps, WindowControlsProps } from "./props";
 export type { SettingsTab } from "./settings";
 export type {
   DisclosureState,

@@ -3,14 +3,10 @@ import { defaultMarker, props } from "@stylexjs/stylex";
 import { motion } from "motion/react";
 import type { JSX } from "react";
 
-import type { SettingsTab } from "@/types";
+import type { SettingsTabItemProps } from "@/types";
 import { useSettingsStore } from "@/store";
 import { settingsTabItemStyles } from "@/styles";
 import { SETTINGS_TAB_ICONS } from "@/icons";
-
-interface SettingsTabItemProps {
-  tabId: SettingsTab;
-}
 
 /** Settings tab item.
  *

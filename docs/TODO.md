@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the remaining SettingsTabItem styles and interactions, then continue to the remaining panels.
+- [ ] Review the pane tabs layout, then examine SettingsTabItem JSX and styles before continuing to the remaining panels.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Centralize SettingsTabItemProps under types/props and remove the component-local interface.
 - [x] Merge SettingsNavigation into SettingsNavigationPane, fold its layout into the tabs style, and remove the standalone component and redundant motion wrapper.
 - [x] Rename SettingsNavItem to SettingsTabItem and the legacy config interface to SettingsTabConfig, aligning files, styles, and comments.
 - [x] Introduce SETTINGS_TABS as a typed identifier tuple, preserve legacy SETTINGS_TAB_CONFIGS for PanelBoard, and simplify navigation to direct ID mapping.
