@@ -58,29 +58,6 @@ export const settingsNavigationPaneStyles = create({
   },
 });
 
-/** Content panel styles of the settings.
- *
- * 设置的内容面板样式。
- */
-export const settingsPanelBoardStyles = create({ // TBD
-  root: {
-    flex: "1",
-    backgroundColor: "var(--color-settings-panel-bg)",
-    display: "flex",
-    flexDirection: "column",
-    position: "relative",
-    zIndex: 0,
-    minHeight: 0,
-    minWidth: 0,
-  },
-  content: {
-    padding: "2rem",
-    flex: "1",
-    minHeight: 0,
-    overflowY: "auto",
-  },
-});
-
 /** Navigation styles of the settings.
  *
  * 设置的导航列表样式。
@@ -162,5 +139,28 @@ export const settingsNavItemStyles = create({ // TBD
   label: {
     position: "relative",
     zIndex: 10,
+  },
+});
+
+/** Content panel styles of the settings.
+ *
+ * 设置的内容面板样式。
+ */
+export const settingsPanelBoardStyles = create({ // TBD
+  root: {
+    flex: "1",
+    backgroundColor: "var(--color-settings-panel-bg)",
+    display: "flex",
+    flexDirection: "column",
+    position: "relative",
+    zIndex: 0,
+    minHeight: 0,
+    minWidth: 0,
+  },
+  content: {
+    padding: "2rem",
+    flex: "1",
+    minHeight: 0,
+    overflowY: "auto",
   },
 });

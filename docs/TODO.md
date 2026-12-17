@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Group Settings navigation pane, navigation, and navigation item styles before the panel board styles to match the component hierarchy.
 - [x] Simplify SettingsNavigationPane structure, inherit default typography, tokenize pane colors with the Bosquet supertonic role, and retain responsive spacing TBD markers.
 - [x] Refine SettingsNavItem conventions, extract active, hover, icon, and indicator styles into StyleX, and retain TBD markers on the component and styles.
 - [x] Refine SettingsNavigation conventions and store subscriptions, extract its navigation layout into StyleX, and retain TBD markers on the component and styles.
