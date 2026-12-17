@@ -22,7 +22,7 @@ export const SETTINGS_TABS = [
 export type PanelType = "general" | "spirit" | "comingSoon";
 
 // 设置菜单项结构（用于渲染 SettingsNavigationPane）
-interface SettingsTabItem {
+interface SettingsTabConfig {
   id: SettingsTab;
   // 面板类型：决定渲染哪个面板组件
   panelType: PanelType;
@@ -31,7 +31,7 @@ interface SettingsTabItem {
 }
 
 // 1. 静态的通用设置项（固定存在）
-const STATIC_TABS: SettingsTabItem[] = [
+const STATIC_TABS: SettingsTabConfig[] = [
   {
     id: "general",
     panelType: "general",
@@ -41,7 +41,7 @@ const STATIC_TABS: SettingsTabItem[] = [
 
 // 2. 动态生成模块设置项（与左侧导航保持一致）
 // 从 MODULE_IDS 中提取信息，自动生成 Spirit, Script, Comb 等设置入口
-const MODULE_TABS: SettingsTabItem[] = MODULE_IDS.map((id) => ({
+const MODULE_TABS: SettingsTabConfig[] = MODULE_IDS.map((id) => ({
   id,
   // 根据 ID 决定面板类型
   panelType: id === "spirit" ? "spirit" : "comingSoon",
@@ -50,7 +50,7 @@ const MODULE_TABS: SettingsTabItem[] = MODULE_IDS.map((id) => ({
 }));
 
 // 3. 合并导出（侧边栏渲染数据源）
-export const SETTINGS_TAB_CONFIGS: SettingsTabItem[] = [
+export const SETTINGS_TAB_CONFIGS: SettingsTabConfig[] = [
   ...STATIC_TABS,
   ...MODULE_TABS,
 ];

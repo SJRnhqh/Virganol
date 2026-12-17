@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Evaluate merging the simplified SettingsNavigation into SettingsNavigationPane, then review the remaining navigation item styles and interactions.
+- [ ] Review the remaining SettingsTabItem styles and interactions, then continue to the remaining panels.
 
 ## Planned
 
@@ -15,6 +15,8 @@
 
 ## Completed
 
+- [x] Merge SettingsNavigation into SettingsNavigationPane, fold its layout into the tabs style, and remove the standalone component and redundant motion wrapper.
+- [x] Rename SettingsNavItem to SettingsTabItem and the legacy config interface to SettingsTabConfig, aligning files, styles, and comments.
 - [x] Introduce SETTINGS_TABS as a typed identifier tuple, preserve legacy SETTINGS_TAB_CONFIGS for PanelBoard, and simplify navigation to direct ID mapping.
 - [x] Centralize SETTINGS_TAB_ICONS and reduce SettingsNavItem props to tabId for icons, labels, activation state, and tab activation.
 - [x] Render SettingsNavItem text directly from tabId and remove redundant label props and settings-tab configuration fields.

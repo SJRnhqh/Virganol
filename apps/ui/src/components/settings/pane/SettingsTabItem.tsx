@@ -1,24 +1,24 @@
-// apps/ui/src/components/settings/pane/SettingsNavItem.tsx
+// apps/ui/src/components/settings/pane/SettingsTabItem.tsx
 import { defaultMarker, props } from "@stylexjs/stylex";
 import { motion } from "motion/react";
 import type { JSX } from "react";
 
 import type { SettingsTab } from "@/types";
 import { useSettingsStore } from "@/store";
-import { settingsNavItemStyles } from "@/styles";
+import { settingsTabItemStyles } from "@/styles";
 import { SETTINGS_TAB_ICONS } from "@/icons";
 
-interface SettingsNavItemProps {
+interface SettingsTabItemProps {
   tabId: SettingsTab;
 }
 
-/** Navigation item of the settings.
+/** Settings tab item.
  *
- * 设置的导航项。
+ * 设置页签项。
  */
-export function SettingsNavItem({
+export function SettingsTabItem({
   tabId,
-}: SettingsNavItemProps): JSX.Element { // TBD
+}: SettingsTabItemProps): JSX.Element { // TBD
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
   const handleActivate = useSettingsStore((state) => state.setTab);
 
@@ -33,7 +33,7 @@ export function SettingsNavItem({
     indicator,
     label: labelStyle,
     root,
-  } = settingsNavItemStyles;
+  } = settingsTabItemStyles;
 
   return (
     <button

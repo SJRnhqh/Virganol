@@ -39,9 +39,9 @@ export const settingsModalStyles = create({ // TBD
   },
 });
 
-/** Settings navigation pane styles of the application.
+/** Settings navigation pane styles.
  *
- * 设置的导航窗格样式。
+ * 设置导航窗格样式。
  */
 export const settingsNavigationPaneStyles = create({
   root: {
@@ -56,14 +56,7 @@ export const settingsNavigationPaneStyles = create({
     color: colorTokens.settingsPaneFg,
     marginBottom: "1rem", // TBD
   },
-});
-
-/** Navigation styles of the settings.
- *
- * 设置的导航列表样式。
- */
-export const settingsNavigationStyles = create({ // TBD
-  root: {
+  tabs: { // TBD
     flex: "1",
     gap: "0.375rem",
     paddingInline: "0.75rem",
@@ -72,11 +65,11 @@ export const settingsNavigationStyles = create({ // TBD
   },
 });
 
-/** Navigation item styles of the settings.
+/** Settings tab item styles.
  *
- * 设置的导航项样式。
+ * 设置页签项样式。
  */
-export const settingsNavItemStyles = create({ // TBD
+export const settingsTabItemStyles = create({ // TBD
   root: {
     borderRadius: "0.75rem",
     gap: "0.75rem",

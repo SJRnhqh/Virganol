@@ -2,20 +2,26 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
+import { SETTINGS_TABS } from "@/constants";
 import { settingsNavigationPaneStyles } from "@/styles";
-import { SettingsNavigation } from "./SettingsNavigation";
+import { SettingsTabItem } from "./SettingsTabItem";
 
-/** Settings navigation pane of the application.
+/** Settings navigation pane.
  *
- * 设置的导航窗格。
+ * 设置导航窗格。
  */
 export function SettingsNavigationPane(): JSX.Element {
-  const { root, label } = settingsNavigationPaneStyles;
+  const { root, label, tabs } = settingsNavigationPaneStyles;
 
   return (
     <div {...props(root)}>
       <h2 {...props(label)}>Settings</h2>
-      <SettingsNavigation />
+
+      <nav {...props(tabs)}>
+        {SETTINGS_TABS.map((tabId) => (
+          <SettingsTabItem key={tabId} tabId={tabId} />
+        ))}
+      </nav>
     </div>
   );
 }
