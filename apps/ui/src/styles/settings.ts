@@ -85,3 +85,17 @@ export const settingsPanelBoardStyles = create({ // TBD
     overflowY: "auto",
   },
 });
+
+/** Navigation styles of the settings.
+ *
+ * 设置的导航列表样式。
+ */
+export const settingsNavigationStyles = create({ // TBD
+  root: {
+    flex: "1",
+    gap: "0.375rem",
+    paddingInline: "0.75rem",
+    display: "flex",
+    flexDirection: "column",
+  },
+});
