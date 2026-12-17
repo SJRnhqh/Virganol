@@ -15,7 +15,6 @@ import { SettingsNavItem } from "./SettingsNavItem";
  * 设置的导航列表。
  */
 export function SettingsNavigation(): JSX.Element { // TBD
-  const activeTab = useSettingsStore((state) => state.activeTab);
   const setTab = useSettingsStore((state) => state.setTab);
 
   const { root } = settingsNavigationStyles;
@@ -25,10 +24,10 @@ export function SettingsNavigation(): JSX.Element { // TBD
       {SETTINGS_TABS.map((tab) => (
         <SettingsNavItem
           icon={tab.id === "general" ? Settings2 : MODULE_ICONS[tab.id]}
-          isActive={activeTab === tab.id}
           key={tab.id}
           label={tab.label}
           onClick={() => setTab(tab.id)}
+          tabId={tab.id}
         />
       ))}
     </motion.nav>

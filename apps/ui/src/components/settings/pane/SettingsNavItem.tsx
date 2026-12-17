@@ -4,12 +4,14 @@ import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { JSX } from "react";
 
+import type { SettingsTab } from "@/types";
+import { useSettingsStore } from "@/store";
 import { settingsNavItemStyles } from "@/styles";
 
 interface SettingsNavItemProps {
+  tabId: SettingsTab;
   label: string;
   icon: LucideIcon;
-  isActive: boolean;
   onClick: () => void;
 }
 
@@ -18,11 +20,13 @@ interface SettingsNavItemProps {
  * 设置的导航项。
  */
 export function SettingsNavItem({
+  tabId,
   label,
   icon: Icon,
-  isActive,
   onClick,
 }: SettingsNavItemProps): JSX.Element { // TBD
+  const isActive = useSettingsStore((state) => state.activeTab === tabId);
+
   const {
     active,
     icon,
