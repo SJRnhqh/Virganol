@@ -1,5 +1,5 @@
 // apps/ui/src/styles/settings.ts
-import { create } from "@stylexjs/stylex";
+import { create, when } from "@stylexjs/stylex";
 
 /** Settings modal styles of the application.
  *
@@ -97,5 +97,75 @@ export const settingsNavigationStyles = create({ // TBD
     paddingInline: "0.75rem",
     display: "flex",
     flexDirection: "column",
+  },
+});
+
+/** Navigation item styles of the settings.
+ *
+ * 设置的导航项样式。
+ */
+export const settingsNavItemStyles = create({ // TBD
+  root: {
+    borderRadius: "0.75rem",
+    gap: "0.75rem",
+    paddingBlock: "0.625rem",
+    paddingInline: "1rem",
+    alignItems: "center",
+    display: "flex",
+    fontSize: "0.875rem",
+    fontWeight: 500,
+    lineHeight: "1.25rem",
+    position: "relative",
+    transitionDuration: "0.3s",
+    transitionProperty: "all",
+    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    width: "100%",
+  },
+  active: {
+    backgroundColor: "var(--color-settings-sidebar-icon-bg)",
+    boxShadow:
+      "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+    color: "var(--color-settings-sidebar-fg-active)",
+  },
+  inactive: {
+    backgroundColor: {
+      default: "transparent",
+      ":hover":
+        "color-mix(in oklab, var(--color-settings-sidebar-icon-bg) 10%, transparent)",
+    },
+    color: {
+      default:
+        "color-mix(in oklab, var(--color-settings-sidebar-fg) 60%, transparent)",
+      ":hover": "var(--color-settings-sidebar-fg)",
+    },
+  },
+  indicator: {
+    borderRadius: "9999px",
+    backgroundColor: "var(--color-settings-sidebar-icon-indicator)",
+    position: "absolute",
+    height: "1rem",
+    left: 0,
+    width: "0.25rem",
+  },
+  icon: {
+    transitionDuration: "0.3s",
+    transitionProperty: "color",
+    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+    height: "1.125rem",
+    width: "1.125rem",
+  },
+  iconActive: {
+    color: "var(--color-settings-sidebar-fg-active)",
+  },
+  iconInactive: {
+    color: {
+      default:
+        "color-mix(in oklab, var(--color-settings-sidebar-fg) 50%, transparent)",
+      [when.ancestor(":hover")]: "var(--color-settings-sidebar-fg)",
+    },
+  },
+  label: {
+    position: "relative",
+    zIndex: 10,
   },
 });

@@ -1,8 +1,10 @@
 // apps/ui/src/components/settings/pane/SettingsNavItem.tsx
+import { defaultMarker, props } from "@stylexjs/stylex";
 import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
+import type { JSX } from "react";
 
-import { cn } from "@/lib";
+import { settingsNavItemStyles } from "@/styles";
 
 interface SettingsNavItemProps {
   label: string;
@@ -11,42 +13,45 @@ interface SettingsNavItemProps {
   onClick: () => void;
 }
 
-export const SettingsNavItem = ({
+/** Navigation item of the settings.
+ *
+ * 设置的导航项。
+ */
+export function SettingsNavItem({
   label,
   icon: Icon,
   isActive,
   onClick,
-}: SettingsNavItemProps) => {
+}: SettingsNavItemProps): JSX.Element { // TBD
+  const {
+    active,
+    icon,
+    iconActive,
+    iconInactive,
+    inactive,
+    indicator,
+    label: labelStyle,
+    root,
+  } = settingsNavItemStyles;
+
   return (
     <button
-      className={cn(
-        "relative w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 group",
-        isActive
-          ? "bg-settings-sidebar-icon-bg text-settings-sidebar-fg-active shadow-lg shadow-black/10"
-          : "text-settings-sidebar-fg/60 hover:text-settings-sidebar-fg hover:bg-settings-sidebar-icon-bg/10",
-      )}
+      {...props(defaultMarker(), root, isActive ? active : inactive)}
       onClick={onClick}
     >
       {/* 激活状态下的 赭石色指示条 */}
       {isActive && (
         <motion.div
+          {...props(indicator)}
           animate={{ opacity: 1 }}
-          className="absolute left-0 w-1 h-4 bg-settings-sidebar-icon-indicator rounded-full"
           initial={{ opacity: 0 }}
           layoutId="active-indicator"
           transition={{ duration: 0.2 }}
         />
       )}
 
-      <Icon
-        className={cn(
-          "w-4.5 h-4.5 transition-colors duration-300",
-          isActive
-            ? "text-settings-sidebar-fg-active"
-            : "text-settings-sidebar-fg/50 group-hover:text-settings-sidebar-fg",
-        )}
-      />
-      <span className="relative z-10">{label}</span>
+      <Icon {...props(icon, isActive ? iconActive : iconInactive)} />
+      <span {...props(labelStyle)}>{label}</span>
     </button>
   );
-};
+}

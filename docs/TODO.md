@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Focus on SettingsNavItem JSX and StyleX extraction to complete the navigation pane refinement.
+- [ ] Review the settings component hierarchy layer by layer, continuing from the completed navigation pane to the remaining panels.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Refine SettingsNavItem conventions, extract active, hover, icon, and indicator styles into StyleX, and retain TBD markers on the component and styles.
 - [x] Refine SettingsNavigation conventions and store subscriptions, extract its navigation layout into StyleX, and retain TBD markers on the component and styles.
 - [x] Refine PanelBoard conventions, extract its content layout into StyleX, preserve the global scrollbar class, and retain TBD markers on the component and styles.
 - [x] Rename SettingsSidebar to SettingsNavigationPane, move its component family under `pane`, extract parent styles into StyleX, and retain TBD markers on parent components and modal styles.
