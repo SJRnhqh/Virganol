@@ -1,16 +1,15 @@
 // apps/ui/src/components/settings/pane/SettingsNavItem.tsx
 import { defaultMarker, props } from "@stylexjs/stylex";
-import type { LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { JSX } from "react";
 
 import type { SettingsTab } from "@/types";
 import { useSettingsStore } from "@/store";
 import { settingsNavItemStyles } from "@/styles";
+import { SETTINGS_TAB_ICONS } from "@/icons";
 
 interface SettingsNavItemProps {
   tabId: SettingsTab;
-  icon: LucideIcon;
 }
 
 /** Navigation item of the settings.
@@ -19,10 +18,11 @@ interface SettingsNavItemProps {
  */
 export function SettingsNavItem({
   tabId,
-  icon: Icon,
 }: SettingsNavItemProps): JSX.Element { // TBD
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
   const handleActivate = useSettingsStore((state) => state.setTab);
+
+  const Icon = SETTINGS_TAB_ICONS[tabId];
 
   const {
     active,

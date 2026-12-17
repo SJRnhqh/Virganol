@@ -8,6 +8,15 @@ import { MODULE_IDS } from "./modules";
  */
 export const DEFAULT_SETTINGS_TAB: SettingsTab = "general";
 
+/** Settings tab identifier constants.
+ *
+ * 设置页签标识常量。
+ */
+export const SETTINGS_TABS = [
+  "general",
+  ...MODULE_IDS,
+] as const satisfies readonly SettingsTab[];
+
 // Settings UI 的静态配置：侧边栏条目与面板类型映射
 // 定义面板类型
 export type PanelType = "general" | "spirit" | "comingSoon";
@@ -41,7 +50,7 @@ const MODULE_TABS: SettingsTabItem[] = MODULE_IDS.map((id) => ({
 }));
 
 // 3. 合并导出（侧边栏渲染数据源）
-export const SETTINGS_TABS: SettingsTabItem[] = [
+export const SETTINGS_TAB_CONFIGS: SettingsTabItem[] = [
   ...STATIC_TABS,
   ...MODULE_TABS,
 ];

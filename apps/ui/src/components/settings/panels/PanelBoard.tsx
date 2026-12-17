@@ -3,7 +3,7 @@ import { props } from "@stylexjs/stylex";
 import { type LucideIcon, Monitor, Settings2 } from "lucide-react";
 import type { JSX, ReactElement } from "react";
 
-import { type PanelType, SETTINGS_TABS } from "@/constants";
+import { type PanelType, SETTINGS_TAB_CONFIGS } from "@/constants";
 import { cn } from "@/lib";
 import { useSettingsStore } from "@/store";
 import { settingsPanelBoardStyles } from "@/styles";
@@ -17,7 +17,7 @@ import { SpiritPanel } from "./SpiritPanel";
  */
 export function PanelBoard(): JSX.Element { // TBD
   const activeTab = useSettingsStore((state) => state.activeTab);
-  const currentTabInfo = SETTINGS_TABS.find((t) => t.id === activeTab);
+  const currentTabInfo = SETTINGS_TAB_CONFIGS.find((t) => t.id === activeTab);
 
   const { content, root } = settingsPanelBoardStyles;
   const contentProps = props(content);

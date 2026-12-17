@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the SettingsNavigation and SettingsNavItem list styles and interactions, then continue to the remaining panels.
+- [ ] Evaluate merging the simplified SettingsNavigation into SettingsNavigationPane, then review the remaining navigation item styles and interactions.
 
 ## Planned
 
@@ -15,6 +15,8 @@
 
 ## Completed
 
+- [x] Introduce SETTINGS_TABS as a typed identifier tuple, preserve legacy SETTINGS_TAB_CONFIGS for PanelBoard, and simplify navigation to direct ID mapping.
+- [x] Centralize SETTINGS_TAB_ICONS and reduce SettingsNavItem props to tabId for icons, labels, activation state, and tab activation.
 - [x] Render SettingsNavItem text directly from tabId and remove redundant label props and settings-tab configuration fields.
 - [x] Move tab activation into SettingsNavItem, remove the parent list's store dependency and onClick prop, and align handleActivate naming with DockItem.
 - [x] Let SettingsNavItem subscribe to its activation state through tabId and remove the parent list's activeTab subscription.
