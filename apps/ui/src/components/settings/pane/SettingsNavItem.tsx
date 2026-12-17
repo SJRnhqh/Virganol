@@ -10,7 +10,6 @@ import { settingsNavItemStyles } from "@/styles";
 
 interface SettingsNavItemProps {
   tabId: SettingsTab;
-  label: string;
   icon: LucideIcon;
 }
 
@@ -20,7 +19,6 @@ interface SettingsNavItemProps {
  */
 export function SettingsNavItem({
   tabId,
-  label,
   icon: Icon,
 }: SettingsNavItemProps): JSX.Element { // TBD
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
@@ -54,7 +52,7 @@ export function SettingsNavItem({
       )}
 
       <Icon {...props(icon, isActive ? iconActive : iconInactive)} />
-      <span {...props(labelStyle)}>{label}</span>
+      <span {...props(labelStyle)}>{tabId}</span>
     </button>
   );
 }

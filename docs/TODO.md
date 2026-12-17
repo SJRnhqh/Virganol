@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Render SettingsNavItem text directly from tabId and remove redundant label props and settings-tab configuration fields.
 - [x] Move tab activation into SettingsNavItem, remove the parent list's store dependency and onClick prop, and align handleActivate naming with DockItem.
 - [x] Let SettingsNavItem subscribe to its activation state through tabId and remove the parent list's activeTab subscription.
 - [x] Group Settings navigation pane, navigation, and navigation item styles before the panel board styles to match the component hierarchy.

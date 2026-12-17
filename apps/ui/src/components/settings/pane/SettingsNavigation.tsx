@@ -22,7 +22,6 @@ export function SettingsNavigation(): JSX.Element { // TBD
         <SettingsNavItem
           icon={tab.id === "general" ? Settings2 : MODULE_ICONS[tab.id]}
           key={tab.id}
-          label={tab.label}
           tabId={tab.id}
         />
       ))}
