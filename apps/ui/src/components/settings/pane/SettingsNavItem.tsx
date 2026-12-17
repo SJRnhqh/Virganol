@@ -12,7 +12,6 @@ interface SettingsNavItemProps {
   tabId: SettingsTab;
   label: string;
   icon: LucideIcon;
-  onClick: () => void;
 }
 
 /** Navigation item of the settings.
@@ -23,9 +22,9 @@ export function SettingsNavItem({
   tabId,
   label,
   icon: Icon,
-  onClick,
 }: SettingsNavItemProps): JSX.Element { // TBD
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
+  const handleActivate = useSettingsStore((state) => state.setTab);
 
   const {
     active,
@@ -41,7 +40,7 @@ export function SettingsNavItem({
   return (
     <button
       {...props(defaultMarker(), root, isActive ? active : inactive)}
-      onClick={onClick}
+      onClick={() => handleActivate(tabId)}
     >
       {/* 激活状态下的 赭石色指示条 */}
       {isActive && (
