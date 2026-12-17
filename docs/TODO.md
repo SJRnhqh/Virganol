@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Examine SettingsTabItem JSX and styles, then continue to the remaining panels.
+- [ ] Fold SettingsTabItem inactive defaults into root, simplify active composition, and review the remaining icon and label styles.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Remove SettingsTabItem motion, indicator decoration, obsolete positioning, and unused indicator tokens while retaining active state styling.
 - [x] Simplify the pane tabs layout to a single-column grid and retain TBD markers on spacing values.
 - [x] Centralize SettingsTabItemProps under types/props and remove the component-local interface.
 - [x] Merge SettingsNavigation into SettingsNavigationPane, fold its layout into the tabs style, and remove the standalone component and redundant motion wrapper.

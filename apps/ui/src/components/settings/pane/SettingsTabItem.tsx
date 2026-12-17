@@ -1,6 +1,5 @@
 // apps/ui/src/components/settings/pane/SettingsTabItem.tsx
 import { defaultMarker, props } from "@stylexjs/stylex";
-import { motion } from "motion/react";
 import type { JSX } from "react";
 
 import type { SettingsTabItemProps } from "@/types";
@@ -26,7 +25,6 @@ export function SettingsTabItem({
     iconActive,
     iconInactive,
     inactive,
-    indicator,
     label: labelStyle,
     root,
   } = settingsTabItemStyles;
@@ -36,17 +34,6 @@ export function SettingsTabItem({
       {...props(defaultMarker(), root, isActive ? active : inactive)}
       onClick={() => handleActivate(tabId)}
     >
-      {/* 激活状态下的 赭石色指示条 */}
-      {isActive && (
-        <motion.div
-          {...props(indicator)}
-          animate={{ opacity: 1 }}
-          initial={{ opacity: 0 }}
-          layoutId="active-indicator"
-          transition={{ duration: 0.2 }}
-        />
-      )}
-
       <Icon {...props(icon, isActive ? iconActive : iconInactive)} />
       <span {...props(labelStyle)}>{tabId}</span>
     </button>

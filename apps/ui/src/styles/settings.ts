@@ -67,24 +67,18 @@ export const settingsNavigationPaneStyles = create({
  *
  * 设置页签项样式。
  */
-export const settingsTabItemStyles = create({ // TBD
+export const settingsTabItemStyles = create({
   root: {
-    borderRadius: "0.75rem",
-    gap: "0.75rem",
-    paddingBlock: "0.625rem",
-    paddingInline: "1rem",
+    borderRadius: "0.75rem", // TBD
+    gap: "0.75rem", // TBD
+    paddingBlock: "0.625rem", // TBD
+    paddingInline: "1rem", // TBD
     alignItems: "center",
     display: "flex",
-    fontSize: "0.875rem",
-    fontWeight: 500,
-    lineHeight: "1.25rem",
-    position: "relative",
-    transitionDuration: "0.3s",
-    transitionProperty: "all",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-    width: "100%",
+    fontSize: "0.875rem", // TBD
+    lineHeight: "1.25rem", // TBD
   },
-  active: {
+  active: { // TBD
     backgroundColor: "var(--color-settings-sidebar-icon-bg)",
     boxShadow:
       "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
@@ -102,18 +96,7 @@ export const settingsTabItemStyles = create({ // TBD
       ":hover": "var(--color-settings-sidebar-fg)",
     },
   },
-  indicator: {
-    borderRadius: "9999px",
-    backgroundColor: "var(--color-settings-sidebar-icon-indicator)",
-    position: "absolute",
-    height: "1rem",
-    left: 0,
-    width: "0.25rem",
-  },
   icon: {
-    transitionDuration: "0.3s",
-    transitionProperty: "color",
-    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
     height: "1.125rem",
     width: "1.125rem",
   },
