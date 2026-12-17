@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the pane tabs layout, then examine SettingsTabItem JSX and styles before continuing to the remaining panels.
+- [ ] Examine SettingsTabItem JSX and styles, then continue to the remaining panels.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Simplify the pane tabs layout to a single-column grid and retain TBD markers on spacing values.
 - [x] Centralize SettingsTabItemProps under types/props and remove the component-local interface.
 - [x] Merge SettingsNavigation into SettingsNavigationPane, fold its layout into the tabs style, and remove the standalone component and redundant motion wrapper.
 - [x] Rename SettingsNavItem to SettingsTabItem and the legacy config interface to SettingsTabConfig, aligning files, styles, and comments.

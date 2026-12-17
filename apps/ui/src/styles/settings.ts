@@ -56,12 +56,10 @@ export const settingsNavigationPaneStyles = create({
     color: colorTokens.settingsPaneFg,
     marginBottom: "1rem", // TBD
   },
-  tabs: { // TBD
-    flex: "1",
-    gap: "0.375rem",
-    paddingInline: "0.75rem",
-    display: "flex",
-    flexDirection: "column",
+  tabs: {
+    gap: "0.375rem", // TBD
+    paddingInline: "0.75rem", // TBD
+    display: "grid",
   },
 });
 
