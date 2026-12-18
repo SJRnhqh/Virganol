@@ -8,6 +8,7 @@ export {
 export { mainLayoutStyles } from "./layouts";
 export {
   settingsModalStyles,
+  settingsTabItemIconStyles,
   settingsTabItemStyles,
   settingsNavigationPaneStyles,
   settingsPanelBoardStyles,

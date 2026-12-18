@@ -9,9 +9,6 @@
 
     /* 设置窗口 */
     --color-settings-outlay: var(--settings-outlay);
-    --color-settings-sidebar-fg: var(--settings-sidebar-fg);
-    --color-settings-sidebar-fg-active: var(--settings-sidebar-fg-active);
-    --color-settings-sidebar-icon-bg: var(--settings-sidebar-icon-bg);
 
     /* SciSpirit设置 */
     --color-settings-panel-bg: var(--settings-panel-bg);

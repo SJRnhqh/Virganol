@@ -6,5 +6,5 @@ export {
   windowControlsIcons,
 } from "./header";
 export { MODULE_ICONS } from "./modules";
-export { SETTINGS_TAB_ICONS } from "./settings";
+export { settingsTabItemIcons } from "./settings";
 export { dockItemIcons, ModuleBrewingCaskIcon } from "./workbench";

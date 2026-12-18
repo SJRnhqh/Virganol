@@ -9,9 +9,6 @@
 
     /* 设置窗口 */
     --settings-outlay: var(--color-transparent);
-    --settings-sidebar-fg: var(--color-liroubai);
-    --settings-sidebar-fg-active: var(--color-qinghui);
-    --settings-sidebar-icon-bg: var(--color-liroubai);
 
     /* Panel设置 */
     --settings-panel-bg: var(--color-liroubai);

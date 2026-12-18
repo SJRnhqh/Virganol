@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Fold SettingsTabItem inactive defaults into root, simplify active composition, and review the remaining icon and label styles.
+- [ ] Review SettingsModal sizing and viewport behavior before examining PanelBoard and resolving the remaining shared spacing TBDs.
 
 ## Planned
 
@@ -15,6 +15,8 @@
 
 ## Completed
 
+- [x] Consolidate SettingsTabItem default and active styles, align semantic state tokens, and remove obsolete shadow and label styling.
+- [x] Adopt pre-created settingsTabItemIcons with independent icon styles and inline typed source mapping.
 - [x] Remove SettingsTabItem motion, indicator decoration, obsolete positioning, and unused indicator tokens while retaining active state styling.
 - [x] Simplify the pane tabs layout to a single-column grid and retain TBD markers on spacing values.
 - [x] Centralize SettingsTabItemProps under types/props and remove the component-local interface.

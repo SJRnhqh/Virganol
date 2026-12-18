@@ -1,5 +1,5 @@
 // apps/ui/src/styles/settings.ts
-import { create, when } from "@stylexjs/stylex";
+import { create } from "@stylexjs/stylex";
 
 import { colorTokens } from "./token.stylex";
 
@@ -74,45 +74,32 @@ export const settingsTabItemStyles = create({
     paddingBlock: "0.625rem", // TBD
     paddingInline: "1rem", // TBD
     alignItems: "center",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colorTokens.settingsTabBgHover,
+    },
+    color: {
+      default: colorTokens.settingsTabFg,
+      ":hover": colorTokens.settingsPaneFg,
+    },
     display: "flex",
     fontSize: "0.875rem", // TBD
     lineHeight: "1.25rem", // TBD
   },
-  active: { // TBD
-    backgroundColor: "var(--color-settings-sidebar-icon-bg)",
-    boxShadow:
-      "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-    color: "var(--color-settings-sidebar-fg-active)",
+  active: {
+    backgroundColor: colorTokens.settingsTabBgActive,
+    color: colorTokens.fg,
   },
-  inactive: {
-    backgroundColor: {
-      default: "transparent",
-      ":hover":
-        "color-mix(in oklab, var(--color-settings-sidebar-icon-bg) 10%, transparent)",
-    },
-    color: {
-      default:
-        "color-mix(in oklab, var(--color-settings-sidebar-fg) 60%, transparent)",
-      ":hover": "var(--color-settings-sidebar-fg)",
-    },
-  },
+});
+
+/** Settings tab item icon styles.
+ *
+ * 设置页签项图标样式。
+ */
+export const settingsTabItemIconStyles = create({
   icon: {
-    height: "1.125rem",
-    width: "1.125rem",
-  },
-  iconActive: {
-    color: "var(--color-settings-sidebar-fg-active)",
-  },
-  iconInactive: {
-    color: {
-      default:
-        "color-mix(in oklab, var(--color-settings-sidebar-fg) 50%, transparent)",
-      [when.ancestor(":hover")]: "var(--color-settings-sidebar-fg)",
-    },
-  },
-  label: {
-    position: "relative",
-    zIndex: 10,
+    height: "1.125rem", // TBD
+    width: "1.125rem", // TBD
   },
 });
 

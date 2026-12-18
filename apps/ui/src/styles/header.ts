@@ -99,7 +99,7 @@ export const windowControlsStyles = create({
       default: null,
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.windowMinimizeHoverBg,
+        "@media (hover: hover)": colorTokens.windowMinimizeBgHover,
       },
     },
   },
@@ -108,7 +108,7 @@ export const windowControlsStyles = create({
       default: null,
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.windowToggleMaximizeHoverBg,
+        "@media (hover: hover)": colorTokens.windowToggleMaximizeBgHover,
       },
     },
   },
@@ -117,7 +117,7 @@ export const windowControlsStyles = create({
       default: null,
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.windowCloseHoverBg,
+        "@media (hover: hover)": colorTokens.windowCloseBgHover,
       },
     },
   },

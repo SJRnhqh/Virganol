@@ -5,7 +5,7 @@ import type { JSX } from "react";
 import type { SettingsTabItemProps } from "@/types";
 import { useSettingsStore } from "@/store";
 import { settingsTabItemStyles } from "@/styles";
-import { SETTINGS_TAB_ICONS } from "@/icons";
+import { settingsTabItemIcons } from "@/icons";
 
 /** Settings tab item.
  *
@@ -13,29 +13,19 @@ import { SETTINGS_TAB_ICONS } from "@/icons";
  */
 export function SettingsTabItem({
   tabId,
-}: SettingsTabItemProps): JSX.Element { // TBD
+}: SettingsTabItemProps): JSX.Element {
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
   const handleActivate = useSettingsStore((state) => state.setTab);
 
-  const Icon = SETTINGS_TAB_ICONS[tabId];
-
-  const {
-    active,
-    icon,
-    iconActive,
-    iconInactive,
-    inactive,
-    label: labelStyle,
-    root,
-  } = settingsTabItemStyles;
+  const { root, active } = settingsTabItemStyles;
 
   return (
     <button
-      {...props(defaultMarker(), root, isActive ? active : inactive)}
+      {...props(defaultMarker(), root, isActive && active)}
       onClick={() => handleActivate(tabId)}
     >
-      <Icon {...props(icon, isActive ? iconActive : iconInactive)} />
-      <span {...props(labelStyle)}>{tabId}</span>
+      {settingsTabItemIcons[tabId]}
+      <span>{tabId}</span>
     </button>
   );
 }

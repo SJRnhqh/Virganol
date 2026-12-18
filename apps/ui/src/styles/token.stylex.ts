@@ -24,7 +24,10 @@ export const colorTokens = defineVars({
   headerIconHoverBg: bosquet.light.pad,
   settingsPaneBg: bosquet.light.tonic,
   settingsPaneFg: bosquet.light.supertonic,
-  windowMinimizeHoverBg: bosquet.light.prelude,
-  windowToggleMaximizeHoverBg: bosquet.light.interlude,
-  windowCloseHoverBg: bosquet.light.coda,
+  settingsTabFg: bosquet.light.subdominant,
+  settingsTabBgActive: bosquet.light.supertonic,
+  settingsTabBgHover: bosquet.light.mediant,
+  windowMinimizeBgHover: bosquet.light.prelude,
+  windowToggleMaximizeBgHover: bosquet.light.interlude,
+  windowCloseBgHover: bosquet.light.coda,
 });
