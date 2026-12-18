@@ -20,10 +20,10 @@ export function SettingsModal(): JSX.Element | null { // TBD
 
   const handleBackdropClick = withCurrentTarget(close);
 
-  const { root, rootClosing, dialog, dialogClosing } = settingsModalStyles;
+  const { root, dialog, dialogClosing } = settingsModalStyles;
 
   return shouldRender ? (
-    <div {...props(root, !isOpen && rootClosing)} onClick={handleBackdropClick}>
+    <div {...props(root)} onClick={handleBackdropClick}>
       <div {...props(dialog, !isOpen && dialogClosing)} ref={dialogRef}>
         <SettingsNavigationPane />
         <PanelBoard />
