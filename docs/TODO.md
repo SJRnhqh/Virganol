@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review SettingsModal sizing and viewport behavior before examining PanelBoard and resolving the remaining shared spacing TBDs.
+- [ ] Review PanelBoard and the remaining shared spacing TBDs.
 
 ## Planned
 
@@ -15,6 +15,11 @@
 
 ## Completed
 
+- [x] Replace modal motion variants with native CSS transitions and `@starting-style`, merge backdrop into root, and retain lifecycle and WebView compatibility TBDs.
+- [x] Patch StyleX 0.19.2 to preserve distinct `@starting-style` rules during development. Verify modal entry, reversal, and style hot updates in WebKit and Chrome.
+- [x] Merge the SettingsModal backdrop into the root, define entry and exit transitions in StyleX, and keep the private hook focused on mounting and exit completion.
+- [x] Remove unused modal and panel-switch Motion variants.
+- [x] Simplify modal root to grid centering, remove padding and isolation, and retain TBD markers on the modal, hook, and z-index.
 - [x] Remove the unused react-icons dependency and its lockfile records.
 - [x] Update eslint-plugin-boundaries and stylelint-config-recess-order with a 54-line patch diff within the branch budget.
 - [x] Consolidate SettingsTabItem default and active styles, align semantic state tokens, and remove obsolete shadow and label styling.

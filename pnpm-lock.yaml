@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@stylexjs/stylex@0.19.2': 5a541160ccbe0f2bc6596bd367413652d8aebda54a939bf7f8e965e7f5c8061c
+
 importers:
 
   .:
@@ -221,7 +224,7 @@ importers:
         version: 6.20.0(@lobehub/ui@6.19.2)(lucide-react@1.79.0(@types/react@19.3.0)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@stylexjs/stylex':
         specifier: ^0.19.2
-        version: 0.19.2
+        version: 0.19.2(patch_hash=5a541160ccbe0f2bc6596bd367413652d8aebda54a939bf7f8e965e7f5c8061c)
       '@tauri-apps/api':
         specifier: ^2.12.5
         version: 2.12.5
@@ -6708,7 +6711,7 @@ snapshots:
       '@babel/types': 7.29.0
       '@dual-bundle/import-meta-resolve': 4.2.1
       '@stylexjs/shared': 0.19.2
-      '@stylexjs/stylex': 0.19.2
+      '@stylexjs/stylex': 0.19.2(patch_hash=5a541160ccbe0f2bc6596bd367413652d8aebda54a939bf7f8e965e7f5c8061c)
       postcss-value-parser: 4.2.0
     transitivePeerDependencies:
       - supports-color
@@ -6728,7 +6731,7 @@ snapshots:
       invariant: 2.2.4
       styleq: 0.2.1
 
-  '@stylexjs/stylex@0.19.2':
+  '@stylexjs/stylex@0.19.2(patch_hash=5a541160ccbe0f2bc6596bd367413652d8aebda54a939bf7f8e965e7f5c8061c)':
     dependencies:
       styleq: 0.2.1
 

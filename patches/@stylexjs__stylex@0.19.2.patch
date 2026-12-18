@@ -1,0 +1,26 @@
+diff --git a/lib/cjs/inject.js b/lib/cjs/inject.js
+index 0c48d0d4ff2e9c63da28d9b481975f718fa9cb0d..aeba19e0e462fbfb18f66b1700545be1188586c6 100644
+--- a/lib/cjs/inject.js
++++ b/lib/cjs/inject.js
+@@ -181,7 +181,7 @@ function getOrderedGroups(obj) {
+   return Object.keys(obj).map(Number).sort((a, b) => a > b ? 1 : -1);
+ }
+ const selectorPattern = /\s*([,])\s*/g;
+-const conditionalRulePattern = /^@(media|supports|container)\b[^{]*\{/;
++const conditionalRulePattern = /^@(media|supports|container|starting-style)\b[^{]*\{/;
+ function getSeenRuleKey(cssText) {
+   if (conditionalRulePattern.test(cssText)) {
+     const index = cssText.indexOf('{');
+diff --git a/lib/es/inject.mjs b/lib/es/inject.mjs
+index cceb1ae7d7468b4a367a1a1ace7aef6d8cc92f9f..342e61a6f56fc0a876b139d16a67ee7cd2fc8aff 100644
+--- a/lib/es/inject.mjs
++++ b/lib/es/inject.mjs
+@@ -179,7 +179,7 @@ function getOrderedGroups(obj) {
+   return Object.keys(obj).map(Number).sort((a, b) => a > b ? 1 : -1);
+ }
+ const selectorPattern = /\s*([,])\s*/g;
+-const conditionalRulePattern = /^@(media|supports|container)\b[^{]*\{/;
++const conditionalRulePattern = /^@(media|supports|container|starting-style)\b[^{]*\{/;
+ function getSeenRuleKey(cssText) {
+   if (conditionalRulePattern.test(cssText)) {
+     const index = cssText.indexOf('{');

@@ -3,6 +3,8 @@ import { create } from "@stylexjs/stylex";
 
 import { colorTokens } from "./token.stylex";
 
+const foldedDialog = "perspective(1200px) translateY(30px) scale(0.94) rotateX(30deg)"; // TBD
+
 /** Settings modal styles of the application.
  *
  * 应用的设置模态窗口样式。
@@ -10,32 +12,49 @@ import { colorTokens } from "./token.stylex";
 export const settingsModalStyles = create({ // TBD
   root: {
     inset: 0,
-    padding: "1rem",
-    alignItems: "center",
-    display: "flex",
-    isolation: "isolate",
-    justifyContent: "center",
+    placeItems: "center",
+    backgroundColor: {
+      "@starting-style": "transparent",
+      default: "var(--color-settings-outlay)",
+    },
+    display: "grid",
     position: "fixed",
-    zIndex: 100,
+    transitionDuration: "200ms",
+    transitionProperty: "background-color",
+    transitionTimingFunction: "ease-out",
+    zIndex: 100, // TBD
   },
-  backdrop: {
-    inset: 0,
-    backgroundColor: "var(--color-settings-outlay)",
-    position: "absolute",
+  rootClosing: {
+    backgroundColor: "transparent",
+    transitionTimingFunction: "ease-in",
   },
   dialog: {
     borderRadius: "1.5rem",
     overflow: "hidden",
     boxShadow: "0 35px 60px -15px rgb(0 0 0 / 0.3)",
     display: "flex",
+    opacity: { "@starting-style": 0, default: 1 },
     position: "relative",
+    transform: {
+      "@starting-style": foldedDialog,
+      default: "perspective(1200px) translateY(0) scale(1) rotateX(0deg)",
+    },
     transformOrigin: "center",
+    transitionDuration: "600ms",
+    transitionProperty: "opacity, transform",
+    transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1)",
     height: "100%",
     maxHeight: "40rem",
     maxWidth: "55rem",
     minHeight: 0,
     minWidth: 0,
     width: "100%",
+  },
+  dialogClosing: {
+    opacity: 0,
+    transform: foldedDialog,
+    transitionDuration: "350ms",
+    transitionTimingFunction: "cubic-bezier(0.32, 0, 0.67, 0)",
   },
 });
 
