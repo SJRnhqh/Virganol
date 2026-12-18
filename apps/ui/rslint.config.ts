@@ -17,7 +17,10 @@ export default defineConfig([
         { "fixStyle": "inline-type-imports", "prefer": "type-imports" }
       ],
       "@typescript-eslint/no-array-constructor": "error",
+      "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-import-type-side-effects": "error",
+      "@typescript-eslint/no-meaningless-void-operator": "error",
+      "@typescript-eslint/no-misused-promises": "error",
       "for-direction": "error",
       "import/first": "error",
       "import/newline-after-import": [

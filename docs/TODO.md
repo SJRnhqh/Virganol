@@ -15,6 +15,8 @@
 
 ## Completed
 
+- [x] Share `withCurrentTarget` between SettingsModal and WindowHeader and include `lib/events` in the ESLint and oxfmt refinement allowlists.
+- [x] Enable `no-floating-promises`, `no-meaningless-void-operator`, and `no-misused-promises` in RSLint, make asynchronous window callbacks explicitly return void, and verify the rules pass.
 - [x] Remove unused palette and legacy canvas, action, and node CSS variables.
 - [x] Replace modal motion variants with native CSS transitions and `@starting-style`, merge backdrop into root, and retain lifecycle and WebView compatibility TBDs.
 - [x] Patch StyleX 0.19.2 to preserve distinct `@starting-style` rules during development. Verify modal entry, reversal, and style hot updates in WebKit and Chrome.

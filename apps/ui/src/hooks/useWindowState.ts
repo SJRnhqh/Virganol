@@ -20,7 +20,7 @@ export function useWindowState(): WindowState {
   }, []);
 
   useEffect(() => {
-    const unlistenPromise = onWindowResized(updateState);
+    const unlistenPromise = onWindowResized(() => void updateState());
     void unlistenPromise.then(updateState);
 
     return () => {

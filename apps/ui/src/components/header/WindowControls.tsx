@@ -17,15 +17,15 @@ export function WindowControls({ isMaximized }: WindowControlsProps): JSX.Elemen
 
   return (
     <div {...props(sharedRoot, root)}>
-      <button {...props(button, minimizeButton)} onClick={minimizeWindow}>
+      <button {...props(button, minimizeButton)} onClick={() => void minimizeWindow()}>
         {windowControlsIcons.minimize}
       </button>
 
-      <button {...props(button, maximizeButton)} onClick={toggleWindowMaximize}>
+      <button {...props(button, maximizeButton)} onClick={() => void toggleWindowMaximize()}>
         {isMaximized ? windowControlsIcons.restore : windowControlsIcons.maximize}
       </button>
 
-      <button {...props(button, closeButton)} onClick={closeWindow}>
+      <button {...props(button, closeButton)} onClick={() => void closeWindow()}>
         {windowControlsIcons.close}
       </button>
     </div>
