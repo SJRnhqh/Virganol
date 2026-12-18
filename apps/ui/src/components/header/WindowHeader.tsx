@@ -1,8 +1,15 @@
 // apps/ui/src/components/header/WindowHeader.tsx
 import { props } from "@stylexjs/stylex";
-import type { JSX, MouseEvent } from "react";
+import type { JSX } from "react";
 
-import { isMac, isTahoeOrNewer, isWindows, startWindowDragging, toggleWindowMaximize } from "@/lib";
+import {
+  isMac,
+  isTahoeOrNewer,
+  isWindows,
+  startWindowDragging,
+  toggleWindowMaximize,
+  withCurrentTarget,
+} from "@/lib";
 import { useWindowState } from "@/hooks";
 import { headerSharedStyles, windowHeaderStyles } from "@/styles";
 import { DockToggleButton } from "./DockToggleButton";
@@ -17,17 +24,13 @@ import { WindowControls } from "./WindowControls";
 export function WindowHeader(): JSX.Element {
   const { isMaximized, isFullscreen } = useWindowState();
 
-  const handleDoubleClick = (event: MouseEvent<HTMLElement>) => {
-    if (event.target === event.currentTarget) {
-      void toggleWindowMaximize();
-    }
-  };
+  const handleDoubleClick = withCurrentTarget(() => void toggleWindowMaximize());
 
-  const handleMouseDown = (event: MouseEvent<HTMLElement>) => {
-    if (event.target === event.currentTarget && event.button === 0 && event.detail === 1) {
+  const handleMouseDown = withCurrentTarget((event) => {
+    if (event.button === 0 && event.detail === 1) {
       void startWindowDragging();
     }
-  };
+  });
 
   const { root: sharedRoot } = headerSharedStyles;
   const { root, preTahoeHeight, trafficLightInset, windowEdgeAlignment, actions } =

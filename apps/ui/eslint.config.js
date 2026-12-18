@@ -29,6 +29,7 @@ const refinedFiles = [
   "src/hooks/**",
   "src/store/**",
   "src/lib/index.ts",
+  "src/lib/events/**",
   "src/lib/platform/**",
   "src/constants/index.ts",
   "src/constants/modules.ts",

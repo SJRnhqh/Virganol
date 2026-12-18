@@ -7,6 +7,7 @@ export {
   refreshButtonVariants,
   rotatingIconVariants,
 } from "./animations";
+export { withCurrentTarget } from "./events";
 export {
   closeWindow,
   isMac,

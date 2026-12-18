@@ -1,7 +1,8 @@
 // apps/ui/src/components/settings/SettingsModal.tsx
 import { props } from "@stylexjs/stylex";
-import { type JSX, type MouseEvent, useLayoutEffect, useRef, useState } from "react";
+import { type JSX, useLayoutEffect, useRef, useState } from "react";
 
+import { withCurrentTarget } from "@/lib";
 import { useSettingsStore } from "@/store";
 import { settingsModalStyles } from "@/styles";
 import { SettingsNavigationPane } from "./pane";
@@ -17,9 +18,7 @@ export function SettingsModal(): JSX.Element | null { // TBD
 
   const { dialogRef, shouldRender } = useAnimatedPresence(isOpen);
 
-  const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) close();
-  };
+  const handleBackdropClick = withCurrentTarget(close);
 
   const { root, rootClosing, dialog, dialogClosing } = settingsModalStyles;
 
@@ -37,8 +36,7 @@ export function SettingsModal(): JSX.Element | null { // TBD
  *
  * 协调动画挂载。
  */
-function useAnimatedPresence(isOpen: boolean) {
-  // TBD: Private
+function useAnimatedPresence(isOpen: boolean) { // TBD: Private
   const dialogRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(isOpen);
 
