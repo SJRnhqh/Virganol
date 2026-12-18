@@ -18,12 +18,12 @@ export function SettingsModal(): JSX.Element | null { // TBD
 
   const { dialogRef, shouldRender } = useAnimatedPresence(isOpen);
 
-  const handleBackdropClick = withCurrentTarget(close);
+  const handleDismiss = withCurrentTarget(close);
 
   const { root, dialog, dialogClosing } = settingsModalStyles;
 
   return shouldRender ? (
-    <div {...props(root)} onClick={handleBackdropClick}>
+    <div {...props(root)} onClick={handleDismiss}>
       <div {...props(dialog, !isOpen && dialogClosing)} ref={dialogRef}>
         <SettingsNavigationPane />
         <PanelBoard />

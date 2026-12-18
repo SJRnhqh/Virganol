@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Rename the SettingsModal backdrop callback to `handleDismiss` to match the component action-handler naming convention.
 - [x] Remove the transparent modal backdrop and obsolete rootClosing styles after Chrome rendering and closing-animation comparisons, and move the modal style TBD to dialog.
 - [x] Share `withCurrentTarget` between SettingsModal and WindowHeader and include `lib/events` in the ESLint and oxfmt refinement allowlists, with RSLint and repository checks passing.
 - [x] Enable `no-floating-promises`, `no-meaningless-void-operator`, and `no-misused-promises` in RSLint, make asynchronous window callbacks explicitly return void, and verify the rules pass.
