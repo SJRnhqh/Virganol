@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Update eslint-plugin-boundaries and stylelint-config-recess-order with a 54-line patch diff within the branch budget.
 - [x] Consolidate SettingsTabItem default and active styles, align semantic state tokens, and remove obsolete shadow and label styling.
 - [x] Adopt pre-created settingsTabItemIcons with independent icon styles and inline typed source mapping.
 - [x] Remove SettingsTabItem motion, indicator decoration, obsolete positioning, and unused indicator tokens while retaining active state styling.
