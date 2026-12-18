@@ -4,6 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import type { WindowState } from "@/types";
 import { isWindowFullscreen, isWindowMaximized, onWindowResized } from "@/lib";
 
+/** Tracks window state.
+ *
+ * 跟踪窗口状态。
+ */
 export function useWindowState(): WindowState {
   const [isMaximized, setIsMaximized] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
