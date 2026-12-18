@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Remove unused palette and legacy canvas, action, and node CSS variables.
 - [x] Replace modal motion variants with native CSS transitions and `@starting-style`, merge backdrop into root, and retain lifecycle and WebView compatibility TBDs.
 - [x] Patch StyleX 0.19.2 to preserve distinct `@starting-style` rules during development. Verify modal entry, reversal, and style hot updates in WebKit and Chrome.
 - [x] Merge the SettingsModal backdrop into the root, define entry and exit transitions in StyleX, and keep the private hook focused on mounting and exit completion.

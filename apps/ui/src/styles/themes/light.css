@@ -52,15 +52,4 @@
     /* Kiral */
     --spirit-botinput-kiral: var(--color-kongquelv);
 
-    /* TODO: 有待重构规整 */
-    --canvas-grid: var(--color-qinghui);
-    --canvas-edge: var(--color-songshuanglv);
-
-    /* === 4. 操作卡片、节点等 === */
-    --action-bg: var(--color-songshuanglv);
-    --action-fg: var(--color-danmifen);
-    --node-bg: var(--color-danmifen);
-    --node-border: var(--color-danmifen);
-    --node-fg-title: var(--color-qinghui);
-    --node-fg-desc: var(--color-songshuanglv);
 }

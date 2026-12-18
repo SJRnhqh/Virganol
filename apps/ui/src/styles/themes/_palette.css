@@ -18,7 +18,6 @@
     --color-bengroubai: #f9f1db; /* 蚌肉白（Clam meat white） - panel子区域背景 */
     --color-qiaomaizong: #8b6d47; /* 荞麦棕（Buckwheat Brown） - panel子区域文字 */
     --color-juleibai: #e9ddb6; /* 菊蕾白（Chrysanthemum Buds White）- panel子区域内容背景 */
-    --color-danlvhui: #70887d; /* 淡绿灰 (Pale Green Grey) - 顶部栏icon背景 */
     --color-mihuang: #fbb957; /* 蜜黄 (Honey Yellow) - bot光晕、sparkles背景 */
     --color-meirenjiaocheng: #fa7e23; /* 美人焦橙 (Canna Orange) - sparkles轮廓 */
     --color-ningmenghuang: #fcd337; /* 柠檬黄 (Lemon Yellow) - sparkles填充 */
@@ -31,5 +30,4 @@
     /* ⚪️ 中性色与遮罩 (Neutrals & Utility) */
     --color-white: #ffffff;
     --color-black: #000000;
-    --color-transparent: transparent;
 }
