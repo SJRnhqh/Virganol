@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the remaining SettingsModal style fields, private hook, and component boundaries, then review PanelBoard and shared spacing TBDs.
+- [ ] Review the remaining SettingsModal style fields and responsive proportions, then review the private hook, component boundaries, and shared spacing TBDs.
 
 ## Planned
 
@@ -15,6 +15,8 @@
 
 ## Completed
 
+- [x] Limit settings navigation and panel registration to implemented General and Spirit panels, replace ComingSoonPanel with GeneralPanel, and use a typed component map.
+- [x] Focus the native dialog container on open without scrolling and hide only its outline, preserving keyboard Tab navigation and control focus styles.
 - [x] Replace the custom SettingsModal div structure with a native dialog, preserve animated presence and dismissal behavior, and remove the custom overlay root.
 - [x] Rename the SettingsModal backdrop callback to `handleDismiss` to match the component action-handler naming convention.
 - [x] Remove the transparent modal backdrop and obsolete rootClosing styles after Chrome rendering and closing-animation comparisons, and move the modal style TBD to dialog.

@@ -55,7 +55,10 @@ function useAnimatedPresence(isOpen: boolean) { // TBD: Private
     if (!dialog) return;
 
     if (isOpen) {
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        dialog.showModal();
+        dialog.focus({ preventScroll: true });
+      }
       return;
     }
 

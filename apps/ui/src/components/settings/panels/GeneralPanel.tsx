@@ -1,18 +1,11 @@
-// apps/ui/src/components/settings/panels/ComingSoonPanel.tsx
-import { type LucideIcon, Rocket } from "lucide-react";
+// apps/ui/src/components/settings/panels/GeneralPanel.tsx
+import { Rocket, Settings2 } from "lucide-react";
 
-interface ComingSoonPanelProps {
-  name: string;
-  icon: LucideIcon;
-}
-
-export const ComingSoonPanel = ({ name, icon: Icon }: ComingSoonPanelProps) => {
+export const GeneralPanel = () => {
   return (
     <div className="flex flex-col items-center justify-center h-full w-full animate-in fade-in zoom-in duration-500">
       <div className="relative mb-6">
-        {/* 面板对应的图标 */}
-        <Icon className="text-primary/60" size={48} />
-        {/* 动画小火箭 */}
+        <Settings2 className="text-primary/60" size={48} />
         <Rocket
           className="absolute -top-2 -right-2 text-rose-400 animate-bounce"
           size={24}
@@ -20,7 +13,7 @@ export const ComingSoonPanel = ({ name, icon: Icon }: ComingSoonPanelProps) => {
       </div>
 
       <h2 className="text-xl font-medium text-primary/60 tracking-tight">
-        {name}
+        General Settings
       </h2>
 
       <p className="mt-2 text-sm text-primary/30 font-light italic">

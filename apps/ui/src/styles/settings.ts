@@ -15,6 +15,7 @@ export const settingsModalStyles = create({ // TBD
     padding: 0,
     borderRadius: "1.5rem",
     borderWidth: 0,
+    outline: "none",
     overflow: "hidden",
     backgroundColor: "transparent",
     boxShadow: "0 35px 60px -15px rgb(0 0 0 / 0.3)",
