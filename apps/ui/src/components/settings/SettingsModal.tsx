@@ -1,6 +1,6 @@
 // apps/ui/src/components/settings/SettingsModal.tsx
 import { props } from "@stylexjs/stylex";
-import { type JSX, useLayoutEffect, useRef, useState } from "react";
+import { type JSX, type SyntheticEvent, useLayoutEffect, useRef, useState } from "react";
 
 import { withCurrentTarget } from "@/lib";
 import { useSettingsStore } from "@/store";
@@ -16,19 +16,27 @@ export function SettingsModal(): JSX.Element | null { // TBD
   const isOpen = useSettingsStore((state) => state.isOpen);
   const close = useSettingsStore((state) => state.close);
 
-  const { dialogRef, shouldRender } = useAnimatedPresence(isOpen);
+  const { shouldRender, dialogRef } = useAnimatedPresence(isOpen);
+
+  const handleCancel = (event: SyntheticEvent<HTMLDialogElement>): void => {
+    event.preventDefault();
+    close();
+  };
 
   const handleDismiss = withCurrentTarget(close);
 
-  const { root, dialog, dialogClosing } = settingsModalStyles;
+  const { root, closing } = settingsModalStyles;
 
   return shouldRender ? (
-    <div {...props(root)} onClick={handleDismiss}>
-      <div {...props(dialog, !isOpen && dialogClosing)} ref={dialogRef}>
-        <SettingsNavigationPane />
-        <PanelBoard />
-      </div>
-    </div>
+    <dialog
+      {...props(root, !isOpen && closing)}
+      onCancel={handleCancel}
+      onClick={handleDismiss}
+      ref={dialogRef}
+    >
+      <SettingsNavigationPane />
+      <PanelBoard />
+    </dialog>
   ) : null;
 }
 
@@ -37,24 +45,30 @@ export function SettingsModal(): JSX.Element | null { // TBD
  * 协调动画挂载。
  */
 function useAnimatedPresence(isOpen: boolean) { // TBD: Private
-  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(isOpen);
 
   if (isOpen && !mounted) setMounted(true);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    const root = dialog?.parentElement;
-    if (isOpen || !dialog || !root) return;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) dialog.showModal();
+      return;
+    }
 
     // Ignore animations inside the active settings panel.
-    const transitions = [...root.getAnimations(), ...dialog.getAnimations()].filter(
-      (animation) => animation instanceof CSSTransition
-    );
+    const transitions = dialog
+      .getAnimations()
+      .filter((animation) => animation instanceof CSSTransition);
 
     let cancelled = false;
     void Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
-      if (!cancelled) setMounted(false);
+      if (cancelled) return;
+      dialog.close();
+      setMounted(false);
     });
 
     return () => {
@@ -62,5 +76,5 @@ function useAnimatedPresence(isOpen: boolean) { // TBD: Private
     };
   }, [isOpen]);
 
-  return { dialogRef, shouldRender: mounted };
+  return { shouldRender: mounted, dialogRef };
 }

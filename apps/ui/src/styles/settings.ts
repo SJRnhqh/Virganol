@@ -9,21 +9,17 @@ const foldedDialog = "perspective(1200px) translateY(30px) scale(0.94) rotateX(3
  *
  * 应用的设置模态窗口样式。
  */
-export const settingsModalStyles = create({
+export const settingsModalStyles = create({ // TBD
   root: {
-    inset: 0,
-    placeItems: "center",
-    display: "grid",
-    position: "fixed",
-    zIndex: 100, // TBD
-  },
-  dialog: { // TBD
+    margin: "auto",
+    padding: 0,
     borderRadius: "1.5rem",
+    borderWidth: 0,
     overflow: "hidden",
+    backgroundColor: "transparent",
     boxShadow: "0 35px 60px -15px rgb(0 0 0 / 0.3)",
     display: "flex",
     opacity: { "@starting-style": 0, default: 1 },
-    position: "relative",
     transform: {
       "@starting-style": foldedDialog,
       default: "perspective(1200px) translateY(0) scale(1) rotateX(0deg)",
@@ -38,8 +34,11 @@ export const settingsModalStyles = create({
     minHeight: 0,
     minWidth: 0,
     width: "100%",
+    "::backdrop": {
+      backgroundColor: "transparent",
+    },
   },
-  dialogClosing: {
+  closing: {
     opacity: 0,
     transform: foldedDialog,
     transitionDuration: "350ms",
