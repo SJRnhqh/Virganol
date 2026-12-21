@@ -10,7 +10,8 @@
 
 ## Planned
 
-- [ ] Verify SpiritPanel visual parity in the real settings window and resolve the retained `TBD` markers.
+- [ ] Restore LLMProviders item dividers without changing the components under `content/`.
+- [ ] Verify SpiritPanel and LLMProviders visual parity in the real settings window and resolve the retained `TBD` markers.
 - [ ] Refine the `features/bot` layer along its public entry points and dependency chains.
 - [ ] Refine the `features/shared` layer and clarify its shared contracts and dependency boundaries.
 
@@ -20,3 +21,6 @@
 - [x] Migrated the outer SpiritPanel Tailwind classes to StyleX in `features/bot/styles/settings.ts`, preserving layout, responsive spacing, border, background, and shadow values.
 - [x] Added `features/bot/styles/index.ts` as the style entry and updated `SpiritPanel` to consume it through `@/features/bot/styles`.
 - [x] Extended StyleX ESLint coverage to feature-owned styles and verified the migration with ESLint and a UI build.
+- [x] Added the bilingual "萃灵供应商设置" JSDoc to `LLMProviders`.
+- [x] Migrated the LLMProviders root and list container styles to StyleX in `features/bot/styles/settings.ts` and exported them through `@/features/bot/styles`.
+- [x] Removed redundant export-label comments from the bot component barrels along the SpiritPanel and LLMProviders export chain.

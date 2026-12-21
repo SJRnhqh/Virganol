@@ -1,15 +1,22 @@
 // apps/ui/src/features/bot/components/settings/provider/LLMProviders.tsx
+import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-// 内部引用
+import { llmProvidersStyles } from "@/features/bot/styles";
 import { ProviderList, ProviderTitle } from "./content";
 
+/** Spirit provider settings.
+ *
+ * 萃灵供应商设置。
+ */
 export const LLMProviders = (): JSX.Element => {
-  return (
-    <div className="w-full p-1 max-w-3xl mx-auto text-settings-panel-fg">
+  const { root, list } = llmProvidersStyles;
+
+  return ( // TBD
+    <div {...props(root)}>
       <ProviderTitle />
 
-      <div className="border border-settings-panel-border/20 rounded-lg bg-settings-panel-inner-bg shadow-sm overflow-hidden divide-y divide-settings-panel-border/30">
+      <div {...props(list)}>
         <ProviderList />
       </div>
     </div>

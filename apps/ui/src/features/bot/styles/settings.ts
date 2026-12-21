@@ -25,3 +25,26 @@ export const spiritPanelStyles = create({ // TBD
     boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
   },
 });
+
+/** Spirit provider settings styles.
+ *
+ * 萃灵供应商设置样式。
+ */
+export const llmProvidersStyles = create({ // TBD
+  root: {
+    padding: "0.25rem",
+    marginInline: "auto",
+    color: "var(--settings-panel-fg)",
+    maxWidth: "48rem",
+    width: "100%",
+  },
+  list: {
+    borderColor: "color-mix(in oklab, var(--settings-panel-border) 20%, transparent)",
+    borderRadius: "0.5rem",
+    borderStyle: "solid",
+    borderWidth: "1px",
+    overflow: "hidden",
+    backgroundColor: "var(--settings-panel-inner-bg)",
+    boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  },
+});
