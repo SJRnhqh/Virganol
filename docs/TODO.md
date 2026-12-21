@@ -10,6 +10,7 @@
 
 ## Planned
 
+- [ ] Audit the `cards/` directory as the core focus of the component-layer review.
 - [ ] Verify SpiritPanel and LLMProviders visual parity in the real settings window and resolve the retained `TBD` markers.
 - [ ] Refine the `features/bot` layer along its public entry points and dependency chains.
 - [ ] Refine the `features/shared` layer and clarify its shared contracts and dependency boundaries.
@@ -28,3 +29,6 @@
 - [x] Migrated ProviderList item dividers to `providerListStyles`, restoring separators for every non-last item.
 - [x] Ordered the title styles before the list styles in `features/bot/styles/settings.ts` and the bot style entry.
 - [x] Removed the redundant export-label comment from the provider content barrel.
+- [x] Added the bilingual "供应商项" and "供应商卡片" JSDoc to `ProviderItem` and `ProviderCard`.
+- [x] Marked `ProviderItem` with a `TBD` for the upcoming cards-directory component review.
+- [x] Removed the redundant export-label comment from the cards barrel.
