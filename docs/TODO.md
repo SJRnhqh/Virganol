@@ -14,6 +14,7 @@
 
 ## Completed
 
+- [x] Update `immer`, `tailwind-merge`, `globals`, `@lobehub/icons`, and `stylelint` to their latest patch or minor versions within the branch diff budget, with repository validation passing.
 - [x] Move `lib/utils` and all `lib/animations` modules into `features/shared/lib` with shared barrels, update all 13 consumers to import from `@/features/shared/lib`, and consolidate the remaining shell events/platform modules under the `apps/ui/src/lib/**` oxfmt allowlist.
 - [x] Consolidate the oxfmt allowlist into `apps/ui/src/components/**` now that the layer contains only shell components, with all 25 files passing format checks.
 - [x] Move `BaseExpandableMenu` from `components/base` to `features/shared/components`, expose it through shared feature barrels, and update `ProviderCard` to import it from `@/features/shared` without changing its implementation.
