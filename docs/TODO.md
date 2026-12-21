@@ -10,6 +10,8 @@
 
 ## Planned
 
+- [ ] Reassess the remaining dependency updates after budget and peer compatibility allow, including Tauri API/Rust synchronization, motion, and TypeScript.
+- [ ] Investigate the macOS DMG packaging failure caused by Finder/AppleScript error -10006; application compilation and the `.app` bundle already succeed.
 - [ ] Design and implement the SpiritView workbench interaction behind the new public view contract.
 - [ ] Audit the `cards/` directory as the core focus of the component-layer review.
 - [ ] Verify SpiritPanel and LLMProviders visual parity in the real settings window and resolve the retained `TBD` markers.
@@ -41,3 +43,6 @@
 - [x] Migrated the five StyleX definition rules from ESLint to a dedicated RSLint third-party plugin entry while preserving the existing `src/styles` and `features/**/styles` scopes.
 - [x] Added global `stylex/no-conflicting-props` coverage plus `stylex/no-unused` and `stylex/enforce-extension` checks, with no violations found and no automatic fixes applied.
 - [x] Verified the final RSLint configuration across 223 files with 77 rules, alongside the full UI lint, Stylelint, and UI build.
+- [x] Updated ten dependencies: pnpm 12.30.1, oxfmt 0.83.0, commitlint packages 21.3.0, @napi-rs/cli 3.12.0, @tauri-apps/cli 2.13.1, @types/node 26.6.12, lucide-react 1.94.0, stylelint-order 9.0.0, and typescript-eslint 8.76.0.
+- [x] Kept @tauri-apps/api 2.12.5 aligned with the Rust runtime and excluded motion and TypeScript updates with peer conflicts; deferred the other remaining updates because of the diff budget.
+- [x] Verified the final update set at 140,864 diff characters (93.9% of the 150,000 budget), with repository tests passing and UI plus Tauri `--no-bundle` builds succeeding.
