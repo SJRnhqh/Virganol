@@ -278,7 +278,7 @@ export default defineConfig([
   // TBD: 混合阶段暂单独管理样式规则；全部迁移后统一规划与 srcFiles 的关系及规则归属。
   // TBD: 后续考虑通过成熟的 ESLint 规则进一步约束样式写法的唯一性。
   {
-    files: ["src/styles/**/*.ts"],
+    files: ["src/styles/**/*.ts", "src/features/**/styles/**/*.ts"],
     plugins: {
       "@stylexjs": stylex,
     },

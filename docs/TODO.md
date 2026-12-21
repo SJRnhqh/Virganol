@@ -10,7 +10,13 @@
 
 ## Planned
 
+- [ ] Verify SpiritPanel visual parity in the real settings window and resolve the retained `TBD` markers.
 - [ ] Refine the `features/bot` layer along its public entry points and dependency chains.
 - [ ] Refine the `features/shared` layer and clarify its shared contracts and dependency boundaries.
 
 ## Completed
+
+- [x] Added the bilingual "萃灵设置面板" JSDoc to `SpiritPanel`.
+- [x] Migrated the outer SpiritPanel Tailwind classes to StyleX in `features/bot/styles/settings.ts`, preserving layout, responsive spacing, border, background, and shadow values.
+- [x] Added `features/bot/styles/index.ts` as the style entry and updated `SpiritPanel` to consume it through `@/features/bot/styles`.
+- [x] Extended StyleX ESLint coverage to feature-owned styles and verified the migration with ESLint and a UI build.
