@@ -3,6 +3,26 @@ import simpleImportSort from "eslint-plugin-simple-import-sort";
 import stylex from "@stylexjs/eslint-plugin";
 import { defineConfig, globalIgnores, js, ts, type ESLintPlugin } from "@rslint/core";
 
+/** Index barrel syntax rules.
+ *
+ * 入口文件语法规则。
+ */
+const sharedSyntax = [
+  {
+    message: "Remove empty statements; keep imports in one sortable block.",
+    selector: "EmptyStatement",
+  },
+  {
+    message: "Use static imports only; dynamic import() is not allowed.",
+    selector: "ImportExpression",
+  },
+  {
+    message: "Write re-exports without attributes.",
+    selector:
+      "ExportNamedDeclaration[source][attributes.length>0], ExportAllDeclaration[attributes.length>0]",
+  },
+];
+
 /** Rslint lint config.
  *
  * Rslint 检查配置。
@@ -91,6 +111,14 @@ export default defineConfig([
     files: ["**/index.ts"],
     plugins: { simpleImportSort: simpleImportSort as ESLintPlugin },
     rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...sharedSyntax,
+        {
+          message: "Keep index.ts barrels pure; write re-exports only.",
+          selector: "ImportDeclaration",
+        },
+      ],
       "simpleImportSort/exports": "error",
     },
   },

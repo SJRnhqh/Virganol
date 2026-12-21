@@ -21,3 +21,6 @@
 - [x] Enabled `js.configs.recommended` and `ts.configs.recommended` in RSLint, removed five TypeScript and 44 JavaScript duplicate handwritten rules, and verified the five duplicate rules with targeted fixtures.
 - [x] Simplified ESLint to `tseslint.configs.base` plus React configurations, removed the JavaScript/TypeScript recommended presets and the long list of disabling overrides, while preserving TypeScript parsing and project-specific checks.
 - [x] Kept `no-undef` disabled and removed its temporary globals workaround; verified 223 files with 114 RSLint rules, the full UI lint, and the UI build.
+- [x] Proved ESLint/RSLint diagnostic equivalence for import declarations, empty statements, dynamic imports, named/all export attributes, and valid re-exports, including matching messages and source locations with no false positives.
+- [x] Migrated index-specific `no-restricted-syntax` checks to RSLint, removed duplicate ESLint barrel and shared-syntax coverage while preserving non-barrel checks, and added the bilingual `Index barrel syntax rules` JSDoc.
+- [x] Verified the migrated syntax configuration across 223 files with 115 RSLint rules, the full UI lint, and the UI build.

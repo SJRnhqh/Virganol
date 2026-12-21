@@ -250,7 +250,6 @@ export default defineConfig([
       perfectionist,
     },
     rules: {
-      "no-restricted-syntax": ["error", ...sharedSyntax],
       "perfectionist/sort-jsx-props": "error",
       "local/no-comment-placement": "error",
       "boundaries/dependencies": [
@@ -277,22 +276,6 @@ export default defineConfig([
         ...sharedSyntax,
         ...importSyntax,
         ...reExportSyntax,
-      ],
-    },
-  },
-  {
-    files: barrelFiles,
-    plugins: {
-      "simple-import-sort": simpleImportSort,
-    },
-    rules: {
-      "no-restricted-syntax": [
-        "error",
-        ...sharedSyntax,
-        {
-          selector: "ImportDeclaration",
-          message: "Keep index.ts barrels pure; write re-exports only.",
-        },
       ],
     },
   },
