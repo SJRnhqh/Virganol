@@ -15,6 +15,7 @@
     "!apps/ui/src/App.tsx",
     "!apps/ui/src/layouts/**",
     "!apps/ui/src/components/**",
+    "!apps/ui/src/features/bot/view/**",
     "!apps/ui/src/icons/**",
     "!apps/ui/src/hooks/**",
     "!apps/ui/src/store/**",

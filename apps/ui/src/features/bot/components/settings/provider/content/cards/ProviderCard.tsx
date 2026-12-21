@@ -1,14 +1,16 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCard.tsx
-// 外部依赖
 import { type JSX, useState } from "react";
 
-// 内部引用
 import { cn } from "@/features/shared/lib";
 import type { ProviderCardProps } from "@/features/bot/types";
 import { BaseExpandableMenu } from "@/features/shared";
 import { ProviderCardHeader } from "./ProviderCardHeader";
 import { ProviderCardBody } from "./ProviderCardBody";
 
+/** Provider card.
+ *
+ * 供应商卡片。
+ */
 export const ProviderCard = ({
   cardState,
   provider,

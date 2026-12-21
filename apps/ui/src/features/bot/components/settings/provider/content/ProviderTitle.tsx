@@ -1,12 +1,10 @@
 // apps/ui/src/features/bot/components/settings/provider/content/ProviderTitle.tsx
-// 外部依赖
+import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 import { RefreshCw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
-// 内部引用
 import {
-  cn,
   phaseIconVariants,
   pulseIconVariants,
   refreshButtonVariants,
@@ -15,17 +13,23 @@ import { PROVIDER_CHECK_PHASES } from "@/features/bot/constants";
 import { PHASE_CLOUD_ICONS } from "@/features/bot/icons";
 import { useProviderCheckStore } from "@/features/bot/store";
 import { triggerProviderManualRefresh } from "@/features/bot/services";
+import { providerTitleStyles } from "@/features/bot/styles";
 
-export const ProviderTitle = (): JSX.Element => {
+/** Provider title.
+ *
+ * 供应商标题。
+ */
+export const ProviderTitle = (): JSX.Element => { // TBD
   const phase = useProviderCheckStore((s) => s.phase);
   const isChecking = phase === PROVIDER_CHECK_PHASES.CHECKING;
   const PhaseIcon = PHASE_CLOUD_ICONS[phase];
+  const { root, title, controls, phaseIcon, refreshButton, refreshIcon } = providerTitleStyles;
 
   return (
-    <div className="mb-3 px-1 flex items-center justify-between">
-      <h2 className="text-lg font-bold tracking-tight">LLM Providers</h2>
+    <div {...props(root)}>
+      <h2 {...props(title)}>LLM Providers</h2>
 
-      <div className="flex items-center gap-2">
+      <div {...props(controls)}>
         <AnimatePresence mode="wait">
           <motion.div
             key={phase}
@@ -36,10 +40,10 @@ export const ProviderTitle = (): JSX.Element => {
           >
             {isChecking ? (
               <motion.div variants={pulseIconVariants} animate="pulsing">
-                <PhaseIcon className="w-5 h-5 text-settings-panel-fg/40" />
+                <PhaseIcon {...props(phaseIcon)} />
               </motion.div>
             ) : (
-              <PhaseIcon className="w-5 h-5 text-settings-panel-fg/40" />
+              <PhaseIcon {...props(phaseIcon)} />
             )}
           </motion.div>
         </AnimatePresence>
@@ -50,18 +54,9 @@ export const ProviderTitle = (): JSX.Element => {
           whileTap={isChecking ? undefined : "tap"}
           disabled={isChecking}
           onClick={() => triggerProviderManualRefresh()}
-          className={cn(
-            // 基础样式
-            "p-1 rounded-md transition-colors cursor-pointer",
-            // 默认颜色
-            "text-settings-panel-fg/40",
-            "hover:bg-settings-panel-fg/8 hover:text-settings-panel-fg/70",
-            // 禁用状态
-            "disabled:opacity-30 disabled:cursor-not-allowed",
-            "disabled:hover:bg-transparent disabled:hover:text-settings-panel-fg/40",
-          )}
+          {...props(refreshButton)}
         >
-          <RefreshCw className="w-4 h-4" />
+          <RefreshCw {...props(refreshIcon)} />
         </motion.button>
       </div>
     </div>
