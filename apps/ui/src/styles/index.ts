@@ -8,19 +8,19 @@ export {
 export { mainLayoutStyles } from "./layouts";
 export {
   settingsModalStyles,
-  settingsTabItemIconStyles,
-  settingsTabItemStyles,
   settingsNavigationPaneStyles,
   settingsPanelBoardStyles,
+  settingsTabItemIconStyles,
+  settingsTabItemStyles,
 } from "./settings";
 export {
+  brewingBubblesIconStyles,
   developingViewStyles,
   dockItemIconStyles,
   dockItemStyles,
+  dockMarkStyles,
   mainWorkbenchStyles,
-  brewingBubblesIconStyles,
   moduleBrewingCaskIconStyles,
   moduleStageStyles,
   navigationDockStyles,
-  dockMarkStyles,
 } from "./workbench";

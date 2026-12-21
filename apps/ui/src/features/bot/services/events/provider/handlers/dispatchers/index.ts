@@ -1,11 +1,10 @@
-// 导出内容
-
+// apps/ui/src/features/bot/services/events/provider/handlers/dispatchers/index.ts
 export {
   dispatchChecking,
+  dispatchDegraded,
+  dispatchDone,
+  dispatchFailed,
   dispatchProviderBatch,
   dispatchProviderIssue,
-  dispatchDone,
-  dispatchDegraded,
-  dispatchFailed,
   dispatchReset,
 } from "./checkPhase";

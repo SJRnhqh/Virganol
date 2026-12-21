@@ -337,7 +337,6 @@ export default defineConfig([
       "simple-import-sort": simpleImportSort,
     },
     rules: {
-      "simple-import-sort/exports": "error",
       "no-restricted-syntax": [
         "error",
         ...sharedSyntax,

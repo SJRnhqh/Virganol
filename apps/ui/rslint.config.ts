@@ -1,6 +1,7 @@
 // apps/ui/rslint.config.ts
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 import stylex from "@stylexjs/eslint-plugin";
-import { defineConfig, globalIgnores } from "@rslint/core";
+import { defineConfig, globalIgnores, type ESLintPlugin } from "@rslint/core";
 
 /** Rslint lint config.
  *
@@ -135,6 +136,13 @@ export default defineConfig([
           },
         },
       ],
+    },
+  },
+  {
+    files: ["**/index.ts"],
+    plugins: { simpleImportSort: simpleImportSort as ESLintPlugin },
+    rules: {
+      "simpleImportSort/exports": "error",
     },
   },
   {
