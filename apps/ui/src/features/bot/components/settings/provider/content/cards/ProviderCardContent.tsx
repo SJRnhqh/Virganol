@@ -1,4 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCardContent.tsx
+import type { JSX } from "react";
+
 // 内部引用
 import type { ProviderCardContentProps } from "@/features/bot/types";
 import { PROVIDER_CARD_STATES } from "@/features/bot/constants";
@@ -9,7 +11,7 @@ import { ProviderForm } from "./ProviderForm";
 export const ProviderCardContent = ({
   cardState,
   cardContent,
-}: ProviderCardContentProps) => {
+}: ProviderCardContentProps): JSX.Element => {
   switch (cardState) {
     case PROVIDER_CARD_STATES.UNSET:
     case PROVIDER_CARD_STATES.PENDING:

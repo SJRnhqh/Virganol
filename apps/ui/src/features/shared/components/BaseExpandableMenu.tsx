@@ -1,6 +1,6 @@
-// apps/ui/src/components/base/BaseExpandableMenu.tsx
+// apps/ui/src/features/shared/components/BaseExpandableMenu.tsx
 import { ChevronDown } from "lucide-react";
-import { useId, useState } from "react";
+import { type JSX, useId, useState } from "react";
 
 interface BaseExpandableMenuProps {
   title: React.ReactNode;
@@ -42,7 +42,7 @@ export const BaseExpandableMenu = ({
   icon,
   showChevron = true,
   collapseStrategy = "hidden",
-}: BaseExpandableMenuProps) => {
+}: BaseExpandableMenuProps): JSX.Element => {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isControlled = open !== undefined;
   const isOpen = isControlled ? !!open : internalOpen;

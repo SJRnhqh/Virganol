@@ -1,9 +1,10 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCardHeader.tsx
 // 外部依赖
+import type { JSX } from "react";
 import { motion } from "motion/react";
 
 // 内部引用
-import { cn, rotatingIconVariants } from "@/lib";
+import { cn, rotatingIconVariants } from "@/features/shared/lib";
 import type { ProviderCardHeaderProps } from "@/features/bot/types";
 import { PROVIDER_CARD_STATES } from "@/features/bot/constants";
 import { PROVIDER_CARD_STATE_ICONS } from "@/features/bot/icons";
@@ -12,7 +13,7 @@ export const ProviderCardHeader = ({
   cardState,
   provider,
   open,
-}: ProviderCardHeaderProps) => {
+}: ProviderCardHeaderProps): JSX.Element => {
   const cardStateIconSlot = PROVIDER_CARD_STATE_ICONS[cardState];
   const CardStateIcon = cardStateIconSlot?.icon;
   const providerToneClassName = open

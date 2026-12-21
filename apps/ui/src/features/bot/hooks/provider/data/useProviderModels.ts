@@ -6,7 +6,12 @@ import { useShallow } from "zustand/react/shallow";
 import type { ProviderId } from "@/features/bot/types";
 import { useProviderCollectionStore } from "@/features/bot/store";
 
-export const useProviderModels = (providerId: ProviderId) => {
+export const useProviderModels = (
+  providerId: ProviderId,
+): {
+  modelItems: { name: string; checked: boolean }[];
+  allSelected: boolean;
+} => {
   // 订阅模型数据（useShallow 浅比较，available/enabled 同时变更只触发一次渲染）
   const { available, enabled } = useProviderCollectionStore(
     useShallow((s) => s.byId[providerId].models),

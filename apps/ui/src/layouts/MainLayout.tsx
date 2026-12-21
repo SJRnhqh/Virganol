@@ -2,7 +2,7 @@
 import { props } from "@stylexjs/stylex";
 import type { JSX } from "react";
 
-import { useKeyboardShortcuts } from "@/hooks";
+import { useMainLayoutShortcuts } from "@/hooks";
 import { mainLayoutStyles } from "@/styles";
 import { MainWorkbench, SettingsModal, WindowHeader } from "@/components";
 
@@ -11,7 +11,7 @@ import { MainWorkbench, SettingsModal, WindowHeader } from "@/components";
  * 应用的外壳布局。
  */
 export function MainLayout(): JSX.Element {
-  useKeyboardShortcuts(); // TBD
+  useMainLayoutShortcuts();
 
   const { root } = mainLayoutStyles;
 
@@ -20,6 +20,6 @@ export function MainLayout(): JSX.Element {
       <WindowHeader />
       <MainWorkbench />
       <SettingsModal />
-    </div> // TBD SettingsModal
+    </div>
   );
 }

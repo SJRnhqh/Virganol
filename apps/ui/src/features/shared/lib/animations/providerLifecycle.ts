@@ -1,4 +1,4 @@
-// apps/ui/src/lib/animations/providerLifecycle.ts
+// apps/ui/src/features/shared/lib/animations/providerLifecycle.ts
 import type { Variants } from "motion/react";
 
 /* === Provider 生命周期动画 === */

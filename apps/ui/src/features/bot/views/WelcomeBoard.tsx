@@ -1,8 +1,9 @@
 // apps/ui/src/features/bot/views/WelcomeBoard.tsx
+import type { JSX } from "react";
 import { Bot, FlaskConical, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/features/shared/lib";
 
-export function WelcomeBoard() {
+export function WelcomeBoard(): JSX.Element {
   return (
     <div className="mb-10 flex flex-col items-center gap-8 select-none animate-in fade-in zoom-in duration-700">
       {/* === 1. 核心视觉区：炼金透镜 === */}

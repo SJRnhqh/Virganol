@@ -1,12 +1,17 @@
 // apps/ui/src/features/bot/hooks/useAgentSelector.ts
 import { useState, useRef, useEffect, useCallback } from "react";
-import { type AgentType } from "../types/agents";
+import type { AgentType } from "../types/agents";
 
 interface UseAgentSelectorProps {
   onSelect: (agentId: AgentType) => void;
 }
 
-export function useAgentSelector({ onSelect }: UseAgentSelectorProps) {
+export function useAgentSelector({ onSelect }: UseAgentSelectorProps): {
+  isOpen: boolean;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  toggle: () => void;
+  handleSelect: (id: AgentType) => void;
+} {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 

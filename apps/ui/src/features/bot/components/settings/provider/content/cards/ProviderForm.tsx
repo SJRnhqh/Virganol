@@ -1,9 +1,11 @@
 // apps/ui/src/features/bot/components/forms/ProviderForm.tsx
+import type { JSX } from "react";
+
 // 内部引用
 import type { ProviderFormProps } from "@/features/bot/types";
 import { PROVIDER_FORM_VARIANTS } from "@/features/bot/constants";
 
-export const ProviderForm = ({ cardState, form }: ProviderFormProps) => {
+export const ProviderForm = ({ cardState, form }: ProviderFormProps): JSX.Element => {
   const variant = PROVIDER_FORM_VARIANTS[cardState];
 
   return (

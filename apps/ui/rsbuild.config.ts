@@ -10,23 +10,23 @@ import stylex from "@stylexjs/unplugin";
  * Rsbuild 构建配置。
  */
 export default defineConfig(({ env }) => ({
+  html: { template: "./index.html" },
   plugins: [pluginReact(), pluginTailwindcss()],
-  tools: {
-    swc: { jsc: { transform: { verbatimModuleSyntax: true } } },
-    rspack: {
-      plugins: [
-        stylex.rspack({
-          sxPropName: false,
-          runtimeInjection: env === "development",
-          useCSSLayers: true,
-        }),
-      ],
-    },
-  },
+  server: { strictPort: true },
   source: {
     entry: { index: "./src/main.tsx" },
     tsconfigPath: "./tsconfig.app.json",
   },
-  html: { template: "./index.html" },
-  server: { strictPort: true },
+  tools: {
+    rspack: {
+      plugins: [
+        stylex.rspack({
+          runtimeInjection: env === "development",
+          sxPropName: false,
+          useCSSLayers: true,
+        }),
+      ],
+    },
+    swc: { jsc: { transform: { verbatimModuleSyntax: true } } },
+  },
 }));

@@ -1,10 +1,10 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderConnectionButton.tsx
 // 外部依赖
 import { motion } from "motion/react";
-import { useState } from "react";
+import { type JSX, useState } from "react";
 
 // 内部引用
-import { cn, providerButtonVariants } from "@/lib";
+import { cn, providerButtonVariants } from "@/features/shared/lib";
 import type { ProviderConnectionButtonProps } from "@/features/bot/types";
 import {
   PROVIDER_CARD_STATES,
@@ -16,7 +16,7 @@ import { CONNECTION_BUTTON_ICONS } from "@/features/bot/icons";
 export const ProviderConnectionButton = ({
   cardState,
   onClick,
-}: ProviderConnectionButtonProps) => {
+}: ProviderConnectionButtonProps): JSX.Element => {
   const [isHovering, setIsHovering] = useState(false);
 
   // 从配置中获取图标、文本、动画

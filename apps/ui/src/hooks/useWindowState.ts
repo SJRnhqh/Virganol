@@ -1,34 +1,32 @@
 // apps/ui/src/hooks/useWindowState.ts
-import { getCurrentWindow } from "@tauri-apps/api/window";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-export function useWindowState() {
+import type { WindowState } from "@/types";
+import { isWindowFullscreen, isWindowMaximized, onWindowResized } from "@/lib";
+
+/** Tracks window state.
+ *
+ * 跟踪窗口状态。
+ */
+export function useWindowState(): WindowState {
   const [isMaximized, setIsMaximized] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const updateState = useCallback(async () => {
+    const [max, full] = await Promise.all([isWindowMaximized(), isWindowFullscreen()]);
+    if (max !== undefined) setIsMaximized(max);
+    if (full !== undefined) setIsFullscreen(full);
+    // TBD: 后续接入统一错误模型，按错误类型归因窗口操作失败。
+  }, []);
+
   useEffect(() => {
-    const appWindow = getCurrentWindow();
-
-    const updateState = async () => {
-      // 并行获取状态，提高效率
-      const [max, full] = await Promise.all([
-        appWindow.isMaximized(),
-        appWindow.isFullscreen(),
-      ]);
-      setIsMaximized(max);
-      setIsFullscreen(full);
-    };
-
-    // 初始化
-    updateState();
-
-    // 监听窗口尺寸变化
-    const unlistenPromise = appWindow.onResized(updateState);
+    const unlistenPromise = onWindowResized(() => void updateState());
+    void unlistenPromise.then(updateState);
 
     return () => {
-      unlistenPromise.then((unlisten) => unlisten());
+      void unlistenPromise.then((unlisten) => unlisten?.());
     };
-  }, []);
+  }, [updateState]);
 
   return { isMaximized, isFullscreen };
 }

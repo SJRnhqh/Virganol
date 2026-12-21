@@ -1,4 +1,4 @@
-// apps/ui/src/lib/animations/common.ts
+// apps/ui/src/features/shared/lib/animations/common.ts
 import type { Variants } from "motion/react";
 
 /* === 通用动画 === */

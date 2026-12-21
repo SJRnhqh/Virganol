@@ -7,6 +7,13 @@ export {
 } from "./header";
 export { mainLayoutStyles } from "./layouts";
 export {
+  settingsModalStyles,
+  settingsTabItemIconStyles,
+  settingsTabItemStyles,
+  settingsNavigationPaneStyles,
+  settingsPanelBoardStyles,
+} from "./settings";
+export {
   developingViewStyles,
   dockItemIconStyles,
   dockItemStyles,

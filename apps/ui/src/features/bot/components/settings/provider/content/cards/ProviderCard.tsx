@@ -1,11 +1,11 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCard.tsx
 // 外部依赖
-import { useState } from "react";
+import { type JSX, useState } from "react";
 
 // 内部引用
-import { cn } from "@/lib";
+import { cn } from "@/features/shared/lib";
 import type { ProviderCardProps } from "@/features/bot/types";
-import { BaseExpandableMenu } from "@/components/base/BaseExpandableMenu";
+import { BaseExpandableMenu } from "@/features/shared";
 import { ProviderCardHeader } from "./ProviderCardHeader";
 import { ProviderCardBody } from "./ProviderCardBody";
 
@@ -15,7 +15,7 @@ export const ProviderCard = ({
   form,
   errorMessage,
   connection,
-}: ProviderCardProps) => {
+}: ProviderCardProps): JSX.Element => {
   const [open, setOpen] = useState(false);
 
   return (

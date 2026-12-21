@@ -1,6 +1,7 @@
 // apps/ui/src/features/bot/components/BotInput.tsx
+import type { JSX } from "react";
 import { ArrowUp, Paperclip, Sparkles, Mic } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/features/shared/lib";
 import { AGENTS } from "../types/agents";
 import { AgentSelector } from "./AgentSelector";
 import { useBotInput } from "../hooks/useBotInput";
@@ -9,7 +10,7 @@ interface BotInputProps {
   hasStarted: boolean;
 }
 
-export function BotInput({ hasStarted }: BotInputProps) {
+export function BotInput({ hasStarted }: BotInputProps): JSX.Element {
   // 🎣 逻辑全部移交给 Hook
   const {
     value,

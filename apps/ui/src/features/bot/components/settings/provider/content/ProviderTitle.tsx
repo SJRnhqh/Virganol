@@ -1,5 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/ProviderTitle.tsx
 // 外部依赖
+import type { JSX } from "react";
 import { RefreshCw } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -9,13 +10,13 @@ import {
   phaseIconVariants,
   pulseIconVariants,
   refreshButtonVariants,
-} from "@/lib";
+} from "@/features/shared/lib";
 import { PROVIDER_CHECK_PHASES } from "@/features/bot/constants";
 import { PHASE_CLOUD_ICONS } from "@/features/bot/icons";
 import { useProviderCheckStore } from "@/features/bot/store";
 import { triggerProviderManualRefresh } from "@/features/bot/services";
 
-export const ProviderTitle = () => {
+export const ProviderTitle = (): JSX.Element => {
   const phase = useProviderCheckStore((s) => s.phase);
   const isChecking = phase === PROVIDER_CHECK_PHASES.CHECKING;
   const PhaseIcon = PHASE_CLOUD_ICONS[phase];

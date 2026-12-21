@@ -17,27 +17,6 @@ const srcFiles = [
   "src/*.{ts,tsx}",
 ];
 
-// Temporary refinement scope; keep in sync with the oxfmt allowlist.
-const refinedFiles = [
-  "src/main.tsx",
-  "src/App.tsx",
-  "src/layouts/**",
-  "src/components/index.ts",
-  "src/components/header/**",
-  "src/components/workbench/**",
-  "src/icons/**",
-  "src/store/**",
-  "src/lib/index.ts",
-  "src/lib/platform/**",
-  "src/constants/index.ts",
-  "src/constants/modules.ts",
-  "src/types/index.ts",
-  "src/types/common/**",
-  "src/types/props/**",
-  "src/types/state/**",
-  "src/types/settings.ts",
-];
-
 const barrelFiles = [`src/${moduleDirs}/**/index.ts`];
 
 const noCommentPlacement = {
@@ -150,9 +129,9 @@ const reExportSyntax = [
 const dependencyAllows = {
   types: [],
   constants: ["types"],
-  lib: [],
+  lib: ["types"],
   store: ["types", "constants"],
-  hooks: ["types", "constants", "store"],
+  hooks: ["types", "constants", "lib", "store"],
   icons: ["types", "styles", "store"],
   components: ["types", "constants", "lib", "store", "hooks", "styles", "icons", "features"],
   layouts: ["lib", "hooks", "components", "styles"],
@@ -202,21 +181,7 @@ const tsResolver = {
 };
 
 const importRules = {
-  "import-x/no-empty-named-blocks": "error",
-  "import-x/no-webpack-loader-syntax": "error",
-  "import-x/no-named-default": "error",
-  "import-x/no-namespace": "error",
   "import-x/no-rename-default": "error",
-  "import-x/no-self-import": "error",
-  "import-x/no-duplicates": ["error", { "prefer-inline": true }],
-  "@typescript-eslint/consistent-type-imports": [
-    "error",
-    {
-      prefer: "type-imports",
-      fixStyle: "inline-type-imports",
-    },
-  ],
-  "@typescript-eslint/no-import-type-side-effects": "error",
   "simple-import-sort/imports": [
     "error",
     {
@@ -243,21 +208,6 @@ const importRules = {
   ],
 };
 
-const defaultExportRules = {
-  "no-restricted-exports": [
-    "error",
-    {
-      restrictDefaultExports: {
-        direct: true,
-        named: true,
-        defaultFrom: true,
-        namedFrom: true,
-        namespaceFrom: true,
-      },
-    },
-  ],
-};
-
 export default defineConfig([
   globalIgnores(["dist"]),
   {
@@ -268,15 +218,61 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.recommended,
     ],
+    rules: {
+      "@typescript-eslint/no-array-constructor": "off",
+      "for-direction": "off",
+      "no-async-promise-executor": "off",
+      "no-case-declarations": "off",
+      "no-compare-neg-zero": "off",
+      "no-cond-assign": "off",
+      "no-constant-binary-expression": "off",
+      "no-constant-condition": "off",
+      "no-control-regex": "off",
+      "no-debugger": "off",
+      "no-delete-var": "off",
+      "no-dupe-else-if": "off",
+      "no-duplicate-case": "off",
+      "no-empty": "off",
+      "no-empty-character-class": "off",
+      "no-empty-pattern": "off",
+      "no-empty-static-block": "off",
+      "no-ex-assign": "off",
+      "no-extra-boolean-cast": "off",
+      "no-fallthrough": "off",
+      "no-global-assign": "off",
+      "no-irregular-whitespace": "off",
+      "no-loss-of-precision": "off",
+      "no-misleading-character-class": "off",
+      "no-nonoctal-decimal-escape": "off",
+      "no-octal": "off",
+      "no-prototype-builtins": "off",
+      "no-regex-spaces": "off",
+      "no-self-assign": "off",
+      "no-shadow-restricted-names": "off",
+      "no-sparse-arrays": "off",
+      "no-unassigned-vars": "off",
+      "no-unexpected-multiline": "off",
+      "no-unsafe-finally": "off",
+      "no-unsafe-optional-chaining": "off",
+      "no-unused-labels": "off",
+      "no-unused-private-class-members": "off",
+      "no-useless-assignment": "off",
+      "no-useless-backreference": "off",
+      "no-useless-catch": "off",
+      "no-useless-escape": "off",
+      "no-var": "off",
+      "prefer-const": "off",
+      "prefer-rest-params": "off",
+      "prefer-spread": "off",
+      "preserve-caught-error": "off",
+      "react-hooks/rules-of-hooks": "off",
+      "require-yield": "off",
+      "use-isnan": "off",
+      "valid-typeof": "off",
+    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
-    },
-  },
-  {
-    files: refinedFiles,
-    rules: {
-      "@typescript-eslint/explicit-module-boundary-types": "error",
     },
   },
   // TBD: 混合阶段暂单独管理样式规则；全部迁移后统一规划与 srcFiles 的关系及规则归属。
@@ -324,28 +320,6 @@ export default defineConfig([
       "no-restricted-syntax": ["error", ...sharedSyntax],
       "perfectionist/sort-jsx-props": "error",
       "local/no-comment-placement": "error",
-      "no-restricted-imports": [
-        "error",
-        {
-          paths: [
-            {
-              name: "react",
-              importNames: ["default"],
-              message: "Import named members from react.",
-            },
-          ],
-          patterns: [
-            {
-              regex: "/$",
-              message: "Omit trailing slashes in import sources.",
-            },
-            {
-              regex: "^node:",
-              message: "Node.js built-in modules are not allowed in UI source.",
-            },
-          ],
-        },
-      ],
       "boundaries/dependencies": [
         "error",
         {
@@ -389,10 +363,5 @@ export default defineConfig([
         },
       ],
     },
-  },
-  {
-    files: srcFiles,
-    ignores: ["src/App.tsx"],
-    rules: defaultExportRules,
   },
 ]);

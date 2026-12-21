@@ -14,22 +14,22 @@ import type { ActiveProviderId } from "../validators/activeProviderGuard";
 export const dispatchChecking = (
   runId: string,
   trigger: ProviderCheckTrigger,
-) => {
+): void => {
   useProviderCheckStore.getState().setChecking(runId, trigger);
 };
 
 export const dispatchProviderBatch = (
   provider: ActiveProviderId,
   updates: ProviderBatchUpdates,
-) => {
+): void => {
   useProviderCollectionStore.getState().updateProviderBatch(provider, updates);
 };
 
-export const dispatchDone = () => {
+export const dispatchDone = (): void => {
   useProviderCheckStore.getState().setDone();
 };
 
-export const dispatchDegraded = () => {
+export const dispatchDegraded = (): void => {
   useProviderCheckStore.getState().setDegraded();
 };
 
@@ -37,18 +37,18 @@ export const dispatchFailed = (
   code: string,
   message: string,
   runId?: string,
-) => {
+): void => {
   useProviderCheckStore.getState().setFailed(code, message, runId);
 };
 
-export const dispatchReset = () => {
+export const dispatchReset = (): void => {
   useProviderCheckStore.getState().reset();
 };
 
 export const dispatchProviderIssue = (
   provider: ActiveProviderId,
   message: string,
-) => {
+): void => {
   useProviderCollectionStore.getState().updateProviderBatch(provider, {
     cardState: PROVIDER_CARD_STATES.FAILED,
     errorMessage: message,

@@ -22,7 +22,9 @@ import { resetProvider } from "@/features/bot/services";
  * - 需要通过 ref 或回调函数通知组件层进行焦点管理
  * 当前 0.0.1 版本不处理焦点，后续版本完善可访问性支持
  */
-export const useProviderReset = (providerId: ProviderId) => {
+export const useProviderReset = (
+  providerId: ProviderId,
+): (() => Promise<void>) => {
   return useCallback(async () => {
     const response = await resetProvider(providerId);
     if (response.success) {

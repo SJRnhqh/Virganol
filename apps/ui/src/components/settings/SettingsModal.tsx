@@ -1,45 +1,84 @@
 // apps/ui/src/components/settings/SettingsModal.tsx
-import { AnimatePresence, motion } from "motion/react";
+import { props } from "@stylexjs/stylex";
+import { type JSX, type SyntheticEvent, useLayoutEffect, useRef, useState } from "react";
 
-import { cn, modalBackdrop, paperUnfoldVariants } from "@/lib";
+import { withCurrentTarget } from "@/lib";
 import { useSettingsStore } from "@/store";
+import { settingsModalStyles } from "@/styles";
+import { SettingsNavigationPane } from "./pane";
 import { PanelBoard } from "./panels";
-import { SettingsSidebar } from "./sidebar";
 
-export const SettingsModal = () => {
-  const { isOpen, close } = useSettingsStore();
+/** Settings modal of the application.
+ *
+ * 应用的设置模态窗口。
+ */
+export function SettingsModal(): JSX.Element | null {
+  const isOpen = useSettingsStore((state) => state.isOpen);
+  const close = useSettingsStore((state) => state.close);
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-100 flex items-center justify-center isolate">
-          {/* 遮罩 */}
-          <motion.div
-            animate="visible"
-            className="absolute inset-0 bg-settings-outlay"
-            exit="exit"
-            initial="hidden"
-            onClick={close}
-            variants={modalBackdrop}
-          />
+  const { shouldRender, dialogRef } = useAnimatedPresence(isOpen);
 
-          {/* 纸张容器：3D 展开 */}
-          <motion.div
-            animate="visible"
-            className={cn(
-              "relative flex overflow-hidden origin-center",
-              "w-220 h-160",
-              "rounded-3xl shadow-3xl",
-            )}
-            exit="exit"
-            initial="hidden"
-            variants={paperUnfoldVariants}
-          >
-            <SettingsSidebar />
-            <PanelBoard />
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
-  );
-};
+  const handleCancel = (event: SyntheticEvent<HTMLDialogElement>): void => {
+    event.preventDefault();
+    close();
+  };
+
+  const handleDismiss = withCurrentTarget(close);
+
+  const { root, closing } = settingsModalStyles;
+
+  return shouldRender ? (
+    <dialog
+      {...props(root, !isOpen && closing)}
+      onCancel={handleCancel}
+      onClick={handleDismiss}
+      ref={dialogRef}
+    >
+      <SettingsNavigationPane />
+      <PanelBoard />
+    </dialog>
+  ) : null;
+}
+
+/** Coordinates animated presence.
+ *
+ * 协调动画挂载。
+ */
+function useAnimatedPresence(isOpen: boolean) {
+  // TBD: Private
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [mounted, setMounted] = useState(isOpen);
+
+  if (isOpen && !mounted) setMounted(true);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+        dialog.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    // Ignore animations inside the active settings panel.
+    const transitions = dialog
+      .getAnimations()
+      .filter((animation) => animation instanceof CSSTransition);
+
+    let cancelled = false;
+    void Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+      if (cancelled) return;
+      dialog.close();
+      setMounted(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
+
+  return { shouldRender: mounted, dialogRef };
+}

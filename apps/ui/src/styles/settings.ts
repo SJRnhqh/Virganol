@@ -1,0 +1,112 @@
+// apps/ui/src/styles/settings.ts
+import { create } from "@stylexjs/stylex";
+
+import { colorTokens } from "./token.stylex";
+
+/** Settings modal styles of the application.
+ *
+ * 应用的设置模态窗口样式。
+ */
+export const settingsModalStyles = create({
+  root: {
+    margin: "auto", // TBD: Tailwind Preflight
+    borderRadius: "1.25rem",
+    outline: "none",
+    display: "flex",
+    opacity: { "@starting-style": 0, default: 1 },
+    transform: {
+      "@starting-style": "perspective(1200px) translateY(30px) rotateX(30deg)",
+      default: "perspective(1200px) translateY(0) rotateX(0deg)",
+    },
+    transitionDuration: "600ms",
+    transitionProperty: "opacity, transform",
+    transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1)",
+    height: "85%",
+    width: "70%",
+    "::backdrop": {
+      backgroundColor: "transparent",
+    },
+  },
+  closing: {
+    opacity: 0,
+    transform: "perspective(1200px) translateY(30px) rotateX(30deg)",
+    transitionDuration: "350ms",
+    transitionTimingFunction: "cubic-bezier(0.32, 0, 0.67, 0)",
+  },
+});
+
+/** Settings navigation pane styles.
+ *
+ * 设置导航窗格样式。
+ */
+export const settingsNavigationPaneStyles = create({
+  root: {
+    paddingBlock: "1rem",
+    backgroundColor: colorTokens.settingsPaneBg,
+    display: "flex",
+    flexDirection: "column",
+    width: "20%", // TBD: Dev
+  },
+  label: {
+    paddingInline: "1.5rem",
+    color: colorTokens.settingsPaneFg,
+    marginBottom: "1rem",
+  },
+  tabs: {
+    gap: "0.375rem",
+    paddingInline: "0.5rem",
+    display: "grid",
+  },
+});
+
+/** Settings tab item styles.
+ *
+ * 设置页签项样式。
+ */
+export const settingsTabItemStyles = create({
+  root: {
+    borderRadius: "0.875rem",
+    gap: "0.5rem",
+    paddingBlock: "0.625rem",
+    paddingInline: "1rem",
+    alignItems: "center",
+    backgroundColor: {
+      default: "transparent",
+      ":hover": colorTokens.settingsTabBgHover,
+    },
+    color: {
+      default: colorTokens.settingsTabFg,
+      ":hover": colorTokens.settingsPaneFg,
+    },
+    display: "flex",
+    fontSize: "0.875rem",
+    lineHeight: "1.25rem",
+  },
+  active: {
+    backgroundColor: colorTokens.settingsTabBgActive,
+    color: colorTokens.fg,
+  },
+});
+
+/** Settings tab item icon styles.
+ *
+ * 设置页签项图标样式。
+ */
+export const settingsTabItemIconStyles = create({
+  icon: {
+    height: "1rem",
+    width: "1rem",
+  },
+});
+
+/** Content panel styles of the settings.
+ *
+ * 设置的内容面板样式。
+ */
+export const settingsPanelBoardStyles = create({
+  root: {
+    padding: "1.5rem", // TBD: Dev
+    flex: "1",
+    backgroundColor: colorTokens.settingsPanelBg,
+  },
+});

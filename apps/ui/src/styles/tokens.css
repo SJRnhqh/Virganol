@@ -9,16 +9,8 @@
 
     /* 设置窗口 */
     --color-settings-outlay: var(--settings-outlay);
-    --color-settings-sidebar: var(--settings-sidebar);
-    --color-settings-sidebar-fg: var(--settings-sidebar-fg);
-    --color-settings-sidebar-fg-active: var(--settings-sidebar-fg-active);
-    --color-settings-sidebar-icon-bg: var(--settings-sidebar-icon-bg);
-    --color-settings-sidebar-icon-indicator: var(
-        --settings-sidebar-icon-indicator
-    );
 
     /* SciSpirit设置 */
-    --color-settings-panel-bg: var(--settings-panel-bg);
     --color-settings-panel-border: var(--settings-panel-border);
     --color-settings-panel-outer-bg: var(--settings-panel-outer-bg);
     --color-settings-panel-inner-bg: var(--settings-panel-inner-bg);
@@ -67,19 +59,4 @@
     /* Kiral */
     --color-spirit-botinput-kiral: var(--spirit-botinput-kiral);
 
-    /* TODO: 有待重构规整 */
-
-    /* 画布 */
-    --color-canvas-grid: var(--canvas-grid);
-    --color-canvas-edge: var(--canvas-edge);
-
-    /* 操作卡片 */
-    --color-action-bg: var(--action-bg);
-    --color-action-fg: var(--action-fg);
-
-    /* 节点 */
-    --color-node-bg: var(--node-bg);
-    --color-node-border: var(--node-border);
-    --color-node-fg-title: var(--node-fg-title);
-    --color-node-fg-desc: var(--node-fg-desc);
 }

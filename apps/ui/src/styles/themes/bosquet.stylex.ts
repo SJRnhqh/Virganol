@@ -12,6 +12,7 @@ export const bosquet = unstable_defineVarsNested({
   light: {
     tonic: vine.songshuanglv,
     dominant: vine.danmifen,
+    supertonic: vine.liroubai,
     subdominant: vine.ailv,
     mediant: vine.piaoxiang,
     melody: vine.qinghui,
@@ -27,6 +28,7 @@ export const bosquet = unstable_defineVarsNested({
   dark: {
     tonic: pine.songlv,
     dominant: pine.hehui,
+    supertonic: pine.xingzihui,
     subdominant: pine.white, // Placeholder for future dark-theme color.
     mediant: pine.white, // Placeholder for future dark-theme color.
     melody: pine.xuebai,

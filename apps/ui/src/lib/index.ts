@@ -1,12 +1,14 @@
 // apps/ui/src/lib/index.ts
-export { modalBackdrop, panelSwitchVariants, paperUnfoldVariants } from "./animation";
+export { withCurrentTarget } from "./events";
 export {
-  connectIconVariants,
-  phaseIconVariants,
-  providerButtonVariants,
-  pulseIconVariants,
-  refreshButtonVariants,
-  rotatingIconVariants,
-} from "./animations";
-export { isMac, isTahoeOrNewer, isWindows } from "./platform";
-export { cn } from "./utils";
+  closeWindow,
+  isMac,
+  isTahoeOrNewer,
+  isWindowFullscreen,
+  isWindowMaximized,
+  isWindows,
+  minimizeWindow,
+  onWindowResized,
+  startWindowDragging,
+  toggleWindowMaximize,
+} from "./platform";
