@@ -12,7 +12,7 @@ import { PanelBoard } from "./panels";
  *
  * 应用的设置模态窗口。
  */
-export function SettingsModal(): JSX.Element | null { // TBD
+export function SettingsModal(): JSX.Element | null {
   const isOpen = useSettingsStore((state) => state.isOpen);
   const close = useSettingsStore((state) => state.close);
 

@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Review the remaining SettingsModal style fields and responsive proportions, then review the private hook, component boundaries, and shared spacing TBDs.
+- [ ] Adapt panel content to dialog size, including compact navigation and responsive panel layouts; defer private hook cleanup.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Refine SettingsModal styling with fluid 70%/85% sizing, a 20px radius, inline 1200px perspective transforms, and redundant field cleanup after browser comparisons.
 - [x] Limit settings navigation and panel registration to implemented General and Spirit panels, replace ComingSoonPanel with GeneralPanel, and use a typed component map.
 - [x] Focus the native dialog container on open without scrolling and hide only its outline, preserving keyboard Tab navigation and control focus styles.
 - [x] Replace the custom SettingsModal div structure with a native dialog, preserve animated presence and dismissal behavior, and remove the custom overlay root.

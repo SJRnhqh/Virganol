@@ -3,45 +3,33 @@ import { create } from "@stylexjs/stylex";
 
 import { colorTokens } from "./token.stylex";
 
-const foldedDialog = "perspective(1200px) translateY(30px) scale(0.94) rotateX(30deg)"; // TBD
-
 /** Settings modal styles of the application.
  *
  * 应用的设置模态窗口样式。
  */
-export const settingsModalStyles = create({ // TBD
+export const settingsModalStyles = create({
   root: {
-    margin: "auto",
-    padding: 0,
-    borderRadius: "1.5rem",
-    borderWidth: 0,
+    margin: "auto", // TBD: Tailwind Preflight
+    borderRadius: "1.25rem",
     outline: "none",
-    overflow: "hidden",
-    backgroundColor: "transparent",
-    boxShadow: "0 35px 60px -15px rgb(0 0 0 / 0.3)",
     display: "flex",
     opacity: { "@starting-style": 0, default: 1 },
     transform: {
-      "@starting-style": foldedDialog,
-      default: "perspective(1200px) translateY(0) scale(1) rotateX(0deg)",
+      "@starting-style": "perspective(1200px) translateY(30px) rotateX(30deg)",
+      default: "perspective(1200px) translateY(0) rotateX(0deg)",
     },
-    transformOrigin: "center",
     transitionDuration: "600ms",
     transitionProperty: "opacity, transform",
     transitionTimingFunction: "cubic-bezier(0.19, 1, 0.22, 1)",
-    height: "100%",
-    maxHeight: "40rem",
-    maxWidth: "55rem",
-    minHeight: 0,
-    minWidth: 0,
-    width: "100%",
+    height: "85%",
+    width: "70%",
     "::backdrop": {
       backgroundColor: "transparent",
     },
   },
   closing: {
     opacity: 0,
-    transform: foldedDialog,
+    transform: "perspective(1200px) translateY(30px) rotateX(30deg)",
     transitionDuration: "350ms",
     transitionTimingFunction: "cubic-bezier(0.32, 0, 0.67, 0)",
   },
