@@ -26,3 +26,5 @@
 - [x] Verified the migrated syntax configuration across 223 files with 115 RSLint rules, the full UI lint, and the UI build.
 - [x] Started the RStack fmt migration by moving `semi` from oxfmt to `apps/ui/rstack.config.ts`, adding a view-only `ignorePatterns` whitelist, and confirming that only the two view files are checked.
 - [x] Installed `rstack` in the UI package, added `.rstack/` to `.gitignore`, and verified oxfmt/RStack formatting checks, the full UI lint, and the UI build.
+- [x] Migrated all oxfmt formatting options and the complete shell/view whitelist to RStack fmt, accepted the single-line ModuleId union, removed the oxfmt config and dependency, and switched `format` / `format:check` to RStack only.
+- [x] Simplified Zed TypeScript and TSX settings to use RStack as an external formatter on save, verified the stdin formatting command and all 78 whitelisted source files plus the three UI config files.

@@ -1,32 +1,30 @@
 {
   "languages": {
     "TypeScript": {
-      "language_servers": [
-        "!typescript-language-server",
-        "vtsls",
-        "oxfmt",
-        "!oxlint",
-        "..."
-      ],
-      "prettier": { "allowed": false },
+      "format_on_save": "on",
       "formatter": {
-        "language_server": { "name": "oxfmt" }
-      },
-      "format_on_save": "on"
+        "external": {
+          "command": "pnpm",
+          "arguments": [
+            "--dir", "apps/ui",
+            "exec", "rs", "fmt",
+            "--stdin-filepath", "{buffer_path}"
+          ]
+        }
+      }
     },
     "TSX": {
-      "language_servers": [
-        "!typescript-language-server",
-        "vtsls",
-        "oxfmt",
-        "!oxlint",
-        "..."
-      ],
-      "prettier": { "allowed": false },
+      "format_on_save": "on",
       "formatter": {
-        "language_server": { "name": "oxfmt" }
-      },
-      "format_on_save": "on"
+        "external": {
+          "command": "pnpm",
+          "arguments": [
+            "--dir", "apps/ui",
+            "exec", "rs", "fmt",
+            "--stdin-filepath", "{buffer_path}"
+          ]
+        }
+      }
     }
   }
 }

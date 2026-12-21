@@ -38,7 +38,7 @@ export default defineConfig([
     rules: {
       "@typescript-eslint/consistent-type-imports": [
         "error",
-        { "fixStyle": "inline-type-imports", "prefer": "type-imports" }
+        { fixStyle: "inline-type-imports", prefer: "type-imports" },
       ],
       "@typescript-eslint/explicit-module-boundary-types": "error",
       "@typescript-eslint/no-floating-promises": "error",
@@ -48,7 +48,7 @@ export default defineConfig([
       "import/first": "error",
       "import/newline-after-import": [
         "error",
-        { "considerComments": true, "count": 1, "exactCount": true }
+        { considerComments: true, count: 1, exactCount: true },
       ],
       "import/no-duplicates": ["error", { "prefer-inline": true }],
       "import/no-empty-named-blocks": "error",
