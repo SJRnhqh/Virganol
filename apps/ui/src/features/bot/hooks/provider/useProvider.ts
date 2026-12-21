@@ -4,13 +4,17 @@ import { useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 // 内部引用
-import type { ProviderId, ProviderFormData } from "@/features/bot/types";
+import type {
+  ProviderId,
+  ProviderFormData,
+  ProviderCardProps,
+} from "@/features/bot/types";
 import { PROVIDER_FORM_FIELDS, PROVIDER_NAMES } from "@/features/bot/constants";
 import { PROVIDER_ICONS } from "@/features/bot/icons";
 import { useProviderCollectionStore } from "@/features/bot/store";
 import { useProviderConnection } from "./useProviderConnection";
 
-export const useProvider = (providerId: ProviderId) => {
+export const useProvider = (providerId: ProviderId): ProviderCardProps => {
   // ── 读取 Store 数据 ────────────────────────
   const { cardState, storedForm, errorMessage } = useProviderCollectionStore(
     useShallow((s) => ({

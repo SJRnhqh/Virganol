@@ -1,4 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCardActions.tsx
+import type { JSX } from "react";
+
 // 内部引用
 import type { ProviderCardActionsProps } from "@/features/bot/types";
 import { ProviderConnectionButton } from "./ProviderConnectionButton";
@@ -6,7 +8,7 @@ import { ProviderConnectionButton } from "./ProviderConnectionButton";
 export const ProviderCardActions = ({
   cardState,
   actions,
-}: ProviderCardActionsProps) => {
+}: ProviderCardActionsProps): JSX.Element => {
   // 所有状态统一渲染：
   // - UNSET/PENDING: Connect 按钮
   // - CONNECTED: Reconnect 按钮

@@ -1,7 +1,8 @@
 // apps/ui/src/features/bot/components/settings/SpiritPanel.tsx
+import type { JSX } from "react";
 import { LLMProviders } from "./provider";
 
-export const SpiritPanel = () => {
+export const SpiritPanel = (): JSX.Element => {
   return (
     <div className="w-full h-full max-w-4xl mx-auto">
       {/* 单层外框：牛皮缝线风格 */}

@@ -19,7 +19,12 @@ const toEnabledList = (enabledMap: Record<string, boolean>) =>
  * 提供单个模型和全部模型的 toggle 方法，共享互斥锁防止并发冲突
  * 采用乐观更新策略，失败时自动回滚
  */
-export const useToggleModels = (providerId: ProviderId) => {
+export const useToggleModels = (
+  providerId: ProviderId,
+): {
+  toggleSingle: (model: string) => Promise<void>;
+  toggleAll: () => Promise<void>;
+} => {
   // 并发防护：同一时刻只允许一个模型操作在飞行中
   const pendingRef = useRef(false);
 

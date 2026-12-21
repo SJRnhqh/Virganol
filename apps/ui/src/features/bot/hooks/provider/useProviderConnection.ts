@@ -3,11 +3,17 @@
 import { useCallback } from "react";
 
 // 内部引用
-import type { ProviderId, ProviderFormData } from "@/features/bot/types";
+import type {
+  ProviderId,
+  ProviderFormData,
+  WithProviderConnection,
+} from "@/features/bot/types";
 import { useProviderCollectionStore } from "@/features/bot/store";
 import { useProviderConnect } from "./manager";
 
-export const useProviderConnection = (providerId: ProviderId) => {
+export const useProviderConnection = (
+  providerId: ProviderId,
+): WithProviderConnection => {
   // 连接操作（调用 manager 层）
   const handleConnect = useProviderConnect(providerId);
 

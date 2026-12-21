@@ -1,5 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderResetButton.tsx
 // 外部依赖
+import type { JSX } from "react";
 import { Eraser } from "lucide-react";
 
 // 内部引用
@@ -21,7 +22,7 @@ import type { ProviderResetButtonProps } from "@/features/bot/types";
 export const ProviderResetButton = ({
   onClick,
   variant = "default",
-}: ProviderResetButtonProps) => {
+}: ProviderResetButtonProps): JSX.Element => {
   return (
     <button
       type="button"

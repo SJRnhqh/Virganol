@@ -1,5 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderConnectedPanel.tsx
 // 外部依赖
+import type { JSX } from "react";
 import { Link, Zap, Key } from "lucide-react";
 
 // 内部引用
@@ -16,7 +17,7 @@ import { ProviderResetButton } from "./ProviderResetButton";
 export const ProviderConnectedPanel = ({
   provider,
   connectionInfo,
-}: ProviderConnectedPanelProps) => {
+}: ProviderConnectedPanelProps): JSX.Element => {
   const { modelItems, allSelected } = useProviderModels(provider.id);
   const { toggleSingle, toggleAll } = useToggleModels(provider.id);
   const reset = useProviderReset(provider.id);

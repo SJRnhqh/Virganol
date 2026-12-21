@@ -10,10 +10,11 @@
 
 ## Planned
 
-- [ ] Revalidate three deferred TypeScript rules after RSLint runtime changes: `no-unsafe-function-type`, `no-wrapper-object-types`, and `explicit-module-boundary-types`.
+- [ ] Revalidate two deferred TypeScript rules after RSLint runtime changes: `no-unsafe-function-type` and `no-wrapper-object-types`.
 
 ## Completed
 
+- [x] Migrate `@typescript-eslint/explicit-module-boundary-types` to RSLint after confirming official full support and identical diagnostics across all 48 findings in 35 files; enable it globally, add the explicit return types, and remove the obsolete ESLint refinement scope.
 - [x] Expand ESLint and oxfmt refinement coverage to all Settings shell components, apply canonical formatting, and add the explicit empty-shell return type for `GeneralPanel`; keep base and feature-owned components outside this scope.
 - [x] Finalize Settings shell styling for normal windows, align shared icons to `1rem` and tab radii to `0.875rem`, and retain scoped `TBD: Dev` markers for compact pane/tab JSX and panel padding; keep feature-owned panels and private hook cleanup deferred.
 - [x] Merge `PanelBoard` into a single styled container, migrate `settingsPanelBg` to StyleX tokens, remove the duplicate `dockIconActive` token, and mark General content and padding for responsive follow-up.

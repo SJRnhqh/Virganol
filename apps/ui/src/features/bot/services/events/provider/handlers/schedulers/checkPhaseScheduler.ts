@@ -79,7 +79,7 @@ const claimFailedRunIfNeeded = (runId: string) => {
 
 // --- started: 进入 checking 阶段 ---
 
-export function scheduleCheckStarted(runId: string, onChecking: () => void) {
+export function scheduleCheckStarted(runId: string, onChecking: () => void): void {
   clearScheduledTimers();
   activeRunId = runId;
   checkingStartedAt = Date.now();
@@ -93,7 +93,7 @@ export function scheduleCheckCompleted(
   phase: CheckTerminalPhase,
   onTerminal: () => void,
   onIdle: () => void,
-) {
+): void {
   scheduleTerminal(runId, PROVIDER_IDLE_DELAYS[phase], onTerminal, onIdle);
 }
 
@@ -103,14 +103,14 @@ export function scheduleCheckFailed(
   runId: string,
   onFailed: () => void,
   onIdle: () => void,
-) {
+): void {
   claimFailedRunIfNeeded(runId);
   scheduleTerminal(runId, PROVIDER_IDLE_DELAYS.failed, onFailed, onIdle);
 }
 
 // --- dispose: 清理所有 timer 与模块状态 ---
 
-export function disposeCheckPhaseScheduler() {
+export function disposeCheckPhaseScheduler(): void {
   clearScheduledTimers();
   activeRunId = null;
   checkingStartedAt = null;

@@ -13,7 +13,7 @@ import {
  * 应用启动时：注册生命周期事件监听 + 触发 startup check
  * 在 App.tsx 中调用一次即可
  */
-export const useProviderStartup = () => {
+export const useProviderStartup = (): void => {
   useEffect(() => {
     let disposed = false;
     let cleanup: (() => void) | null = null;

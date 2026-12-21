@@ -3,7 +3,15 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useBotStore } from "../store/useBotStore";
 import type { AgentType } from "../types/agents";
 
-export function useBotInput() {
+export function useBotInput(): {
+  value: string;
+  currentAgent: AgentType;
+  setCurrentAgent: React.Dispatch<React.SetStateAction<AgentType>>;
+  textareaRef: React.RefObject<HTMLTextAreaElement | null>;
+  handleSend: () => void;
+  handleKeyDown: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
+  handleChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
+} {
   const [value, setValue] = useState("");
   const [currentAgent, setCurrentAgent] = useState<AgentType>("ester");
   const textareaRef = useRef<HTMLTextAreaElement>(null);

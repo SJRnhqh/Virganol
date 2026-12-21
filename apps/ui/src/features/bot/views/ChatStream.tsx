@@ -1,7 +1,8 @@
 // apps/ui/src/features/bot/views/ChatStream.tsx
+import type { JSX } from "react";
 import { useBotStore } from "../store/useBotStore";
 
-export function ChatStream() {
+export function ChatStream(): JSX.Element {
   const messages = useBotStore((state) => state.messages);
 
   return (

@@ -1,4 +1,5 @@
 // apps/ui/src/features/bot/components/AgentSelector.tsx
+import type { JSX } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AGENTS, type AgentType } from "../types/agents";
@@ -10,7 +11,7 @@ interface AgentSelectorProps {
   hasStarted: boolean; // 用于决定菜单朝上还是朝下
 }
 
-export function AgentSelector({ currentAgent, onSelect, hasStarted }: AgentSelectorProps) {
+export function AgentSelector({ currentAgent, onSelect, hasStarted }: AgentSelectorProps): JSX.Element {
   // 🎣 使用 Hook 接管状态逻辑
   const { isOpen, containerRef, toggle, handleSelect } = useAgentSelector({ onSelect });
 

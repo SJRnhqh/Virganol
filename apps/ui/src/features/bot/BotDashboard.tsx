@@ -1,11 +1,12 @@
 // apps/ui/src/features/bot/BotDashboard.tsx
+import type { JSX } from "react";
 import { cn } from "@/lib/utils";
 import { useBotStore } from "./store/useBotStore";
 import { WelcomeBoard } from "./views/WelcomeBoard";
 import { ChatStream } from "./views/ChatStream";
 import { BotInput } from "./components/BotInput";
 
-export function BotDashboard() {
+export function BotDashboard(): JSX.Element {
   // 1. 获取剧本 (Store)
   const { messages, viewMode } = useBotStore();
   

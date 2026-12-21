@@ -29,14 +29,14 @@ import {
 } from "./validators";
 
 /** 统一释放 handler 内部调度资源，供 listen 在会话 teardown 时调用。 */
-export function disposeProviderCheckHandlers() {
+export function disposeProviderCheckHandlers(): void {
   disposeCheckPhaseScheduler();
 }
 
 /** 生命周期开始：validate → schedule，进入 checking 阶段 */
 // 不做 resolveRunDisposition 校验：此 handler 本身建立 current run，无前序 run_id 可比对。
 // 重复触发防护由上层 check.ts 的 checkInFlight 保证，属已知跨层依赖。
-export function handleStarted(payload: ProviderCheckStartedPayload) {
+export function handleStarted(payload: ProviderCheckStartedPayload): void {
   scheduleCheckStarted(payload.run_id, () =>
     dispatchChecking(payload.run_id, payload.trigger),
   );
@@ -53,7 +53,7 @@ const warnIgnoredRun = (
 };
 
 /** 单个 Provider 状态推送：validate → adapt → dispatch 批量更新 */
-export function handleProviderStatus(payload: ProviderStatusPayload) {
+export function handleProviderStatus(payload: ProviderStatusPayload): void {
   const disposition = resolveRunDisposition(payload.run_id);
   if (disposition !== "current") {
     warnIgnoredRun("provider-status", disposition, payload.run_id);
@@ -81,7 +81,7 @@ export function handleProviderStatus(payload: ProviderStatusPayload) {
 }
 
 /** 生命周期正常结束：validate → 按失败数量 schedule done / degraded → idle */
-export function handleCompleted(payload: ProviderCheckCompletedPayload) {
+export function handleCompleted(payload: ProviderCheckCompletedPayload): void {
   const disposition = resolveRunDisposition(payload.run_id);
   if (disposition !== "current") {
     warnIgnoredRun("completed", disposition, payload.run_id);
@@ -101,7 +101,7 @@ export function handleCompleted(payload: ProviderCheckCompletedPayload) {
 }
 
 /** 生命周期异常终止：validate → schedule failed → idle，per-provider issue 下沉 */
-export function handleFailed(payload: ProviderCheckFailedPayload) {
+export function handleFailed(payload: ProviderCheckFailedPayload): void {
   const disposition = resolveRunDisposition(payload.run_id);
   if (disposition === "stale") {
     warnIgnoredRun("failed", disposition, payload.run_id);

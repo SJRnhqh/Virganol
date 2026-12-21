@@ -1,4 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderCardBody.tsx
+import type { JSX } from "react";
+
 // 内部引用
 import type {
   ProviderCardBodyProps,
@@ -15,7 +17,7 @@ export const ProviderCardBody = ({
   form,
   errorMessage,
   connection,
-}: ProviderCardBodyProps) => {
+}: ProviderCardBodyProps): JSX.Element => {
   const contentPropsByState = {
     [PROVIDER_CARD_STATES.UNSET]: {
       cardState: PROVIDER_CARD_STATES.UNSET,

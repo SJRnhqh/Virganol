@@ -14,7 +14,9 @@ import { connectAndSaveProvider } from "@/features/bot/services";
 // - 需要通过 ref 或回调函数通知组件层进行焦点管理
 // 当前 0.0.1 版本不处理焦点，后续版本完善可访问性支持
 
-export const useProviderConnect = (providerId: ProviderId) => {
+export const useProviderConnect = (
+  providerId: ProviderId,
+): ((formData: ProviderFormData) => Promise<void>) => {
   return useCallback(
     async (formData: ProviderFormData) => {
       const store = useProviderCollectionStore.getState();

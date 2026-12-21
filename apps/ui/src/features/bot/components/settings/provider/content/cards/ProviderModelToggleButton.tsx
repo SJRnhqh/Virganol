@@ -1,5 +1,6 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderModelToggleButton.tsx
 // 外部依赖
+import type { JSX } from "react";
 import { Minus, Plus } from "lucide-react";
 
 // 内部引用
@@ -10,7 +11,7 @@ export const ProviderModelToggleButton = ({
   checked,
   role,
   onClick,
-}: ProviderModelToggleButtonProps) => {
+}: ProviderModelToggleButtonProps): JSX.Element => {
   return (
     <button
       type="button"
