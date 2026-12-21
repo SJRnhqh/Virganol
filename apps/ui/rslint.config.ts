@@ -1,4 +1,5 @@
 // apps/ui/rslint.config.ts
+import stylex from "@stylexjs/eslint-plugin";
 import { defineConfig, globalIgnores } from "@rslint/core";
 
 /** Rslint lint config.
@@ -7,6 +8,13 @@ import { defineConfig, globalIgnores } from "@rslint/core";
  */
 export default defineConfig([
   globalIgnores(["dist"]),
+  {
+    files: ["**/*.{ts,tsx}"],
+    plugins: { stylex },
+    rules: {
+      "stylex/no-conflicting-props": "error",
+    },
+  },
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: { parserOptions: { project: "./tsconfig.app.json" } },
@@ -127,6 +135,19 @@ export default defineConfig([
           },
         },
       ],
+    },
+  },
+  {
+    files: ["src/styles/**/*.ts", "src/features/**/styles/**/*.ts"],
+    plugins: { stylex },
+    rules: {
+      "stylex/enforce-extension": "error",
+      "stylex/no-legacy-contextual-styles": "error",
+      "stylex/no-nonstandard-styles": "error",
+      "stylex/no-unused": "error",
+      "stylex/sort-keys": "error",
+      "stylex/valid-shorthands": "error",
+      "stylex/valid-styles": "error",
     },
   },
   {

@@ -38,3 +38,6 @@
 - [x] Replaced the BotDashboard public export with an empty `SpiritView` under `features/bot/view`, including the "工作台的萃灵视图" JSDoc and a dedicated view barrel.
 - [x] Verified that no early chat prototype references remain and that the full UI lint and build pass without wiring `ModuleStage` to the new view yet.
 - [x] Added `apps/ui/src/features/bot/view/**` to the oxfmt allowlist so the new SpiritView and its barrel are covered by formatting checks.
+- [x] Migrated the five StyleX definition rules from ESLint to a dedicated RSLint third-party plugin entry while preserving the existing `src/styles` and `features/**/styles` scopes.
+- [x] Added global `stylex/no-conflicting-props` coverage plus `stylex/no-unused` and `stylex/enforce-extension` checks, with no violations found and no automatic fixes applied.
+- [x] Verified the final RSLint configuration across 223 files with 77 rules, alongside the full UI lint, Stylelint, and UI build.
