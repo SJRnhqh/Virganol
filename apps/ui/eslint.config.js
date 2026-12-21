@@ -31,8 +31,7 @@ const refinedFiles = [
   "src/lib/index.ts",
   "src/lib/events/**",
   "src/lib/platform/**",
-  "src/constants/index.ts",
-  "src/constants/modules.ts",
+  "src/constants/**",
   "src/types/**",
 ];
 

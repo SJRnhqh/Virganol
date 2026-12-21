@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Expand ESLint and oxfmt refinement coverage to all constants modules and format `SETTINGS_TABS` accordingly.
 - [x] Simplify `PanelBoard` to resolve the active panel through `SETTINGS_TABS`, remove redundant tab configuration wrappers, and delete the legacy custom scrollbar stylesheet.
 - [x] Move `SpiritPanel` into `features/bot/components/settings`, expose it through the feature barrel, and keep `LLMProviders` internal to the feature.
 - [x] Refine SettingsModal styling with fluid 70%/85% sizing, a 20px radius, inline 1200px perspective transforms, and redundant field cleanup after browser comparisons.
