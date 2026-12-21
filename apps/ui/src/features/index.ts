@@ -1,2 +1,2 @@
 // apps/ui/src/features/index.ts
-export { BotDashboard, LLMProviders, useProviderStartup } from "./bot";
+export { BotDashboard, SpiritPanel, useProviderStartup } from "./bot";

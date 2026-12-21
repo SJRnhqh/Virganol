@@ -1,5 +1,5 @@
-// apps/ui/src/components/settings/panels/SpiritPanel.tsx
-import { LLMProviders } from "@/features";
+// apps/ui/src/features/bot/components/settings/SpiritPanel.tsx
+import { LLMProviders } from "./provider";
 
 export const SpiritPanel = () => {
   return (

@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Move `SpiritPanel` into `features/bot/components/settings`, expose it through the feature barrel, and keep `LLMProviders` internal to the feature.
 - [x] Refine SettingsModal styling with fluid 70%/85% sizing, a 20px radius, inline 1200px perspective transforms, and redundant field cleanup after browser comparisons.
 - [x] Limit settings navigation and panel registration to implemented General and Spirit panels, replace ComingSoonPanel with GeneralPanel, and use a typed component map.
 - [x] Focus the native dialog container on open without scrolling and hide only its outline, preserving keyboard Tab navigation and control focus styles.

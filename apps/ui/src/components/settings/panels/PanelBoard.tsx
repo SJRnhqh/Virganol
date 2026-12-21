@@ -6,8 +6,8 @@ import { type PanelType, SETTINGS_TAB_CONFIGS } from "@/constants";
 import { cn } from "@/lib";
 import { useSettingsStore } from "@/store";
 import { settingsPanelBoardStyles } from "@/styles";
+import { SpiritPanel } from "@/features";
 import { GeneralPanel } from "./GeneralPanel";
-import { SpiritPanel } from "./SpiritPanel";
 
 const PANELS = {
   general: GeneralPanel,
