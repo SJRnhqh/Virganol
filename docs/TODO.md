@@ -37,3 +37,4 @@
 - [x] Removed the obsolete welcome and botinput theme tokens belonging to the early chat prototype.
 - [x] Replaced the BotDashboard public export with an empty `SpiritView` under `features/bot/view`, including the "工作台的萃灵视图" JSDoc and a dedicated view barrel.
 - [x] Verified that no early chat prototype references remain and that the full UI lint and build pass without wiring `ModuleStage` to the new view yet.
+- [x] Added `apps/ui/src/features/bot/view/**` to the oxfmt allowlist so the new SpiritView and its barrel are covered by formatting checks.
