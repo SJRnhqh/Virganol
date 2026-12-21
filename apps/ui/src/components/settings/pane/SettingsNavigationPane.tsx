@@ -13,7 +13,7 @@ import { SettingsTabItem } from "./SettingsTabItem";
 export function SettingsNavigationPane(): JSX.Element {
   const { root, label, tabs } = settingsNavigationPaneStyles;
 
-  return (
+  return ( // TBD: Dev
     <div {...props(root)}>
       <h2 {...props(label)}>Settings</h2>
 

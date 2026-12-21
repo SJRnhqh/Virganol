@@ -37,8 +37,8 @@ export const headerSharedStyles = create({
     },
   },
   icon: {
-    height: 16,
-    width: 16,
+    height: "1rem",
+    width: "1rem",
   },
 });
 

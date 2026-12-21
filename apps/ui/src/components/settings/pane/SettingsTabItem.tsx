@@ -19,7 +19,7 @@ export function SettingsTabItem({
 
   const { root, active } = settingsTabItemStyles;
 
-  return (
+  return ( // TBD: Dev
     <button
       {...props(defaultMarker(), root, isActive && active)}
       onClick={() => handleActivate(tabId)}

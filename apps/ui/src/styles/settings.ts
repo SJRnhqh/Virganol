@@ -41,20 +41,20 @@ export const settingsModalStyles = create({
  */
 export const settingsNavigationPaneStyles = create({
   root: {
-    paddingBlock: "1rem", // TBD
+    paddingBlock: "1rem",
     backgroundColor: colorTokens.settingsPaneBg,
     display: "flex",
     flexDirection: "column",
-    width: "20%", // TBD
+    width: "20%", // TBD: Dev
   },
   label: {
-    paddingInline: "1.5rem", // TBD
+    paddingInline: "1.5rem",
     color: colorTokens.settingsPaneFg,
-    marginBottom: "1rem", // TBD
+    marginBottom: "1rem",
   },
   tabs: {
-    gap: "0.375rem", // TBD
-    paddingInline: "0.75rem", // TBD
+    gap: "0.375rem",
+    paddingInline: "0.5rem",
     display: "grid",
   },
 });
@@ -65,10 +65,10 @@ export const settingsNavigationPaneStyles = create({
  */
 export const settingsTabItemStyles = create({
   root: {
-    borderRadius: "0.75rem", // TBD
-    gap: "0.75rem", // TBD
-    paddingBlock: "0.625rem", // TBD
-    paddingInline: "1rem", // TBD
+    borderRadius: "0.875rem",
+    gap: "0.5rem",
+    paddingBlock: "0.625rem",
+    paddingInline: "1rem",
     alignItems: "center",
     backgroundColor: {
       default: "transparent",
@@ -79,8 +79,8 @@ export const settingsTabItemStyles = create({
       ":hover": colorTokens.settingsPaneFg,
     },
     display: "flex",
-    fontSize: "0.875rem", // TBD
-    lineHeight: "1.25rem", // TBD
+    fontSize: "0.875rem",
+    lineHeight: "1.25rem",
   },
   active: {
     backgroundColor: colorTokens.settingsTabBgActive,
@@ -94,8 +94,8 @@ export const settingsTabItemStyles = create({
  */
 export const settingsTabItemIconStyles = create({
   icon: {
-    height: "1.125rem", // TBD
-    width: "1.125rem", // TBD
+    height: "1rem",
+    width: "1rem",
   },
 });
 

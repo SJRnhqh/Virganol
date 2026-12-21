@@ -6,15 +6,15 @@
 
 ## Current
 
-- [ ] Adapt shared settings content padding and compact layouts for normal and small windows; keep feature-owned panels out of scope and defer private hook cleanup.
+- [ ] Continue RSLint migration with 18 candidates: 16 TypeScript baseline rules (including the deferred `@typescript-eslint/ban-ts-comment` message-difference decision), `no-restricted-syntax`, and `react-hooks/exhaustive-deps`.
 
 ## Planned
 
-- [ ] Continue RSLint migration with 18 candidates: 16 TypeScript baseline rules (including the deferred `@typescript-eslint/ban-ts-comment` message-difference decision), `no-restricted-syntax`, and `react-hooks/exhaustive-deps`.
 - [ ] Revalidate three deferred TypeScript rules after RSLint runtime changes: `no-unsafe-function-type`, `no-wrapper-object-types`, and `explicit-module-boundary-types`.
 
 ## Completed
 
+- [x] Finalize Settings shell styling for normal windows, align shared icons to `1rem` and tab radii to `0.875rem`, and retain scoped `TBD: Dev` markers for compact pane/tab JSX and panel padding; keep feature-owned panels and private hook cleanup deferred.
 - [x] Merge `PanelBoard` into a single styled container, migrate `settingsPanelBg` to StyleX tokens, remove the duplicate `dockIconActive` token, and mark General content and padding for responsive follow-up.
 - [x] Move `GeneralPanel` into `panels/content`, expose it through a barrel, and keep it as a documented empty shell for future appearance and language settings.
 - [x] Expand ESLint and oxfmt refinement coverage to all constants modules and format `SETTINGS_TABS` accordingly.

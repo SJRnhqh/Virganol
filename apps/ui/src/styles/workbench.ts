@@ -92,8 +92,8 @@ export const dockItemStyles = create({
  */
 export const dockItemIconStyles = create({
   icon: {
-    height: 16,
-    width: 16,
+    height: "1rem",
+    width: "1rem",
   },
 });
 
