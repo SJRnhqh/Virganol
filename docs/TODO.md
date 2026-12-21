@@ -18,3 +18,6 @@
 - [x] Migrated `simple-import-sort/exports` from ESLint to RSLint for every `**/index.ts`, verified equivalent autofix behavior, and added the required `ESLintPlugin` type assertion.
 - [x] Sorted all barrel exports and normalized redundant comments, path headers, and the validators path typo while preserving the intended public API.
 - [x] Verified the final RSLint configuration across 223 files with 78 rules, alongside the full UI lint and build.
+- [x] Enabled `js.configs.recommended` and `ts.configs.recommended` in RSLint, removed five TypeScript and 44 JavaScript duplicate handwritten rules, and verified the five duplicate rules with targeted fixtures.
+- [x] Simplified ESLint to `tseslint.configs.base` plus React configurations, removed the JavaScript/TypeScript recommended presets and the long list of disabling overrides, while preserving TypeScript parsing and project-specific checks.
+- [x] Kept `no-undef` disabled and removed its temporary globals workaround; verified 223 files with 114 RSLint rules, the full UI lint, and the UI build.
