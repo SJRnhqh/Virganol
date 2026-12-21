@@ -1,18 +1,12 @@
 // apps/ui/src/components/settings/panels/PanelBoard.tsx
 import { props } from "@stylexjs/stylex";
-import type { ComponentType, JSX } from "react";
+import { createElement, type JSX } from "react";
 
-import { type PanelType, SETTINGS_TAB_CONFIGS } from "@/constants";
-import { cn } from "@/lib";
+import { SETTINGS_TABS } from "@/constants";
 import { useSettingsStore } from "@/store";
 import { settingsPanelBoardStyles } from "@/styles";
 import { SpiritPanel } from "@/features";
 import { GeneralPanel } from "./GeneralPanel";
-
-const PANELS = {
-  general: GeneralPanel,
-  spirit: SpiritPanel,
-} as const satisfies Record<PanelType, ComponentType>;
 
 /** Content panel of the settings.
  *
@@ -20,19 +14,17 @@ const PANELS = {
  */
 export function PanelBoard(): JSX.Element { // TBD
   const activeTab = useSettingsStore((state) => state.activeTab);
-  const currentTabInfo = SETTINGS_TAB_CONFIGS.find((t) => t.id === activeTab);
-  const ActivePanel = currentTabInfo ? PANELS[currentTabInfo.panelType] : null;
 
-  const { content, root } = settingsPanelBoardStyles;
-  const contentProps = props(content);
+  const { root, content } = settingsPanelBoardStyles;
 
   return (
     <div {...props(root)}>
-      <div
-        {...contentProps}
-        className={cn(contentProps.className, "settings-panel-scroll")}
-      >
-        {ActivePanel && <ActivePanel />}
+      <div {...props(content)}>
+        {createElement(
+          [GeneralPanel, SpiritPanel][
+            SETTINGS_TABS.findIndex((tabId) => tabId === activeTab)
+          ] ?? (() => null),
+        )}
       </div>
     </div>
   );
