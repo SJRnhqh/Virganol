@@ -1,6 +1,6 @@
 // apps/ui/src/features/bot/BotDashboard.tsx
 import type { JSX } from "react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/features/shared/lib";
 import { useBotStore } from "./store/useBotStore";
 import { WelcomeBoard } from "./views/WelcomeBoard";
 import { ChatStream } from "./views/ChatStream";

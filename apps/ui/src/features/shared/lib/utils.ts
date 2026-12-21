@@ -1,4 +1,4 @@
-// apps/ui/src/lib/utils.ts
+// apps/ui/src/features/shared/lib/utils.ts
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 

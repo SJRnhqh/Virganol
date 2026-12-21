@@ -1,6 +1,6 @@
 // apps/ui/src/features/bot/constants/provider/connection/animations.ts
 // 外部依赖
-import { connectIconVariants, rotatingIconVariants } from "@/lib";
+import { connectIconVariants, rotatingIconVariants } from "@/features/shared/lib";
 
 // 内部引用
 import type { ProviderCardState, ButtonAnimation } from "@/features/bot/types";

@@ -2,7 +2,7 @@
 import type { JSX } from "react";
 
 // 内部引用
-import { cn } from "@/lib";
+import { cn } from "@/features/shared/lib";
 import type { ProviderErrorPanelProps } from "@/features/bot/types";
 import { useProviderReset } from "@/features/bot/hooks";
 import { ProviderResetButton } from "./ProviderResetButton";

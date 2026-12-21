@@ -1,7 +1,7 @@
 // apps/ui/src/features/bot/components/AgentSelector.tsx
 import type { JSX } from "react";
 import { ChevronDown, Check } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/features/shared/lib";
 import { AGENTS, type AgentType } from "../types/agents";
 import { useAgentSelector } from "../hooks/useAgentSelector";
 

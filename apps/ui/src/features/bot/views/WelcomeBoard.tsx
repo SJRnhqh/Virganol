@@ -1,7 +1,7 @@
 // apps/ui/src/features/bot/views/WelcomeBoard.tsx
 import type { JSX } from "react";
 import { Bot, FlaskConical, Sparkles } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/features/shared/lib";
 
 export function WelcomeBoard(): JSX.Element {
   return (

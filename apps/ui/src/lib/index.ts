@@ -1,12 +1,4 @@
 // apps/ui/src/lib/index.ts
-export {
-  connectIconVariants,
-  phaseIconVariants,
-  providerButtonVariants,
-  pulseIconVariants,
-  refreshButtonVariants,
-  rotatingIconVariants,
-} from "./animations";
 export { withCurrentTarget } from "./events";
 export {
   closeWindow,
@@ -20,4 +12,3 @@ export {
   startWindowDragging,
   toggleWindowMaximize,
 } from "./platform";
-export { cn } from "./utils";

@@ -4,7 +4,7 @@ import type { JSX } from "react";
 import { Minus, Plus } from "lucide-react";
 
 // 内部引用
-import { cn } from "@/lib";
+import { cn } from "@/features/shared/lib";
 import type { ProviderModelToggleButtonProps } from "@/features/bot/types";
 
 export const ProviderModelToggleButton = ({

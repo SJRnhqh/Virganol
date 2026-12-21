@@ -14,6 +14,7 @@
 
 ## Completed
 
+- [x] Move `lib/utils` and all `lib/animations` modules into `features/shared/lib` with shared barrels, update all 13 consumers to import from `@/features/shared/lib`, and consolidate the remaining shell events/platform modules under the `apps/ui/src/lib/**` oxfmt allowlist.
 - [x] Consolidate the oxfmt allowlist into `apps/ui/src/components/**` now that the layer contains only shell components, with all 25 files passing format checks.
 - [x] Move `BaseExpandableMenu` from `components/base` to `features/shared/components`, expose it through shared feature barrels, and update `ProviderCard` to import it from `@/features/shared` without changing its implementation.
 - [x] Migrate `@typescript-eslint/explicit-module-boundary-types` to RSLint after confirming official full support and identical diagnostics across all 48 findings in 35 files; enable it globally, add the explicit return types, and remove the obsolete ESLint refinement scope.

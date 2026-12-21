@@ -1,4 +1,4 @@
-// apps/ui/src/lib/animations/providerButton.ts
+// apps/ui/src/features/shared/lib/animations/providerButton.ts
 import type { Variants } from "motion/react";
 
 /* === Provider Button 动画组 === */

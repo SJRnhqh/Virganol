@@ -3,7 +3,7 @@
 import { type JSX, useState } from "react";
 
 // 内部引用
-import { cn } from "@/lib";
+import { cn } from "@/features/shared/lib";
 import type { ProviderCardProps } from "@/features/bot/types";
 import { BaseExpandableMenu } from "@/features/shared";
 import { ProviderCardHeader } from "./ProviderCardHeader";

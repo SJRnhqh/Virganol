@@ -4,7 +4,7 @@ import type { JSX } from "react";
 import { Link, Zap, Key } from "lucide-react";
 
 // 内部引用
-import { cn } from "@/lib";
+import { cn } from "@/features/shared/lib";
 import type { ProviderConnectedPanelProps } from "@/features/bot/types";
 import {
   useProviderModels,

@@ -1,4 +1,4 @@
-// apps/ui/src/lib/animations/index.ts
+// apps/ui/src/features/shared/lib/animations/index.ts
 export { pulseIconVariants } from "./common";
 export {
   connectIconVariants,

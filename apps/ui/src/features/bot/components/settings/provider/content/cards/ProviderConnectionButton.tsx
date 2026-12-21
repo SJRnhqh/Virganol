@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { type JSX, useState } from "react";
 
 // 内部引用
-import { cn, providerButtonVariants } from "@/lib";
+import { cn, providerButtonVariants } from "@/features/shared/lib";
 import type { ProviderConnectionButtonProps } from "@/features/bot/types";
 import {
   PROVIDER_CARD_STATES,

@@ -10,7 +10,7 @@ import {
   phaseIconVariants,
   pulseIconVariants,
   refreshButtonVariants,
-} from "@/lib";
+} from "@/features/shared/lib";
 import { PROVIDER_CHECK_PHASES } from "@/features/bot/constants";
 import { PHASE_CLOUD_ICONS } from "@/features/bot/icons";
 import { useProviderCheckStore } from "@/features/bot/store";
