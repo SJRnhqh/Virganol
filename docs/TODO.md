@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Adapt panel content to dialog size, including compact navigation and responsive panel layouts; defer private hook cleanup.
+- [ ] Review shared settings content style fields and responsive behavior; keep feature-owned panels out of scope and defer private hook cleanup.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Move `GeneralPanel` into `panels/content`, expose it through a barrel, and keep it as a documented empty shell for future appearance and language settings.
 - [x] Expand ESLint and oxfmt refinement coverage to all constants modules and format `SETTINGS_TABS` accordingly.
 - [x] Simplify `PanelBoard` to resolve the active panel through `SETTINGS_TABS`, remove redundant tab configuration wrappers, and delete the legacy custom scrollbar stylesheet.
 - [x] Move `SpiritPanel` into `features/bot/components/settings`, expose it through the feature barrel, and keep `LLMProviders` internal to the feature.

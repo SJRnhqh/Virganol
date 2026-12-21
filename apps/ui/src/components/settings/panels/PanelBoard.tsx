@@ -6,7 +6,7 @@ import { SETTINGS_TABS } from "@/constants";
 import { useSettingsStore } from "@/store";
 import { settingsPanelBoardStyles } from "@/styles";
 import { SpiritPanel } from "@/features";
-import { GeneralPanel } from "./GeneralPanel";
+import { GeneralPanel } from "./content";
 
 /** Content panel of the settings.
  *
