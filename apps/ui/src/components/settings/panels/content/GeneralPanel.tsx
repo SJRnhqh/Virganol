@@ -4,4 +4,4 @@
  *
  * 通用设置面板。
  */
-export const GeneralPanel = () => null; // TBD: Dev
+export const GeneralPanel = (): null => null; // TBD: Dev

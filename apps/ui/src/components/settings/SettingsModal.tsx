@@ -44,7 +44,8 @@ export function SettingsModal(): JSX.Element | null {
  *
  * 协调动画挂载。
  */
-function useAnimatedPresence(isOpen: boolean) { // TBD: Private
+function useAnimatedPresence(isOpen: boolean) {
+  // TBD: Private
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [mounted, setMounted] = useState(isOpen);
 

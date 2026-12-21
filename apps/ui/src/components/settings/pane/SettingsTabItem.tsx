@@ -11,15 +11,14 @@ import { settingsTabItemIcons } from "@/icons";
  *
  * 设置页签项。
  */
-export function SettingsTabItem({
-  tabId,
-}: SettingsTabItemProps): JSX.Element {
+export function SettingsTabItem({ tabId }: SettingsTabItemProps): JSX.Element {
   const isActive = useSettingsStore((state) => state.activeTab === tabId);
   const handleActivate = useSettingsStore((state) => state.setTab);
 
   const { root, active } = settingsTabItemStyles;
 
-  return ( // TBD: Dev
+  return (
+    // TBD: Dev
     <button
       {...props(defaultMarker(), root, isActive && active)}
       onClick={() => handleActivate(tabId)}

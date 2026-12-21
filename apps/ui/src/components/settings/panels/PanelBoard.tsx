@@ -20,9 +20,8 @@ export function PanelBoard(): JSX.Element {
   return (
     <div {...props(root)}>
       {createElement(
-        [GeneralPanel, SpiritPanel][
-          SETTINGS_TABS.findIndex((tabId) => tabId === activeTab)
-        ] ?? (() => null),
+        [GeneralPanel, SpiritPanel][SETTINGS_TABS.findIndex((tabId) => tabId === activeTab)] ??
+          (() => null)
       )}
     </div>
   );

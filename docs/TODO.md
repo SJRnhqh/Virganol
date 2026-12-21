@@ -14,6 +14,7 @@
 
 ## Completed
 
+- [x] Expand ESLint and oxfmt refinement coverage to all Settings shell components, apply canonical formatting, and add the explicit empty-shell return type for `GeneralPanel`; keep base and feature-owned components outside this scope.
 - [x] Finalize Settings shell styling for normal windows, align shared icons to `1rem` and tab radii to `0.875rem`, and retain scoped `TBD: Dev` markers for compact pane/tab JSX and panel padding; keep feature-owned panels and private hook cleanup deferred.
 - [x] Merge `PanelBoard` into a single styled container, migrate `settingsPanelBg` to StyleX tokens, remove the duplicate `dockIconActive` token, and mark General content and padding for responsive follow-up.
 - [x] Move `GeneralPanel` into `panels/content`, expose it through a barrel, and keep it as a documented empty shell for future appearance and language settings.

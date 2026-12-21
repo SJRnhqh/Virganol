@@ -17,6 +17,7 @@
     "!apps/ui/src/components/index.ts",
     "!apps/ui/src/components/header/**",
     "!apps/ui/src/components/workbench/**",
+    "!apps/ui/src/components/settings/**",
     "!apps/ui/src/icons/**",
     "!apps/ui/src/hooks/**",
     "!apps/ui/src/store/**",
