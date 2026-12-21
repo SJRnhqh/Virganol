@@ -10,6 +10,7 @@
 
 ## Planned
 
+- [ ] Design and implement the SpiritView workbench interaction behind the new public view contract.
 - [ ] Audit the `cards/` directory as the core focus of the component-layer review.
 - [ ] Verify SpiritPanel and LLMProviders visual parity in the real settings window and resolve the retained `TBD` markers.
 - [ ] Refine the `features/bot` layer along its public entry points and dependency chains.
@@ -32,3 +33,7 @@
 - [x] Added the bilingual "供应商项" and "供应商卡片" JSDoc to `ProviderItem` and `ProviderCard`.
 - [x] Marked `ProviderItem` with a `TBD` for the upcoming cards-directory component review.
 - [x] Removed the redundant export-label comment from the cards barrel.
+- [x] Removed the early BotDashboard, welcome/chat views, input and agent-selector components, mock bot store, dedicated hooks, and agent UI configuration without changing the Provider settings or startup chains.
+- [x] Removed the obsolete welcome and botinput theme tokens belonging to the early chat prototype.
+- [x] Replaced the BotDashboard public export with an empty `SpiritView` under `features/bot/view`, including the "工作台的萃灵视图" JSDoc and a dedicated view barrel.
+- [x] Verified that no early chat prototype references remain and that the full UI lint and build pass without wiring `ModuleStage` to the new view yet.
