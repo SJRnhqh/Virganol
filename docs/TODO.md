@@ -10,7 +10,6 @@
 
 ## Planned
 
-- [ ] Restore LLMProviders item dividers without changing the components under `content/`.
 - [ ] Verify SpiritPanel and LLMProviders visual parity in the real settings window and resolve the retained `TBD` markers.
 - [ ] Refine the `features/bot` layer along its public entry points and dependency chains.
 - [ ] Refine the `features/shared` layer and clarify its shared contracts and dependency boundaries.
@@ -24,3 +23,8 @@
 - [x] Added the bilingual "萃灵供应商设置" JSDoc to `LLMProviders`.
 - [x] Migrated the LLMProviders root and list container styles to StyleX in `features/bot/styles/settings.ts` and exported them through `@/features/bot/styles`.
 - [x] Removed redundant export-label comments from the bot component barrels along the SpiritPanel and LLMProviders export chain.
+- [x] Added the bilingual "供应商标题" and "供应商列表" JSDoc to `ProviderTitle` and `ProviderList`.
+- [x] Migrated ProviderTitle styles to `providerTitleStyles`, including its status icon and refresh interaction states.
+- [x] Migrated ProviderList item dividers to `providerListStyles`, restoring separators for every non-last item.
+- [x] Ordered the title styles before the list styles in `features/bot/styles/settings.ts` and the bot style entry.
+- [x] Removed the redundant export-label comment from the provider content barrel.

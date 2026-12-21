@@ -48,3 +48,77 @@ export const llmProvidersStyles = create({ // TBD
     boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
   },
 });
+
+/** Provider title styles.
+ *
+ * 供应商标题样式。
+ */
+export const providerTitleStyles = create({ // TBD
+  root: {
+    paddingInline: "0.25rem",
+    alignItems: "center",
+    display: "flex",
+    justifyContent: "space-between",
+    marginBottom: "0.75rem",
+  },
+  title: {
+    fontSize: "1.125rem",
+    fontWeight: 700,
+    letterSpacing: "-0.025em",
+    lineHeight: "1.75rem",
+  },
+  controls: {
+    gap: "0.5rem",
+    alignItems: "center",
+    display: "flex",
+  },
+  phaseIcon: {
+    color: "color-mix(in oklab, var(--settings-panel-fg) 40%, transparent)",
+    height: "1.25rem",
+    width: "1.25rem",
+  },
+  refreshButton: {
+    padding: "0.25rem",
+    borderRadius: "0.375rem",
+    backgroundColor: {
+      default: "transparent",
+      ":disabled:hover": "transparent",
+      ":hover": "color-mix(in oklab, var(--settings-panel-fg) 8%, transparent)",
+    },
+    color: {
+      default: "color-mix(in oklab, var(--settings-panel-fg) 40%, transparent)",
+      ":disabled:hover": "color-mix(in oklab, var(--settings-panel-fg) 40%, transparent)",
+      ":hover": "color-mix(in oklab, var(--settings-panel-fg) 70%, transparent)",
+    },
+    cursor: {
+      default: "pointer",
+      ":disabled": "not-allowed",
+    },
+    opacity: {
+      default: 1,
+      ":disabled": 0.3,
+    },
+    transitionDuration: "150ms",
+    transitionProperty: "color, background-color, border-color, text-decoration-color, fill, stroke",
+    transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
+  },
+  refreshIcon: {
+    height: "1rem",
+    width: "1rem",
+  },
+});
+
+/** Provider list styles.
+ *
+ * 供应商列表样式。
+ */
+export const providerListStyles = create({ // TBD
+  item: {
+    borderBottomColor: "color-mix(in oklab, var(--settings-panel-border) 30%, transparent)",
+    borderBottomStyle: "solid",
+    borderBottomWidth: "1px",
+  },
+  lastItem: {
+    borderBottomWidth: 0,
+  },
+});
