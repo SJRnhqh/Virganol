@@ -82,7 +82,7 @@ export const dockItemStyles = create({
   },
   active: {
     backgroundColor: colorTokens.dockBgActive,
-    color: colorTokens.dockIconActive,
+    color: colorTokens.fg,
   },
 });
 

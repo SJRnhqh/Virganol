@@ -12,20 +12,18 @@ import { GeneralPanel } from "./content";
  *
  * 设置的内容面板。
  */
-export function PanelBoard(): JSX.Element { // TBD
+export function PanelBoard(): JSX.Element {
   const activeTab = useSettingsStore((state) => state.activeTab);
 
-  const { root, content } = settingsPanelBoardStyles;
+  const { root } = settingsPanelBoardStyles;
 
   return (
     <div {...props(root)}>
-      <div {...props(content)}>
-        {createElement(
-          [GeneralPanel, SpiritPanel][
-            SETTINGS_TABS.findIndex((tabId) => tabId === activeTab)
-          ] ?? (() => null),
-        )}
-      </div>
+      {createElement(
+        [GeneralPanel, SpiritPanel][
+          SETTINGS_TABS.findIndex((tabId) => tabId === activeTab)
+        ] ?? (() => null),
+      )}
     </div>
   );
 }

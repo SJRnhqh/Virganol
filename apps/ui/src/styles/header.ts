@@ -20,7 +20,7 @@ export const headerSharedStyles = create({
       default: colorTokens.headerIcon,
       ":hover": {
         default: null,
-        "@media (hover: hover)": colorTokens.headerIconHover,
+        "@media (hover: hover)": colorTokens.fg,
       },
     },
     display: "grid",
