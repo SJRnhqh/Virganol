@@ -10,13 +10,11 @@ import { LLMProviders } from "./provider";
  * 萃灵设置面板。
  */
 export const SpiritPanel = (): JSX.Element => {
-  const { root, frame } = spiritPanelStyles;
+  const { root } = spiritPanelStyles;
 
-  return ( // TBD
+  return (
     <div {...props(root)}>
-      <div {...props(frame)}>
-        <LLMProviders />
-      </div>
+      <LLMProviders />
     </div>
   );
 };

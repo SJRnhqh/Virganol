@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Focus on reviewing and refining the Spirit settings panel.
+- [ ] Review and refine the remaining Spirit provider settings content.
 
 ## Planned
 
@@ -15,6 +15,7 @@
 
 ## Completed
 
+- [x] Simplified the Spirit settings outer shell to one root container, removed redundant sizing and shadow, standardized its padding, radius, and dashed border, inlined the named border/background colors, removed their unused CSS token mappings, and verified the UI build.
 - [x] Migrated `simple-import-sort/exports` from ESLint to RSLint for every `**/index.ts`, verified equivalent autofix behavior, and added the required `ESLintPlugin` type assertion.
 - [x] Sorted all barrel exports and normalized redundant comments, path headers, and the validators path typo while preserving the intended public API.
 - [x] Verified the final RSLint configuration across 223 files with 78 rules, alongside the full UI lint and build.
