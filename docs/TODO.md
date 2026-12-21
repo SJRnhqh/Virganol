@@ -14,6 +14,7 @@
 
 ## Completed
 
+- [x] Consolidate the oxfmt allowlist into `apps/ui/src/components/**` now that the layer contains only shell components, with all 25 files passing format checks.
 - [x] Move `BaseExpandableMenu` from `components/base` to `features/shared/components`, expose it through shared feature barrels, and update `ProviderCard` to import it from `@/features/shared` without changing its implementation.
 - [x] Migrate `@typescript-eslint/explicit-module-boundary-types` to RSLint after confirming official full support and identical diagnostics across all 48 findings in 35 files; enable it globally, add the explicit return types, and remove the obsolete ESLint refinement scope.
 - [x] Expand ESLint and oxfmt refinement coverage to all Settings shell components, apply canonical formatting, and add the explicit empty-shell return type for `GeneralPanel`; keep base and feature-owned components outside this scope.
