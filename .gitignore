@@ -57,3 +57,6 @@ bin/
 # Local resources
 dev/resources/logos/
 dev/resources/plugins/
+
+# RStack
+.rstack/

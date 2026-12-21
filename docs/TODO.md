@@ -24,3 +24,5 @@
 - [x] Proved ESLint/RSLint diagnostic equivalence for import declarations, empty statements, dynamic imports, named/all export attributes, and valid re-exports, including matching messages and source locations with no false positives.
 - [x] Migrated index-specific `no-restricted-syntax` checks to RSLint, removed duplicate ESLint barrel and shared-syntax coverage while preserving non-barrel checks, and added the bilingual `Index barrel syntax rules` JSDoc.
 - [x] Verified the migrated syntax configuration across 223 files with 115 RSLint rules, the full UI lint, and the UI build.
+- [x] Started the RStack fmt migration by moving `semi` from oxfmt to `apps/ui/rstack.config.ts`, adding a view-only `ignorePatterns` whitelist, and confirming that only the two view files are checked.
+- [x] Installed `rstack` in the UI package, added `.rstack/` to `.gitignore`, and verified oxfmt/RStack formatting checks, the full UI lint, and the UI build.

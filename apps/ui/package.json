@@ -46,6 +46,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "rstack": "^0.10.2",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.15.0",
     "stylelint": "^18.2.0",
