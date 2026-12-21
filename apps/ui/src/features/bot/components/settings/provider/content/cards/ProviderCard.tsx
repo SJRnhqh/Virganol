@@ -5,7 +5,7 @@ import { type JSX, useState } from "react";
 // 内部引用
 import { cn } from "@/lib";
 import type { ProviderCardProps } from "@/features/bot/types";
-import { BaseExpandableMenu } from "@/components/base/BaseExpandableMenu";
+import { BaseExpandableMenu } from "@/features/shared";
 import { ProviderCardHeader } from "./ProviderCardHeader";
 import { ProviderCardBody } from "./ProviderCardBody";
 

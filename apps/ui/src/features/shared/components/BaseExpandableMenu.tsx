@@ -1,4 +1,4 @@
-// apps/ui/src/components/base/BaseExpandableMenu.tsx
+// apps/ui/src/features/shared/components/BaseExpandableMenu.tsx
 import { ChevronDown } from "lucide-react";
 import { type JSX, useId, useState } from "react";
 
