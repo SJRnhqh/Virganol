@@ -22,5 +22,6 @@
 - [x] Move the existing `updateEnabledModels` implementation into `services/api/provider/update.ts` without changing its behavior.
 - [x] Migrate `update_enabled_models` to the generated command and rename the hook to `useUpdateEnabledModels` for command consistency.
 - [x] Extend generated bindings to `connect_and_save_provider` on the backend and regenerate the TypeScript contract.
+- [x] Remove the handwritten `UpdateEnabledModelsPayload` and `UpdateEnabledModelsResponse` contract types.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.

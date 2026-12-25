@@ -14,7 +14,3 @@ export type {
 } from "./events";
 export type { ProviderRecord } from "./record";
 export type { MutationResponse } from "./response";
-export type {
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
-} from "./update";

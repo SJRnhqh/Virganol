@@ -11,8 +11,6 @@ export type {
   ProviderCheckTrigger,
   ProviderIssue,
   ProviderStatusPayload,
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
 } from "./contract";
 export type {
   ButtonAnimation,

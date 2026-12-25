@@ -44,8 +44,6 @@ export type {
   ProviderState,
   ProviderStatusPayload,
   TerminalPhase,
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
   WithProviderConnection,
   WithProviderForm,
   WithProviderId,
