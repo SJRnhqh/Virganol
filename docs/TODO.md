@@ -14,6 +14,7 @@
 
 - [x] Rebase onto `feat/spirit` after the contract generation pilot (#57) was merged.
 - [x] Align `@tauri-apps/api` with `tauri` 2.13.
+- [x] Remove the redundant `@tauri-apps/api` declaration from `apps/desktop` after verifying dev startup and UI build without it.
 - [x] Call the generated `commands.resetProvider` from `services/api/provider/reset.ts` and consume its result-shaped return value in `useProviderReset`.
 - [x] Keep the API layer as a thin generated-command wrapper and let the reset hook consume the generated result directly.
 - [x] Export the generated `ProviderId` through the shared barrels.
