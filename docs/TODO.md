@@ -21,5 +21,6 @@
 
 - [x] Rebase onto `feat/spirit` after the reset contract migration (#58) was merged.
 - [x] Extend generated bindings to `update_enabled_models` on the backend and regenerate the TypeScript contract.
+- [x] Move the existing `updateEnabledModels` implementation into `services/api/provider/update.ts` without changing its behavior.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.

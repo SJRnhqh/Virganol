@@ -5,12 +5,10 @@ import type {
   ConnectAndSaveProviderResponse,
   ConnectAndSaveProviderPayload,
   MutationResponse,
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
 } from "@/features/bot/types";
 
 // ============ 装饰器工厂：统一错误处理和日志 ============
-const withErrorHandling = <TPayload, TResponse extends MutationResponse>(
+export const withErrorHandling = <TPayload, TResponse extends MutationResponse>(
   command: string,
   preparePayload: (input: TPayload) => Record<string, unknown>,
   getOperationName: (input: TPayload) => string,
@@ -64,20 +62,4 @@ export const connectAndSaveProvider = withErrorHandling<
     enabledModels: [],
     error,
   }),
-);
-
-/** 更新某个 Provider 的 enabled_models */
-export const updateEnabledModels = withErrorHandling<
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse
->(
-  "update_enabled_models",
-  (input) => ({
-    payload: {
-      providerId: input.providerId,
-      enabledModels: input.enabledModels,
-    },
-  }),
-  (input) => `update_enabled_models ${input.providerId}`,
-  (error) => ({ success: false, error }),
 );
