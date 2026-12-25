@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Verify the reset flow end to end for both success and failure.
+- [ ] Update dependencies where practical and verify the application.
 
 ## Planned
 
@@ -19,3 +19,5 @@
 - [x] Keep the API layer as a thin generated-command wrapper and let the reset hook consume the generated result directly.
 - [x] Export the generated `ProviderId` through the shared barrels.
 - [x] Remove the handwritten `reset_provider` contract types.
+- [x] Verify the reset flow end to end for both success and failure.
+- [x] Update low-risk dependencies and verify UI build, lint, and formatting.
