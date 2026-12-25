@@ -18,3 +18,5 @@
 - [ ] Update ROADMAP and close out the branch.
 
 ## Completed
+
+- [x] Update the README pnpm badge to match the workspace package manager version.
