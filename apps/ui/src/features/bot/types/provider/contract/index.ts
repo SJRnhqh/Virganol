@@ -13,7 +13,6 @@ export type {
   ProviderStatusPayload,
 } from "./events";
 export type { ProviderRecord } from "./record";
-export type { ResetProviderResponse } from "./reset";
 export type { MutationResponse } from "./response";
 export type {
   UpdateEnabledModelsPayload,
