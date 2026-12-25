@@ -1,11 +1,7 @@
 // apps/ui/src/features/bot/services/api/provider/crud.ts
 import { invoke } from "@tauri-apps/api/core";
 
-import type {
-  ConnectAndSaveProviderResponse,
-  ConnectAndSaveProviderPayload,
-  MutationResponse,
-} from "@/features/bot/types";
+import type { MutationResponse } from "@/features/bot/types";
 
 // ============ 装饰器工厂：统一错误处理和日志 ============
 export const withErrorHandling = <TPayload, TResponse extends MutationResponse>(
@@ -39,27 +35,3 @@ export const withErrorHandling = <TPayload, TResponse extends MutationResponse>(
     }
   };
 };
-
-// ============ Provider CRUD 操作 ============
-
-/** 接入新 Provider：健康检查 + 成功则持久化 */
-export const connectAndSaveProvider = withErrorHandling<
-  ConnectAndSaveProviderPayload,
-  ConnectAndSaveProviderResponse
->(
-  "connect_and_save_provider",
-  (input) => ({
-    payload: {
-      providerId: input.providerId,
-      key: input.key,
-      ...(input.url && { url: input.url }),
-    },
-  }),
-  (input) => `connect_and_save ${input.providerId}`,
-  (error) => ({
-    success: false,
-    availableModels: [],
-    enabledModels: [],
-    error,
-  }),
-);

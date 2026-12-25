@@ -3,6 +3,6 @@ export {
   triggerProviderManualRefresh,
   triggerProviderStartupCheck,
 } from "./check";
-export { connectAndSaveProvider } from "./crud";
+export { connectAndSaveProvider } from "./connect";
 export { resetProvider } from "./reset";
 export { updateEnabledModels } from "./update";
