@@ -1,11 +1,9 @@
 // apps/ui/src/features/bot/services/index.ts
-// 导出内容
-
 export {
-  triggerProviderStartupCheck,
-  triggerProviderManualRefresh,
   connectAndSaveProvider,
   resetProvider,
+  triggerProviderManualRefresh,
+  triggerProviderStartupCheck,
   updateEnabledModels,
 } from "./api";
 export { registerCheckListeners } from "./events";

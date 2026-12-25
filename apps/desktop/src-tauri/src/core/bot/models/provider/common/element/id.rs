@@ -1,11 +1,12 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/common/element/id.rs
 use serde::{Deserialize, Serialize};
+use specta::Type;
 use std::fmt::{Display, Formatter, Result};
 
 /// Provider identifier shared by commands, storage, and events.
 ///
 /// 命令、存储和事件共用的供应商标识。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, Type)]
 pub(in crate::core::bot) enum ProviderId {
     /// Local Ollama provider identifier.
     ///

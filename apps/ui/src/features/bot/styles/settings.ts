@@ -5,24 +5,14 @@ import { create } from "@stylexjs/stylex";
  *
  * 萃灵设置面板样式。
  */
-export const spiritPanelStyles = create({ // TBD
+export const spiritPanelStyles = create({
   root: {
-    marginInline: "auto",
-    height: "100%",
-    maxWidth: "56rem",
-    width: "100%",
-  },
-  frame: {
-    padding: {
-      default: "0.75rem",
-      "@media (min-width: 40rem)": "1rem",
-    },
-    borderColor: "color-mix(in oklab, var(--settings-panel-border) 60%, transparent)",
-    borderRadius: "1rem",
+    padding: "1rem",
+    borderColor: "color-mix(in oklab, #e3bd8d 60%, transparent)", // TBD: 鹿角棕（Antlers Brown）
+    borderRadius: "0.875rem",
     borderStyle: "dashed",
-    borderWidth: "2px",
-    backgroundColor: "var(--settings-panel-outer-bg)",
-    boxShadow: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+    borderWidth: "1px",
+    backgroundColor: "#f9f1db", // TBD: 蚌肉白（Clam Meat White）
   },
 });
 
@@ -39,7 +29,7 @@ export const llmProvidersStyles = create({ // TBD
     width: "100%",
   },
   list: {
-    borderColor: "color-mix(in oklab, var(--settings-panel-border) 20%, transparent)",
+    borderColor: "color-mix(in oklab, #e3bd8d 20%, transparent)", // 鹿角棕（Antlers Brown）
     borderRadius: "0.5rem",
     borderStyle: "solid",
     borderWidth: "1px",
@@ -114,7 +104,7 @@ export const providerTitleStyles = create({ // TBD
  */
 export const providerListStyles = create({ // TBD
   item: {
-    borderBottomColor: "color-mix(in oklab, var(--settings-panel-border) 30%, transparent)",
+    borderBottomColor: "color-mix(in oklab, #e3bd8d 30%, transparent)", // 鹿角棕（Antlers Brown）
     borderBottomStyle: "solid",
     borderBottomWidth: "1px",
   },

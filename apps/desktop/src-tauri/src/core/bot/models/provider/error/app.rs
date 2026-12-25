@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/error/app.rs
 use serde::Serialize;
+use specta::Type;
 
 use super::super::super::super::super::AppError;
 use super::{ProviderError, ProviderErrorCode, ProviderErrorDetails};
@@ -7,7 +8,7 @@ use super::{ProviderError, ProviderErrorCode, ProviderErrorDetails};
 /// Application boundary error for the Provider subject reality.
 ///
 /// 供应商主体实在的应用边界错误类型。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(transparent)]
 pub(crate) struct ProviderAppError(
     /// Application error projected from a provider failure.

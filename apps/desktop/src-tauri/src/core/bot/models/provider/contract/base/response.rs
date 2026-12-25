@@ -1,10 +1,11 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/contract/base/response.rs
 use serde::Serialize;
+use specta::Type;
 
 /// Internal generic success response envelope for Provider commands.
 ///
 /// 供应商命令的内部通用成功响应包裹。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 pub(in crate::core::bot::models::provider::contract) struct ProviderCommandResponse<T = ()> {
     /// Optional operation-specific success data.
     ///

@@ -11,8 +11,6 @@
     --settings-outlay: var(--color-transparent);
 
     /* Panel设置 */
-    --settings-panel-border: var(--color-lujiaozong);
-    --settings-panel-outer-bg: var(--color-bengroubai);
     --settings-panel-inner-bg: var(--color-juleibai);
     --settings-panel-fg: var(--color-qiaomaizong);
     --settings-panel-check: var(--color-qinglv);

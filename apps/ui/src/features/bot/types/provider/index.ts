@@ -1,70 +1,59 @@
 // apps/ui/src/features/bot/types/provider/index.ts
-// 导出内容
-
-// ── Provider 标识与定义 ──
 export type { ProviderId } from "./common";
-
-// ── Provider 契约类型 ──
 export type {
+  ConnectAndSaveProviderPayload,
+  ConnectAndSaveProviderResponse,
   MutationResponse,
-  ProviderIssue,
+  ProviderCheckCompletedPayload,
   ProviderCheckEvent,
+  ProviderCheckFailedPayload,
+  ProviderCheckStartedPayload,
   ProviderCheckTrigger,
+  ProviderIssue,
   ProviderStatusPayload,
   ResetProviderResponse,
   UpdateEnabledModelsPayload,
   UpdateEnabledModelsResponse,
-  ProviderCheckFailedPayload,
-  ProviderCheckStartedPayload,
-  ProviderCheckCompletedPayload,
-  ConnectAndSaveProviderPayload,
-  ConnectAndSaveProviderResponse,
 } from "./contract";
-
-// ── Provider 状态类型 ──
 export type {
-  ProviderState,
-  ProviderFormData,
-  ProviderCardState,
-  ProviderCheckPhase,
-  TerminalPhase,
-  CheckTerminalPhase,
-  ProviderModelState,
-  ProviderCheckState,
-  ProviderBatchUpdates,
-  ProviderCollectionState,
-} from "./state";
-
-// ── Provider UI Props ──
-export type {
-  ProviderEditableState,
-  ProviderFailedState,
-  WithProviderId,
-  WithProviderForm,
-  ProviderInfo,
-  ProviderFormProps,
-  ProviderErrorPanelProps,
-  ProviderCardProps,
-  ProviderCardContentProps,
-  ProviderCardContentPropsByState,
-  ProviderCardActionsProps,
-  ProviderCardActionsPropsByState,
-  ProviderCardHeaderProps,
-  ProviderCardBodyProps,
-  ProviderButtonAction,
-  ProviderConnectionButtonProps,
-  ProviderModelToggleButtonProps,
-  ProviderResetButtonProps,
-  ProviderConnectionInfo,
-  ProviderConnectedPanelProps,
-  WithProviderConnection,
-} from "./props";
-
-// ── Provider 自定义类型 ──
-export type {
+  ButtonAnimation,
+  DualIconButton,
   IconSlot,
   ProviderFormField,
   ProviderFormVariantConfig,
-  DualIconButton,
-  ButtonAnimation,
 } from "./custom";
+export type {
+  ProviderButtonAction,
+  ProviderCardActionsProps,
+  ProviderCardActionsPropsByState,
+  ProviderCardBodyProps,
+  ProviderCardContentProps,
+  ProviderCardContentPropsByState,
+  ProviderCardHeaderProps,
+  ProviderCardProps,
+  ProviderConnectedPanelProps,
+  ProviderConnectionButtonProps,
+  ProviderConnectionInfo,
+  ProviderEditableState,
+  ProviderErrorPanelProps,
+  ProviderFailedState,
+  ProviderFormProps,
+  ProviderInfo,
+  ProviderModelToggleButtonProps,
+  ProviderResetButtonProps,
+  WithProviderConnection,
+  WithProviderForm,
+  WithProviderId,
+} from "./props";
+export type {
+  CheckTerminalPhase,
+  ProviderBatchUpdates,
+  ProviderCardState,
+  ProviderCheckPhase,
+  ProviderCheckState,
+  ProviderCollectionState,
+  ProviderFormData,
+  ProviderModelState,
+  ProviderState,
+  TerminalPhase,
+} from "./state";

@@ -92,6 +92,7 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 - [ ] 完善 [TypeScript 代码规范](rules/typescript-code-style.md) 的 JSDoc、路径头和扫描范围。补齐行内注释约定，明确 config 文件纳入扫描、HTML/JSON 排除；正式发布品牌图标落地前清理占位 favicon/title
 - [ ] 首次正式发布前明确应用 identifier 与 keyring namespace 变更后的配置、密钥迁移或重置策略（`com.virganol.app` → `com.virganol`，`com.virganol.app.provider` → `com.virganol.provider`）；当前不要求已有开发安装自动迁移
 - [ ] 首次正式发布前明确支持的 OS/WebView 版本范围，并验证 Windows/Linux、较旧 WebView 与签名发布打包；当前原生打包检查仅覆盖 macOS arm64 debug
+- [ ] 审查并完善 Spirit 设置面板中剩余的供应商设置内容（外层壳层已完成精简）
 - [ ] 前端状态转换验证（`useProviderCollectionStore` 防御性编程）
 - [ ] 表单输入验证（URL 格式检查 / 必填字段提示 / 错误状态视觉反馈）
 - [ ] 请求取消机制（AbortController 防止内存泄漏）
@@ -111,6 +112,8 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 #### 6.6 测试覆盖与质量门禁
 
 - [x] 依赖更新分批推进（范围内依赖及 Rsbuild、ESLint、Stylelint、commitlint、oxfmt、framer-motion、@lobehub/icons 6、TypeScript 6 等已更新；CI 已补 Rust 缓存并拆分 Go、Rust、UI 并行任务）。未使用的 node 画布、终端、PTY/SSH 原型及 xyflow、xterm、portable-pty、ssh2 已清理。TypeScript 7 待 typescript-eslint 支持；后续按新依赖版本滚动验证
+- [ ] 复查并更新过期依赖
+- [ ] 梳理并整理开发文档
 - [ ] 在 `dev/scripts/ts/comments/` 建立基于 comment-parser 的 TS 注释检查器并接入 `dev/scripts/ts/test.mjs`。现有仅中文文档注释先报告，再随规范扫描切换为强制门禁
 - [x] 接入 RSLint 并升级至 0.11.1，Rsbuild 与 Tailwind 插件同步升级并完成验证
 - [x] 按官方 full support 与等价探针完成 Core、import、TypeScript 和 Hooks 候选的阶段性迁移；`explicit-module-boundary-types` 已全量启用并补齐显式返回类型
@@ -124,6 +127,13 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 - [ ] Comments 规则收口：完成 Outer Line Doc、Inner Doc 与 Explanatory Comments 的源码审计、规则实现和文档定稿
 - [x] Re-export visibility contract 基线：完成配置、链路校验与测试入口
 - [ ] Visibility 质量门禁扩展：在现有 re-export contract 基础上覆盖模块项与关联项，补齐 `syn` 结构检查、测试、仓库 audit 和文档定稿
+
+#### 6.7 前后端契约生成
+
+- [x] 以 `reset_provider` 链路试点由 Rust 生成前端契约：相关类型派生 `specta::Type`，`invoke.rs` 声明导出命令，`container/contract.rs` 仅在调试构建启动时通过 Tauri Specta 导出 `bindings.ts`；生成文件入库并排除在 ESLint 与 RSLint 之外，发布构建不含导出逻辑
+- [ ] 将生成契约扩展到其余 Provider 命令，并让命令注册与契约导出共用同一份命令清单，取代 `generate_handler!`
+- [ ] 前端 `reset_provider` 调用与手写契约类型迁移到生成的 bindings
+- [ ] `@tauri-apps/api` 升级对齐 `tauri` 2.13，消除 `pnpm dev` 报告的 Tauri 版本不一致
 
 ## 首版发布后
 
