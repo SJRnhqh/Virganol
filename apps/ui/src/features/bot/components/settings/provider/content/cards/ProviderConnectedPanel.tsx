@@ -1,9 +1,8 @@
 // apps/ui/src/features/bot/components/settings/provider/content/cards/ProviderConnectedPanel.tsx
-// 外部依赖
 import type { JSX } from "react";
 import { Link, Zap, Key } from "lucide-react";
 
-// 内部引用
+import type { ProviderId } from "@/features/shared";
 import { cn } from "@/features/shared/lib";
 import type { ProviderConnectedPanelProps } from "@/features/bot/types";
 import {
@@ -20,7 +19,7 @@ export const ProviderConnectedPanel = ({
 }: ProviderConnectedPanelProps): JSX.Element => {
   const { modelItems, allSelected } = useProviderModels(provider.id);
   const { toggleSingle, toggleAll } = useToggleModels(provider.id);
-  const reset = useProviderReset(provider.id);
+  const reset = useProviderReset(provider.id as ProviderId);
 
   return (
     <div className="pb-2 pl-1 pt-0">

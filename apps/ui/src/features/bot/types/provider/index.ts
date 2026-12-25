@@ -11,7 +11,6 @@ export type {
   ProviderCheckTrigger,
   ProviderIssue,
   ProviderStatusPayload,
-  ResetProviderResponse,
   UpdateEnabledModelsPayload,
   UpdateEnabledModelsResponse,
 } from "./contract";

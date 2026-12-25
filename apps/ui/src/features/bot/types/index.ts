@@ -43,7 +43,6 @@ export type {
   ProviderResetButtonProps,
   ProviderState,
   ProviderStatusPayload,
-  ResetProviderResponse,
   TerminalPhase,
   UpdateEnabledModelsPayload,
   UpdateEnabledModelsResponse,
