@@ -12,6 +12,12 @@ export const commands = {
 	 * 在命令边界处理供应商重置。
 	 */
 	resetProvider: (payload: ResetProviderRequest_Deserialize, options?: InvokeOptions) => typedError<ResetProviderResponse_Serialize, ProviderAppError_Serialize>(__TAURI_INVOKE("reset_provider", { payload }, options)),
+	/**
+	 * Handles enabled model updates at the command boundary.
+	 * 
+	 * 在命令边界处理启用模型更新。
+	 */
+	updateEnabledModels: (payload: UpdateEnabledModelsRequest_Deserialize, options?: InvokeOptions) => typedError<UpdateEnabledModelsResponse_Serialize, ProviderAppError_Serialize>(__TAURI_INVOKE("update_enabled_models", { payload }, options)),
 };
 
 /** Built-in Tauri events */
@@ -391,6 +397,107 @@ ProviderCommandResponse_Deserialize;
  *  重置供应商的响应。
  */
 export type ResetProviderResponse_Serialize = 
+/**
+ *  Generic command response envelope.
+ * 
+ *  通用命令响应包裹。
+ */
+ProviderCommandResponse_Serialize;
+
+/**
+ *  Request for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求。
+ */
+export type UpdateEnabledModelsRequest = UpdateEnabledModelsRequest_Serialize | UpdateEnabledModelsRequest_Deserialize;
+
+/**
+ *  Request data for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求数据。
+ */
+export type UpdateEnabledModelsRequestData = UpdateEnabledModelsRequestData_Serialize | UpdateEnabledModelsRequestData_Deserialize;
+
+/**
+ *  Request data for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求数据。
+ */
+export type UpdateEnabledModelsRequestData_Deserialize = {
+	/**
+	 *  Model identifiers to persist as enabled for the target provider.
+	 * 
+	 *  要为目标供应商持久化为启用状态的模型标识列表。
+	 */
+	enabledModels?: string[],
+};
+
+/**
+ *  Request data for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求数据。
+ */
+export type UpdateEnabledModelsRequestData_Serialize = {
+	/**
+	 *  Model identifiers to persist as enabled for the target provider.
+	 * 
+	 *  要为目标供应商持久化为启用状态的模型标识列表。
+	 */
+	enabledModels: string[],
+};
+
+/**
+ *  Request for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求。
+ */
+export type UpdateEnabledModelsRequest_Deserialize = 
+/**
+ *  Generic command request envelope.
+ * 
+ *  通用命令请求包裹。
+ */
+ProviderCommandRequest_Deserialize<UpdateEnabledModelsRequestData_Deserialize>;
+
+/**
+ *  Request for updating enabled models.
+ * 
+ *  更新已启用模型列表的请求。
+ */
+export type UpdateEnabledModelsRequest_Serialize = 
+/**
+ *  Generic command request envelope.
+ * 
+ *  通用命令请求包裹。
+ */
+ProviderCommandRequest_Serialize<UpdateEnabledModelsRequestData_Serialize>;
+
+/**
+ *  Response for updating enabled models.
+ * 
+ *  更新已启用模型列表的响应。
+ */
+export type UpdateEnabledModelsResponse = UpdateEnabledModelsResponse_Serialize | UpdateEnabledModelsResponse_Deserialize;
+
+/**
+ *  Response for updating enabled models.
+ * 
+ *  更新已启用模型列表的响应。
+ */
+export type UpdateEnabledModelsResponse_Deserialize = 
+/**
+ *  Generic command response envelope.
+ * 
+ *  通用命令响应包裹。
+ */
+ProviderCommandResponse_Deserialize;
+
+/**
+ *  Response for updating enabled models.
+ * 
+ *  更新已启用模型列表的响应。
+ */
+export type UpdateEnabledModelsResponse_Serialize = 
 /**
  *  Generic command response envelope.
  * 

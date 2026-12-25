@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/contract/manager/update.rs
 use serde::{Deserialize, Serialize};
+use specta::Type;
 
 use super::super::super::ProviderId;
 use super::super::{ProviderCommandRequest, ProviderCommandResponse};
@@ -7,7 +8,7 @@ use super::super::{ProviderCommandRequest, ProviderCommandResponse};
 /// Request data for updating enabled models.
 ///
 /// 更新已启用模型列表的请求数据。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub(in crate::core::bot) struct UpdateEnabledModelsRequestData {
     /// Model identifiers to persist as enabled for the target provider.
@@ -29,7 +30,7 @@ impl UpdateEnabledModelsRequestData {
 /// Request for updating enabled models.
 ///
 /// 更新已启用模型列表的请求。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(transparent)]
 pub(crate) struct UpdateEnabledModelsRequest(
     /// Generic command request envelope.
@@ -52,7 +53,7 @@ impl UpdateEnabledModelsRequest {
 /// Response for updating enabled models.
 ///
 /// 更新已启用模型列表的响应。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(transparent)]
 pub(crate) struct UpdateEnabledModelsResponse(
     /// Generic command response envelope.
