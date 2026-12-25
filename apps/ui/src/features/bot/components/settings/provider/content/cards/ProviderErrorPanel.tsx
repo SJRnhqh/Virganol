@@ -1,7 +1,7 @@
 // apps/ui/src/features/bot/components/forms/ProviderErrorPanel.tsx
 import type { JSX } from "react";
 
-// 内部引用
+import type { ProviderId } from "@/features/shared";
 import { cn } from "@/features/shared/lib";
 import type { ProviderErrorPanelProps } from "@/features/bot/types";
 import { useProviderReset } from "@/features/bot/hooks";
@@ -11,7 +11,7 @@ export const ProviderErrorPanel = ({
   provider,
   errorMessage,
 }: ProviderErrorPanelProps): JSX.Element => {
-  const handleReset = useProviderReset(provider.id);
+  const handleReset = useProviderReset(provider.id as ProviderId);
   const displayMessage = errorMessage || "An unknown error occurred";
 
   return (

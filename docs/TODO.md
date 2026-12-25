@@ -6,15 +6,16 @@
 
 ## Current
 
-- [ ] Call the generated `commands.resetProvider` from `services/api/provider/crud.ts` and handle its result-shaped return value.
+- [ ] Remove the handwritten `reset_provider` contract types.
 
 ## Planned
 
-- [ ] Settle how the API layer adapts generated results for the existing hooks.
-- [ ] Remove the handwritten `reset_provider` contract types.
 - [ ] Verify the reset flow end to end for both success and failure.
 
 ## Completed
 
 - [x] Rebase onto `feat/spirit` after the contract generation pilot (#57) was merged.
 - [x] Align `@tauri-apps/api` with `tauri` 2.13.
+- [x] Call the generated `commands.resetProvider` from `services/api/provider/reset.ts` and consume its result-shaped return value in `useProviderReset`.
+- [x] Keep the API layer as a thin generated-command wrapper and let the reset hook consume the generated result directly.
+- [x] Export the generated `ProviderId` through the shared barrels.

@@ -1,16 +1,12 @@
 // apps/ui/src/features/bot/services/api/provider/crud.ts
-// 外部依赖
 import { invoke } from "@tauri-apps/api/core";
 
-// 内部引用
 import type {
   ConnectAndSaveProviderResponse,
   ConnectAndSaveProviderPayload,
   MutationResponse,
-  ResetProviderResponse,
   UpdateEnabledModelsPayload,
   UpdateEnabledModelsResponse,
-  ProviderId,
 } from "@/features/bot/types";
 
 // ============ 装饰器工厂：统一错误处理和日志 ============
@@ -68,17 +64,6 @@ export const connectAndSaveProvider = withErrorHandling<
     enabledModels: [],
     error,
   }),
-);
-
-/** 重置一个 Provider 的持久化配置 */
-export const resetProvider = withErrorHandling<
-  ProviderId,
-  ResetProviderResponse
->(
-  "reset_provider",
-  (providerId) => ({ providerId }),
-  (providerId) => `reset_provider ${providerId}`,
-  (error) => ({ success: false, error }),
 );
 
 /** 更新某个 Provider 的 enabled_models */
