@@ -132,8 +132,8 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 
 - [x] 以 `reset_provider` 链路试点由 Rust 生成前端契约：相关类型派生 `specta::Type`，`invoke.rs` 声明导出命令，`container/contract.rs` 仅在调试构建启动时通过 Tauri Specta 导出 `bindings.ts`；生成文件入库并排除在 ESLint 与 RSLint 之外，发布构建不含导出逻辑
 - [ ] 将生成契约扩展到其余 Provider 命令，并让命令注册与契约导出共用同一份命令清单，取代 `generate_handler!`
-- [ ] 前端 `reset_provider` 调用与手写契约类型迁移到生成的 bindings
-- [ ] `@tauri-apps/api` 升级对齐 `tauri` 2.13，消除 `pnpm dev` 报告的 Tauri 版本不一致
+- [x] 前端 `reset_provider` 调用与手写契约类型迁移到生成的 bindings
+- [x] `@tauri-apps/api` 升级对齐 `tauri` 2.13，消除 `pnpm dev` 报告的 Tauri 版本不一致
 
 ## 首版发布后
 
