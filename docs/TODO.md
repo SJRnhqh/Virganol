@@ -20,3 +20,4 @@
 ## Completed
 
 - [x] Update the README pnpm badge to match the workspace package manager version.
+- [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.

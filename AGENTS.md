@@ -66,7 +66,7 @@ development version
 ├── version integration
 │   ├── feature development (repeat per feature as needed)
 │   │   ├── branch development
-│   │   │   └── commits → PR → merge into feature branch
+│   │   │   └── commits → PR → squash merge into feature branch
 │   │   ├── feature verification and completion
 │   │   └── merge feature branch into version branch
 │   ├── version verification, docs, and closeout
@@ -112,7 +112,7 @@ development version
 - A working branch is complete only after its scoped implementation,
   validation, and necessary updates are finished.
 - A completed working branch should merge back into the corresponding `feat/*`
-  branch through PR.
+  branch through a squash PR merge.
 
 ### Commit Message Convention
 
