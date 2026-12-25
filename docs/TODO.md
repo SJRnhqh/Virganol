@@ -6,9 +6,13 @@
 
 ## Current
 
-- [ ] Update dependencies where practical and verify the application.
+- [ ] Remove unused dependencies and verify the application.
 
 ## Planned
+
+- [ ] Revisit `@napi-rs/cli` and `eslint-plugin-import-x` when more diff budget is available.
+- [ ] Evaluate the Motion 15 upgrade separately.
+- [ ] Upgrade TypeScript after `typescript-eslint` supports it.
 
 ## Completed
 
@@ -21,3 +25,4 @@
 - [x] Remove the handwritten `reset_provider` contract types.
 - [x] Verify the reset flow end to end for both success and failure.
 - [x] Update low-risk dependencies and verify UI build, lint, and formatting.
+- [x] Update `eslint`, `stylelint`, `typescript-eslint`, and `lucide-react` within the diff budget and verify UI checks.
