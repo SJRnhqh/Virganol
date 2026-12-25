@@ -8,7 +8,7 @@ import type { ProviderConnectedPanelProps } from "@/features/bot/types";
 import {
   useProviderModels,
   useProviderReset,
-  useToggleModels,
+  useUpdateEnabledModels,
 } from "@/features/bot/hooks";
 import { ProviderModelToggleButton } from "./ProviderModelToggleButton";
 import { ProviderResetButton } from "./ProviderResetButton";
@@ -18,7 +18,9 @@ export const ProviderConnectedPanel = ({
   connectionInfo,
 }: ProviderConnectedPanelProps): JSX.Element => {
   const { modelItems, allSelected } = useProviderModels(provider.id);
-  const { toggleSingle, toggleAll } = useToggleModels(provider.id);
+  const { toggleSingle, toggleAll } = useUpdateEnabledModels(
+    provider.id as ProviderId,
+  );
   const reset = useProviderReset(provider.id as ProviderId);
 
   return (

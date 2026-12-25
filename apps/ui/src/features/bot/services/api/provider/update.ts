@@ -1,22 +1,22 @@
 // apps/ui/src/features/bot/services/api/provider/update.ts
-import type {
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
-} from "@/features/bot/types";
-import { withErrorHandling } from "./crud";
+import {
+  commands,
+  type ProviderId,
+} from "@/features/shared/generated/bindings";
 
-/** 更新某个 Provider 的 enabled_models */
-export const updateEnabledModels = withErrorHandling<
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse
->(
-  "update_enabled_models",
-  (input) => ({
-    payload: {
-      providerId: input.providerId,
-      enabledModels: input.enabledModels,
-    },
-  }),
-  (input) => `update_enabled_models ${input.providerId}`,
-  (error) => ({ success: false, error }),
-);
+/** Updates enabled models for a Provider.
+ *
+ * 更新供应商的启用模型。
+ */
+export function updateEnabledModels({
+  providerId,
+  enabledModels,
+}: {
+  providerId: ProviderId;
+  enabledModels: string[];
+}): ReturnType<typeof commands.updateEnabledModels> {
+  return commands.updateEnabledModels({
+    providerId,
+    data: { enabledModels },
+  });
+}

@@ -4,5 +4,5 @@ export {
   useProviderModels,
   useProviderReset,
   useProviderStartup,
-  useToggleModels,
+  useUpdateEnabledModels,
 } from "./provider";
