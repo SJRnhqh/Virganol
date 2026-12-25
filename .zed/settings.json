@@ -1,4 +1,11 @@
 {
+  "lsp": {
+    "eslint": {
+      "settings": {
+        "onIgnoredFiles": "off"
+      }
+    }
+  },
   "languages": {
     "TypeScript": {
       "format_on_save": "on",

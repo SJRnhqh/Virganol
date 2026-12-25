@@ -207,7 +207,7 @@ const importRules = {
 };
 
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "src/features/shared/generated/**"]),
   {
     files: ["**/*.{ts,tsx}"],
     extends: [

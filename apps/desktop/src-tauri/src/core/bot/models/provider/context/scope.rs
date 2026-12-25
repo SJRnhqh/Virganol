@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/context/scope.rs
 use serde::Serialize;
+use specta::Type;
 
 use super::super::super::super::PROVIDER_REALITY;
 use super::{ProviderOperation, ProviderStage};
@@ -7,7 +8,7 @@ use super::{ProviderOperation, ProviderStage};
 /// Stable Provider business scope derived from an execution stage and operation.
 ///
 /// 由执行阶段与业务操作共同派生的稳定供应商业务范围。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(transparent)]
 pub(in crate::core::bot::models::provider) struct ProviderScope(
     /// Serialized scope identifier.

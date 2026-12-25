@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/error/code.rs
 use serde::Serialize;
+use specta::Type;
 
 use super::{
     ProviderError,
@@ -15,7 +16,7 @@ use super::{
 /// Application boundary error codes for the Provider subject reality.
 ///
 /// 供应商主体实在的应用边界错误码。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 pub(super) enum ProviderErrorCode {
     /// Required data is missing from a Provider manager command payload.
     ///

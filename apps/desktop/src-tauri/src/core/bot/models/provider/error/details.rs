@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/error/details.rs
 use serde::Serialize;
+use specta::Type;
 
 use super::super::{ProviderId, ProviderScope};
 use super::{ProviderAppError, ProviderError};
@@ -7,7 +8,7 @@ use super::{ProviderAppError, ProviderError};
 /// Structured application boundary error details for the Provider subject reality.
 ///
 /// 供应商主体实在的结构化应用边界错误细节。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct ProviderErrorDetails {
     /// Provider business scope for this error.

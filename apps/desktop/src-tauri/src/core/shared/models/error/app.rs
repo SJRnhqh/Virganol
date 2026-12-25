@@ -1,10 +1,11 @@
 // apps/desktop/src-tauri/src/core/shared/models/error/app.rs
 use serde::Serialize;
+use specta::Type;
 
 /// Generic application boundary error.
 ///
 /// 通用应用边界错误。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 pub(in crate::core) struct AppError<C, D> {
     /// Machine readable application boundary error code.
     ///

@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/contract/manager/reset.rs
 use serde::{Deserialize, Serialize};
+use specta::Type;
 
 use super::super::super::ProviderId;
 use super::super::{ProviderCommandRequest, ProviderCommandResponse};
@@ -7,7 +8,7 @@ use super::super::{ProviderCommandRequest, ProviderCommandResponse};
 /// Request for resetting a provider.
 ///
 /// 重置供应商的请求。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(transparent)]
 pub(crate) struct ResetProviderRequest(
     /// Generic command request envelope.
@@ -29,7 +30,7 @@ impl ResetProviderRequest {
 /// Response for resetting a provider.
 ///
 /// 重置供应商的响应。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(transparent)]
 pub(crate) struct ResetProviderResponse(
     /// Generic command response envelope.

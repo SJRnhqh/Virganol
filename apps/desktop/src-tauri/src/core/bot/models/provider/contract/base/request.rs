@@ -1,12 +1,13 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/contract/base/request.rs
 use serde::Deserialize;
+use specta::Type;
 
 use super::super::super::ProviderId;
 
 /// Internal generic request envelope for Provider command payloads.
 ///
 /// 供应商命令载荷的内部通用请求包裹。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(rename_all = "camelCase", bound(deserialize = "T: Deserialize<'de>"))]
 pub(in crate::core::bot::models::provider::contract) struct ProviderCommandRequest<T = ()> {
     /// Target provider for this command request.

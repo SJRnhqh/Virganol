@@ -28,7 +28,7 @@ const sharedSyntax = [
  * Rslint 检查配置。
  */
 export default defineConfig([
-  globalIgnores(["dist"]),
+  globalIgnores(["dist", "src/features/shared/generated/**"]),
   js.configs.recommended,
   ts.configs.recommended,
   {

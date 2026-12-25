@@ -10,6 +10,9 @@
 
 ## Planned
 
+- [ ] Extend the generated contract to the remaining provider commands and register commands from the same list instead of `generate_handler!`.
+- [ ] Migrate the frontend `reset_provider` call and handwritten contract types to the generated bindings.
+- [ ] Align `@tauri-apps/api` with `tauri` 2.13 to clear the Tauri version mismatch reported by `pnpm dev`.
 - [ ] Review and update outdated dependencies.
 - [ ] Review and organize the development documentation.
 
@@ -29,3 +32,5 @@
 - [x] Installed `rstack` in the UI package, added `.rstack/` to `.gitignore`, and verified oxfmt/RStack formatting checks, the full UI lint, and the UI build.
 - [x] Migrated all oxfmt formatting options and the complete shell/view whitelist to RStack fmt, accepted the single-line ModuleId union, removed the oxfmt config and dependency, and switched `format` / `format:check` to RStack only.
 - [x] Simplified Zed TypeScript and TSX settings to use RStack as an external formatter on save, verified the stdin formatting command and all 78 whitelisted source files plus the three UI config files.
+- [x] Piloted Rust-to-TypeScript contract generation with Tauri Specta on the `reset_provider` chain: derived `specta::Type` on its request, response, and error types, declared the exported commands in `invoke.rs`, and exported `bindings.ts` from `container/contract.rs` at debug startup only.
+- [x] Excluded the generated bindings from ESLint and RSLint, silenced the Zed ESLint ignored-file warning, and verified that the release binary contains no export logic, alongside the Rust checks, the UI lint, and the UI type check.
