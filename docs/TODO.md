@@ -6,13 +6,12 @@
 
 ## Current
 
-- [ ] Extend generated bindings to `connect_and_save_provider` and migrate its API and hooks.
+- [ ] Migrate `connect_and_save_provider` to the generated command in the frontend API and hooks.
 
 ## Planned
 
-- [ ] Verify enabled-model updates and failure rollback end to end.
-- [ ] Extend generated bindings to `connect_and_save_provider` and migrate its API and hooks.
 - [ ] Verify provider connection success and failure, including form, key, and model state.
+- [ ] Verify enabled-model updates and failure rollback end to end.
 - [ ] Remove handwritten update/connect contract types that are no longer used.
 - [ ] Update ROADMAP and close out the branch.
 
@@ -22,5 +21,6 @@
 - [x] Extend generated bindings to `update_enabled_models` on the backend and regenerate the TypeScript contract.
 - [x] Move the existing `updateEnabledModels` implementation into `services/api/provider/update.ts` without changing its behavior.
 - [x] Migrate `update_enabled_models` to the generated command and rename the hook to `useUpdateEnabledModels` for command consistency.
+- [x] Extend generated bindings to `connect_and_save_provider` on the backend and regenerate the TypeScript contract.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.

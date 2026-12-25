@@ -7,6 +7,12 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	/**
+	 * Handles provider connection and configuration persistence at the command boundary.
+	 * 
+	 * 在命令边界处理供应商连接与配置持久化。
+	 */
+	connectAndSaveProvider: (payload: ConnectAndSaveProviderRequest_Deserialize, options?: InvokeOptions) => typedError<ConnectAndSaveProviderResponse_Serialize, ProviderAppError_Serialize>(__TAURI_INVOKE("connect_and_save_provider", { payload }, options)),
+	/**
 	 * Handles provider reset at the command boundary.
 	 * 
 	 * 在命令边界处理供应商重置。
@@ -82,6 +88,139 @@ export type AppError<C, D> = {
 	 */
 	details: D,
 };
+
+/**
+ *  Request for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的请求。
+ */
+export type ConnectAndSaveProviderRequest = ConnectAndSaveProviderRequest_Serialize | ConnectAndSaveProviderRequest_Deserialize;
+
+/**
+ *  Request data for connecting a provider.
+ * 
+ *  连接供应商的请求数据。
+ */
+export type ConnectAndSaveProviderRequestData = ConnectAndSaveProviderRequestData_Serialize | ConnectAndSaveProviderRequestData_Deserialize;
+
+/**
+ *  Request data for connecting a provider.
+ * 
+ *  连接供应商的请求数据。
+ */
+export type ConnectAndSaveProviderRequestData_Deserialize = {
+	/**
+	 *  Raw Provider API key from the command payload.
+	 * 
+	 *  命令载荷中的原始供应商 API 密钥。
+	 */
+	key?: string,
+	/**
+	 *  Raw optional Provider base URL from the command payload.
+	 * 
+	 *  命令载荷中的原始可选供应商基础地址。
+	 */
+	url?: string | null,
+};
+
+/**
+ *  Request data for connecting a provider.
+ * 
+ *  连接供应商的请求数据。
+ */
+export type ConnectAndSaveProviderRequestData_Serialize = {
+	/**
+	 *  Raw Provider API key from the command payload.
+	 * 
+	 *  命令载荷中的原始供应商 API 密钥。
+	 */
+	key: string,
+	/**
+	 *  Raw optional Provider base URL from the command payload.
+	 * 
+	 *  命令载荷中的原始可选供应商基础地址。
+	 */
+	url: string | null,
+};
+
+/**
+ *  Request for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的请求。
+ */
+export type ConnectAndSaveProviderRequest_Deserialize = 
+/**
+ *  Generic command request envelope.
+ * 
+ *  通用命令请求包裹。
+ */
+ProviderCommandRequest_Deserialize<ConnectAndSaveProviderRequestData_Deserialize>;
+
+/**
+ *  Request for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的请求。
+ */
+export type ConnectAndSaveProviderRequest_Serialize = 
+/**
+ *  Generic command request envelope.
+ * 
+ *  通用命令请求包裹。
+ */
+ProviderCommandRequest_Serialize<ConnectAndSaveProviderRequestData_Serialize>;
+
+/**
+ *  Response for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的响应。
+ */
+export type ConnectAndSaveProviderResponse = ConnectAndSaveProviderResponse_Serialize | ConnectAndSaveProviderResponse_Deserialize;
+
+/**
+ *  Response data for connect operation.
+ * 
+ *  连接操作的响应数据。
+ */
+export type ConnectAndSaveProviderResponseData = {
+	/**
+	 *  Models discovered by the provider health check.
+	 * 
+	 *  供应商健康检查发现的模型列表。
+	 */
+	availableModels: string[],
+	/**
+	 *  Models enabled after preserving compatible previous selections.
+	 * 
+	 *  保留兼容历史选择后处于启用状态的模型列表。
+	 */
+	enabledModels: string[],
+};
+
+/**
+ *  Response for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的响应。
+ */
+export type ConnectAndSaveProviderResponse_Deserialize = 
+/**
+ *  Generic command response envelope.
+ * 
+ *  通用命令响应包裹。
+ */
+ProviderCommandResponse_Deserialize<ConnectAndSaveProviderResponseData>;
+
+/**
+ *  Response for connecting and saving a provider.
+ * 
+ *  连接并保存供应商的响应。
+ */
+export type ConnectAndSaveProviderResponse_Serialize = 
+/**
+ *  Generic command response envelope.
+ * 
+ *  通用命令响应包裹。
+ */
+ProviderCommandResponse_Serialize<ConnectAndSaveProviderResponseData>;
 
 /**
  *  Application boundary error for the Provider subject reality.
