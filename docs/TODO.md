@@ -32,5 +32,6 @@
 - [x] Export generated `commands` and `ProviderId` through the shared barrels and update bot API imports to stop at `@/features/shared`.
 - [x] Remove the unused `eslint-import-resolver-typescript` dev dependency.
 - [x] Upgrade `@napi-rs/cli` to 3.13.0 and verify the NAPI build.
+- [x] Upgrade `eslint-plugin-import-x` to 4.20.4 and verify UI build and lint.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.
