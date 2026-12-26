@@ -33,5 +33,6 @@
 - [x] Remove the unused `eslint-import-resolver-typescript` dev dependency.
 - [x] Upgrade `@napi-rs/cli` to 3.13.0 and verify the NAPI build.
 - [x] Upgrade `eslint-plugin-import-x` to 4.20.4 and verify UI build and lint.
+- [x] Upgrade pnpm to 12.31.0 and align the README badge.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.
