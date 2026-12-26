@@ -1,4 +1,4 @@
-// apps/ui/src/features/bot/hooks/provider/manager/useUpdateEnabledModels.ts
+// apps/ui/src/features/bot/hooks/provider/manager/useProviderModelUpdate.ts
 import { useCallback, useRef } from "react";
 
 import type { ProviderId } from "@/features/shared";
@@ -14,7 +14,7 @@ const toEnabledList = (enabledMap: Record<string, boolean>) => // TBD: features
  *
  * 执行更新供应商启用模型操作。
  */
-export const useUpdateEnabledModels = (
+export const useProviderModelUpdate = (
   providerId: ProviderId, // TBD: features/logic
 ): {
   toggleSingle: (model: string) => Promise<void>;
