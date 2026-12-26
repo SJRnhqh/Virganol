@@ -1,8 +1,5 @@
 // apps/ui/src/features/bot/services/api/provider/update.ts
-import {
-  commands,
-  type ProviderId,
-} from "@/features/shared/generated/bindings";
+import { commands, type ProviderId } from "@/features/shared";
 
 /** Updates enabled models for a Provider.
  *

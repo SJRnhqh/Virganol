@@ -1,8 +1,5 @@
 // apps/ui/src/features/bot/services/api/provider/connect.ts
-import {
-  commands,
-  type ProviderId,
-} from "@/features/shared/generated/bindings";
+import { commands, type ProviderId } from "@/features/shared";
 
 /** Connects and saves a Provider.
  *

@@ -29,5 +29,6 @@
 - [x] Migrate `connect_and_save_provider` to the generated command in the frontend API and hooks.
 - [x] Remove the handwritten connect contract types and the unused `MutationResponse` interface.
 - [x] Use the generated `ProviderId` in `ProviderItem` and preserve TBD markers for later component and store cleanup.
+- [x] Export generated `commands` and `ProviderId` through the shared barrels and update bot API imports to stop at `@/features/shared`.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.
