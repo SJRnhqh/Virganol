@@ -1,17 +1,15 @@
 // apps/ui/src/features/bot/hooks/provider/useProviderConnection.ts
-// 外部依赖
 import { useCallback } from "react";
 
-// 内部引用
 import type {
-  ProviderId,
   ProviderFormData,
   WithProviderConnection,
 } from "@/features/bot/types";
+import type { ProviderId } from "@/features/shared";
 import { useProviderCollectionStore } from "@/features/bot/store";
 import { useProviderConnect } from "./manager";
 
-export const useProviderConnection = (
+export const useProviderConnection = ( // TBD: features
   providerId: ProviderId,
 ): WithProviderConnection => {
   // 连接操作（调用 manager 层）

@@ -6,7 +6,7 @@
 
 ## Current
 
-- [ ] Migrate `connect_and_save_provider` to the generated command in the frontend API and hooks.
+- [ ] Verify provider connection success and failure, including form, key, and model state.
 
 ## Planned
 
@@ -21,8 +21,12 @@
 - [x] Extend generated bindings to `update_enabled_models` on the backend and regenerate the TypeScript contract.
 - [x] Move the existing `updateEnabledModels` implementation into `services/api/provider/update.ts` without changing its behavior.
 - [x] Migrate `update_enabled_models` to the generated command and rename the hook to `useUpdateEnabledModels` for command consistency.
+- [x] Rename `useUpdateEnabledModels` to `useProviderModelUpdate` for Provider naming consistency.
 - [x] Extend generated bindings to `connect_and_save_provider` on the backend and regenerate the TypeScript contract.
 - [x] Remove the handwritten `UpdateEnabledModelsPayload` and `UpdateEnabledModelsResponse` contract types.
 - [x] Move the existing `connectAndSaveProvider` implementation into `services/api/provider/connect.ts` without changing its behavior.
+- [x] Remove the obsolete `crud.ts` and its unused `withErrorHandling` helper.
+- [x] Migrate `connect_and_save_provider` to the generated command in the frontend API and hooks.
+- [x] Use the generated `ProviderId` in `ProviderItem` and preserve TBD markers for later component and store cleanup.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.
