@@ -2,11 +2,8 @@
 export type {
   ButtonAnimation,
   CheckTerminalPhase,
-  ConnectAndSaveProviderPayload,
-  ConnectAndSaveProviderResponse,
   DualIconButton,
   IconSlot,
-  MutationResponse,
   ProviderBatchUpdates,
   ProviderButtonAction,
   ProviderCardActionsProps,

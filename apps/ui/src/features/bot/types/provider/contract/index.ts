@@ -1,9 +1,5 @@
 // apps/ui/src/features/bot/types/provider/contract/index.ts
 export type {
-  ConnectAndSaveProviderPayload,
-  ConnectAndSaveProviderResponse,
-} from "./connect";
-export type {
   ProviderCheckCompletedPayload,
   ProviderCheckEvent,
   ProviderCheckFailedPayload,
@@ -13,4 +9,3 @@ export type {
   ProviderStatusPayload,
 } from "./events";
 export type { ProviderRecord } from "./record";
-export type { MutationResponse } from "./response";
