@@ -63,14 +63,13 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 
 #### 6.3 前端错误系统
 
-- [ ] 先明确前后端边界错误的映射，再同步 `ProviderErrorCode` 并按错误码选择 Toast 或行内反馈
+- [ ] 基于 generated `ProviderAppError` / `ProviderErrorCode` 按错误码选择 Toast 或行内反馈
 - [ ] 继续使用 Rsbuild，出现构建回归时再评估构建方案
 - [ ] 评估 provider 级操作串行化需求（connect/reset/update 并发冲突）
 
 #### 6.4 集成测试与验证
 
-- [ ] 补齐 Provider 五条命令链路的端到端回归，覆盖 connect/reset/update、启动与生命周期的成功和错误场景。现有 mocked browser 和真实 WebView 检查仅覆盖冒烟场景
-- [ ] 验证命令和事件的错误传播、响应结构与序列化字段命名
+- [ ] 补齐 Provider 命令与事件的自动化端到端回归，覆盖成功、失败、错误传播和序列化；CRUD 已完成真实后端与 hook 验证，lifecycle 仍需补齐
 
 #### 6.5 收尾优化
 
@@ -130,10 +129,10 @@ Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合
 
 #### 6.7 前后端契约生成
 
-- [x] 以 `reset_provider` 链路试点由 Rust 生成前端契约：相关类型派生 `specta::Type`，`invoke.rs` 声明导出命令，`container/contract.rs` 仅在调试构建启动时通过 Tauri Specta 导出 `bindings.ts`；生成文件入库并排除在 ESLint 与 RSLint 之外，发布构建不含导出逻辑
-- [ ] 将生成契约扩展到其余 Provider 命令，并让命令注册与契约导出共用同一份命令清单，取代 `generate_handler!`
-- [x] 前端 `reset_provider` 调用与手写契约类型迁移到生成的 bindings
-- [x] `@tauri-apps/api` 升级对齐 `tauri` 2.13，消除 `pnpm dev` 报告的 Tauri 版本不一致
+- [x] 建立 Rust → Tauri Specta → `bindings.ts` 契约生成链路；生成文件入库并排除在 ESLint 与 RSLint 之外，发布构建不含导出逻辑
+- [x] 完成 connect/reset/update CRUD 契约迁移；前端 API 与 hooks 消费 generated Result，删除手写请求、响应与错误契约
+- [ ] 将生成契约扩展至 lifecycle 启动/手动检查命令与事件负载，保留 `run_id`、调度和并发语义
+- [ ] 让命令注册与契约导出共用同一份命令清单，取代 `generate_handler!`
 
 ## 首版发布后
 
