@@ -6,14 +6,9 @@
 
 ## Current
 
-- [ ] Verify provider connection success and failure, including form, key, and model state.
+- [ ] Update ROADMAP and close out the branch.
 
 ## Planned
-
-- [ ] Verify provider connection success and failure, including form, key, and model state.
-- [ ] Verify enabled-model updates and failure rollback end to end.
-- [ ] Remove handwritten update/connect contract types that are no longer used.
-- [ ] Update ROADMAP and close out the branch.
 
 ## Completed
 
@@ -36,3 +31,7 @@
 - [x] Upgrade pnpm to 12.31.0 and align the README badge.
 - [x] Update the README pnpm badge to match the workspace package manager version.
 - [x] Clarify squash PR merges for working branches into feature branches in AGENTS.md and its workflow diagram.
+- [x] Verify Ollama connect and enabled-model updates against the real backend.
+- [x] Verify the backend failure path for updating a missing provider.
+- [x] Verify Ollama connection failure with an invalid URL.
+- [x] Verify single-model and all-model rollback after failed updates.
