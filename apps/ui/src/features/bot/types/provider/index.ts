@@ -1,9 +1,6 @@
 // apps/ui/src/features/bot/types/provider/index.ts
 export type { ProviderId } from "./common";
 export type {
-  ConnectAndSaveProviderPayload,
-  ConnectAndSaveProviderResponse,
-  MutationResponse,
   ProviderCheckCompletedPayload,
   ProviderCheckEvent,
   ProviderCheckFailedPayload,
@@ -11,8 +8,6 @@ export type {
   ProviderCheckTrigger,
   ProviderIssue,
   ProviderStatusPayload,
-  UpdateEnabledModelsPayload,
-  UpdateEnabledModelsResponse,
 } from "./contract";
 export type {
   ButtonAnimation,

@@ -1,20 +1,15 @@
 // apps/ui/src/features/bot/hooks/provider/useProvider.ts
-// 外部依赖
 import { useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-// 内部引用
-import type {
-  ProviderId,
-  ProviderFormData,
-  ProviderCardProps,
-} from "@/features/bot/types";
+import type { ProviderId } from "@/features/shared";
+import type { ProviderFormData, ProviderCardProps } from "@/features/bot/types";
 import { PROVIDER_FORM_FIELDS, PROVIDER_NAMES } from "@/features/bot/constants";
 import { PROVIDER_ICONS } from "@/features/bot/icons";
 import { useProviderCollectionStore } from "@/features/bot/store";
 import { useProviderConnection } from "./useProviderConnection";
 
-export const useProvider = (providerId: ProviderId): ProviderCardProps => {
+export const useProvider = (providerId: ProviderId): ProviderCardProps => { // TBD: features
   // ── 读取 Store 数据 ────────────────────────
   const { cardState, storedForm, errorMessage } = useProviderCollectionStore(
     useShallow((s) => ({

@@ -1,30 +1,25 @@
-// apps/ui/src/features/bot/hooks/provider/manager/useToggleModels.ts
-// 外部依赖
+// apps/ui/src/features/bot/hooks/provider/manager/useProviderModelUpdate.ts
 import { useCallback, useRef } from "react";
 
-// 内部引用
-import type { ProviderId } from "@/features/bot/types";
+import type { ProviderId } from "@/features/shared";
 import { useProviderCollectionStore } from "@/features/bot/store";
 import { updateEnabledModels } from "@/features/bot/services";
 
-// 将启用状态 map 转换为启用模型列表（用于后端 API）
-const toEnabledList = (enabledMap: Record<string, boolean>) =>
+const toEnabledList = (enabledMap: Record<string, boolean>) => // TBD: features
   Object.entries(enabledMap)
     .filter(([, enabled]) => enabled)
     .map(([model]) => model);
 
-/**
- * Provider 模型 toggle 钩子
+/** Updates enabled models for a Provider.
  *
- * 提供单个模型和全部模型的 toggle 方法，共享互斥锁防止并发冲突
- * 采用乐观更新策略，失败时自动回滚
+ * 执行更新供应商启用模型操作。
  */
-export const useToggleModels = (
-  providerId: ProviderId,
+export const useProviderModelUpdate = (
+  providerId: ProviderId, // TBD: features/logic
 ): {
   toggleSingle: (model: string) => Promise<void>;
   toggleAll: () => Promise<void>;
-} => {
+} => { // TBD: features
   // 并发防护：同一时刻只允许一个模型操作在飞行中
   const pendingRef = useRef(false);
 
@@ -58,13 +53,13 @@ export const useToggleModels = (
         });
 
         // 失败回滚
-        if (!response.success) {
+        if (response.status === "error") {
           useProviderCollectionStore
             .getState()
             .setModelEnabled(providerId, model, previous);
           console.error(
             `[React] rollback single model: ${providerId}/${model}`,
-            response.error,
+            response.error.message,
           );
         }
       } catch (error) {
@@ -118,13 +113,13 @@ export const useToggleModels = (
       });
 
       // 失败回滚
-      if (!response.success) {
+      if (response.status === "error") {
         useProviderCollectionStore
           .getState()
           .setEnabledMap(providerId, previousMap);
         console.error(
           `[React] rollback all models: ${providerId}`,
-          response.error,
+          response.error.message,
         );
       }
     } catch (error) {

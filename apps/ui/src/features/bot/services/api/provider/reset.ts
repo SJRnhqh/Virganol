@@ -1,8 +1,5 @@
 // apps/ui/src/features/bot/services/api/provider/reset.ts
-import {
-  commands,
-  type ProviderId,
-} from "@/features/shared/generated/bindings";
+import { commands, type ProviderId } from "@/features/shared";
 
 /** Resets Provider configuration.
  *

@@ -2,7 +2,7 @@
 export {
   useProvider,
   useProviderModels,
+  useProviderModelUpdate,
   useProviderReset,
   useProviderStartup,
-  useToggleModels,
 } from "./provider";

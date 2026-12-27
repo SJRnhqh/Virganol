@@ -1,5 +1,6 @@
 // apps/desktop/src-tauri/src/core/bot/models/provider/contract/manager/connect.rs
 use serde::{Deserialize, Serialize};
+use specta::Type;
 
 use super::super::super::ProviderId;
 use super::super::{ProviderCommandRequest, ProviderCommandResponse};
@@ -7,7 +8,7 @@ use super::super::{ProviderCommandRequest, ProviderCommandResponse};
 /// Request data for connecting a provider.
 ///
 /// 连接供应商的请求数据。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(rename_all = "camelCase")]
 pub(in crate::core::bot) struct ConnectAndSaveProviderRequestData {
     /// Raw Provider API key from the command payload.
@@ -41,7 +42,7 @@ impl ConnectAndSaveProviderRequestData {
 /// Request for connecting and saving a provider.
 ///
 /// 连接并保存供应商的请求。
-#[derive(Deserialize)]
+#[derive(Deserialize, Type)]
 #[serde(transparent)]
 pub(crate) struct ConnectAndSaveProviderRequest(
     /// Generic command request envelope.
@@ -64,7 +65,7 @@ impl ConnectAndSaveProviderRequest {
 /// Response data for connect operation.
 ///
 /// 连接操作的响应数据。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(rename_all = "camelCase")]
 struct ConnectAndSaveProviderResponseData {
     /// Models discovered by the provider health check.
@@ -80,7 +81,7 @@ struct ConnectAndSaveProviderResponseData {
 /// Response for connecting and saving a provider.
 ///
 /// 连接并保存供应商的响应。
-#[derive(Serialize)]
+#[derive(Serialize, Type)]
 #[serde(transparent)]
 pub(crate) struct ConnectAndSaveProviderResponse(
     /// Generic command response envelope.

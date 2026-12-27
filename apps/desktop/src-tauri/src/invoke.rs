@@ -24,5 +24,9 @@ fn register_invoke_handler(builder: Builder<Wry>) -> Builder<Wry> {
 ///
 /// 收集面向前端暴露的命令以构成契约。
 fn contract_commands() -> Commands<Wry> {
-    collect_commands![reset_provider]
+    collect_commands![
+        connect_and_save_provider,
+        reset_provider,
+        update_enabled_models
+    ]
 }

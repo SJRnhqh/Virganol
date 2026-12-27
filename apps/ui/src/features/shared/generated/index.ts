@@ -1,2 +1,2 @@
 // apps/ui/src/features/shared/generated/index.ts
-export type { ProviderId } from "./bindings";
+export { commands, type ProviderId } from "./bindings";
