@@ -6,10 +6,13 @@
 
 ## Current
 
-- [ ] Align lifecycle contracts between the frontend and backend.
+- [ ] Review and migrate `check.ts` to generated commands, preserving shared in-flight checks and error handling.
 
 ## Planned
 
+- [ ] Generate lifecycle event contracts and align frontend listeners and handlers with Rust payloads.
 - [ ] Review the `SpiritPanel` component layer.
 
 ## Completed
+
+- [x] Export the Provider startup check and manual refresh commands through Tauri Specta and regenerate `bindings.ts`.

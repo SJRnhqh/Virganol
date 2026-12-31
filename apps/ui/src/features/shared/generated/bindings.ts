@@ -7,6 +7,18 @@ import * as __TAURI_EVENT from "@tauri-apps/api/event";
 /** Commands */
 export const commands = {
 	/**
+	 * Triggers provider lifecycle checks after application startup.
+	 * 
+	 * 应用启动后触发供应商生命周期检查。
+	 */
+	triggerProviderStartupCheck: (options?: InvokeOptions) => typedError<null, null>(__TAURI_INVOKE("trigger_provider_startup_check", undefined, options)),
+	/**
+	 * Triggers provider lifecycle checks for manual refresh.
+	 * 
+	 * 手动刷新时触发供应商生命周期检查。
+	 */
+	triggerProviderManualRefresh: (options?: InvokeOptions) => typedError<null, null>(__TAURI_INVOKE("trigger_provider_manual_refresh", undefined, options)),
+	/**
 	 * Handles provider connection and configuration persistence at the command boundary.
 	 * 
 	 * 在命令边界处理供应商连接与配置持久化。
