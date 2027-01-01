@@ -12,7 +12,7 @@ import type { ProviderRecord } from "./record";
 export type ProviderCheckTrigger = "startup" | "manual_refresh";
 
 /** 对应 Rust ProviderIssue — 定位到具体 Provider 的问题 */
-export interface ProviderIssue {
+interface ProviderIssue {
   /** 问题所属的 Provider */
   provider: ProviderId;
   /** 结构化问题编码 */

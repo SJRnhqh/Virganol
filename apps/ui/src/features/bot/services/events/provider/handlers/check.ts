@@ -35,7 +35,6 @@ export function disposeProviderCheckHandlers(): void {
 
 /** 生命周期开始：validate → schedule，进入 checking 阶段 */
 // 不做 resolveRunDisposition 校验：此 handler 本身建立 current run，无前序 run_id 可比对。
-// 重复触发防护由上层 check.ts 的 checkInFlight 保证，属已知跨层依赖。
 export function handleStarted(payload: ProviderCheckStartedPayload): void {
   scheduleCheckStarted(payload.run_id, () =>
     dispatchChecking(payload.run_id, payload.trigger),
