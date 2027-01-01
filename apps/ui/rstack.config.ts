@@ -19,6 +19,7 @@ define.fmt({
     "!src/App.tsx",
     "!src/layouts/**",
     "!src/components/**",
+    "!src/features/bot/services/api/**",
     "!src/features/bot/view/**",
     "!src/icons/**",
     "!src/hooks/**",
