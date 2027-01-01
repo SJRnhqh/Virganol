@@ -6,7 +6,7 @@ use super::super::{
 };
 use super::{
     ProviderObservation::{
-        CheckCompleted, CheckStarted, EnabledModelsUpdated, ProviderConfigRestored,
+        CheckCompleted, CheckSkipped, CheckStarted, EnabledModelsUpdated, ProviderConfigRestored,
         ProviderConnected, ProviderKeyRolledBack, ProviderReset, SecretRollbackSkipped,
     },
     ProviderOccurrence,
@@ -96,6 +96,16 @@ impl ProviderLogEntry {
         ctx: &ProviderManagerContext,
     ) {
         Self::record_entry(logger, EnabledModelsUpdated.into(), ctx.into());
+    }
+
+    /// Records a skipped provider check request.
+    ///
+    /// 记录被跳过的供应商检查请求。
+    pub(in crate::core::bot) fn record_check_skipped(
+        logger: &AppLogger,
+        ctx: &ProviderLifecycleContext<'_>,
+    ) {
+        Self::record_entry(logger, CheckSkipped.into(), ctx.into());
     }
 
     /// Records the start of one provider check lifecycle run.

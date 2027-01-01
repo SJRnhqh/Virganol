@@ -19,7 +19,7 @@ import { providerTitleStyles } from "@/features/bot/styles";
  *
  * 供应商标题。
  */
-export const ProviderTitle = (): JSX.Element => { // TBD
+export const ProviderTitle = (): JSX.Element => { // TBD: features
   const phase = useProviderCheckStore((s) => s.phase);
   const isChecking = phase === PROVIDER_CHECK_PHASES.CHECKING;
   const PhaseIcon = PHASE_CLOUD_ICONS[phase];
@@ -53,7 +53,7 @@ export const ProviderTitle = (): JSX.Element => { // TBD
           initial="idle"
           whileTap={isChecking ? undefined : "tap"}
           disabled={isChecking}
-          onClick={() => triggerProviderManualRefresh()}
+          onClick={handleRefresh}
           {...props(refreshButton)}
         >
           <RefreshCw {...props(refreshIcon)} />
@@ -62,3 +62,18 @@ export const ProviderTitle = (): JSX.Element => { // TBD
     </div>
   );
 };
+
+/** Triggers Provider checks manually.
+ *
+ * 手动触发供应商检查。
+ */
+function handleRefresh(): void {
+  const reportFailure = (error: unknown) =>
+    console.error("[React] triggerProviderManualRefresh failed:", error);
+
+  void triggerProviderManualRefresh()
+    .then((result) => {
+      if (result.status === "error") reportFailure(result.error);
+    })
+    .catch(reportFailure);
+}
