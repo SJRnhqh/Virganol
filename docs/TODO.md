@@ -22,3 +22,4 @@
 - [x] Guard lifecycle checks in Rust and log skipped requests with their own run IDs.
 - [x] Include all six files under `features/bot/services/api` in Rstack formatting checks.
 - [x] Remove unused `ProviderRecord` and `ProviderIssue` re-exports and stale `checkInFlight` comments.
+- [x] Update seven UI dependencies and keep Motion 14 and TypeScript 6 within their consumers' peer ranges.
