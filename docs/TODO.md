@@ -23,3 +23,4 @@
 - [x] Include all six files under `features/bot/services/api` in Rstack formatting checks.
 - [x] Remove unused `ProviderRecord` and `ProviderIssue` re-exports and stale `checkInFlight` comments.
 - [x] Update seven UI dependencies and keep Motion 14 and TypeScript 6 within their consumers' peer ranges.
+- [x] Update lifecycle progress in the roadmap and distinguish Spirit scope from other 0.0.1 work and post-release plans.
