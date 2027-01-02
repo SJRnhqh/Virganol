@@ -15,7 +15,7 @@
 
 ## 当前功能 · Spirit（`feat/spirit`）
 
-当前重点是对齐生命周期事件契约，审查 Provider 状态管理与 Spirit 组件，补齐启动、手动刷新、重叠请求和失败事件的端到端验证。分支进度见 [TODO](TODO.md)。
+下一步从 `LLMProviders` 入手，逐层审查供应商设置组件及其依赖的 Store 和 Hooks。生命周期事件绑定生成与端到端验证仍待完成。
 
 ## Phase 6 可靠性架构与全局收尾（进行中）
 
@@ -46,9 +46,11 @@
 
 ### 6.3 Provider 状态与 Spirit 交互
 
+- [x] 完成 `SpiritPanel` 外层容器审查，背景与虚线边框通过 `botColorTokens` 引用 Bosquet 主题色。
+- [ ] 从 `LLMProviders` 的布局与样式开始，依次审查供应商标题、列表和卡片的职责与交互。
 - [ ] 审查 Provider Store 与 Hooks 的状态转换和命令结果处理，明确 `useProviderCollectionStore` 如何处理非法状态转换。
 - [ ] 将 `useProviderModelUpdate` 的局部并发控制与 Store 的 `isPending` 对齐。
-- [ ] 审查 `SpiritPanel`、`SpiritView` 与供应商设置组件的职责和交互。
+- [ ] 单独审查 `SpiritView` 的职责与交互。
 - [ ] 补齐 URL 格式和必填项校验，提供字段级错误提示。
 - [ ] 根据生成的 `ProviderAppError` 与 `ProviderErrorCode` 选择行内反馈或 Toast。
 - [ ] 明确请求取消与组件卸载后的结果处理，评估 `AbortController` 的适用范围。
@@ -56,6 +58,7 @@
 ### 6.4 测试与发布验证
 
 - [x] CRUD 已完成真实后端与前端 Hook 验证。
+- [ ] 在桌面端重新加载应用，验证已保存且可连接的 Provider 能否恢复连接指示和已启用的模型列表。
 - [ ] 验证生命周期启动、手动刷新、重叠请求与失败事件的端到端行为。
 - [ ] 为 Provider 命令和事件补齐自动化回归，覆盖成功、失败、错误传播与序列化。
 - [ ] 补齐 0.0.1 单元测试。
@@ -92,7 +95,8 @@
 
 - [x] 已通过 Tauri Specta 生成并提交 `bindings.ts`，CRUD 已使用生成的命令与结果类型。生成文件不参与 ESLint 和 Rslint 检查，发布构建不含导出逻辑。
 - [x] 已生成启动检查与手动刷新命令绑定，前端已接入命令结果处理。
-- [ ] 生成生命周期事件名与载荷类型，对齐监听器及嵌套的 `status`、`error` 字段，保留 `run_id`、调度与并发语义。
+- [x] 前端生命周期事件处理器已按 Rust 载荷结构读取嵌套的 `status` 和 `error` 字段。
+- [ ] 生成生命周期事件名与载荷类型，替换监听器中的手写常量和类型，保留 `run_id`、调度与并发语义。
 - [ ] 明确前端未收到开始事件时，如何根据 `run_id` 判断失败事件属于哪次检查。
 - [ ] 让命令注册与契约导出共用一份命令清单，取代独立的 `generate_handler!` 列表。
 
