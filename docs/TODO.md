@@ -6,13 +6,14 @@
 
 ## Current
 
-- [ ] Verify on desktop that reloading restores the connection indicator and enabled models for a saved, reachable Provider.
+- [ ] Choose a solid border color for `SpiritPanel` against the `bangroubai` background and map `panelBorder` to a Bosquet role.
 
 ## Planned
 
+- [ ] Continue the settings review from `LLMProviders` through the Provider cards, then review `SpiritView`.
+- [ ] Verify on desktop that reloading restores the connection indicator and enabled models for a saved, reachable Provider.
 - [ ] Generate lifecycle event bindings and replace the handwritten event types and constants used by the listeners.
 - [ ] Review how Provider stores and hooks manage lifecycle state and command results.
-- [ ] Review the `SpiritPanel` components and `SpiritView`.
 - [ ] Verify startup, manual refresh, overlapping requests, and failure events end to end.
 
 ## Completed
@@ -25,3 +26,5 @@
 - [x] Update seven UI dependencies and keep Motion 14 and TypeScript 6 within their consumers' peer ranges.
 - [x] Update lifecycle progress in the roadmap and distinguish Spirit scope from other 0.0.1 work and post-release plans.
 - [x] Read nested `status` and `error` payloads in Provider event handlers. Verified startup, failed refresh, and lifecycle errors with temporary regression tests.
+- [x] Align the `SpiritPanel` function declaration with shell components and use `botColorTokens` for its background and solid border.
+- [x] Map `vine.bangroubai` to `bosquet.light.submediant` and configure StyleX to resolve the direct theme import through `@/`.

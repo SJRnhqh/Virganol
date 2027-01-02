@@ -21,6 +21,7 @@ export default defineConfig(({ env }) => ({
     rspack: {
       plugins: [
         stylex.rspack({
+          aliases: { "@/*": [`${import.meta.dirname}/src/*`] },
           runtimeInjection: env === "development",
           sxPropName: false,
           useCSSLayers: true,

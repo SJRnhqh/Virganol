@@ -11,6 +11,7 @@ export const vine = defineConsts({
   liroubai: "#f2e6ce",
   ailv: "#cad3c3",
   piaoxiang: "#a4c2a8",
+  bangroubai: "#f9f1db",
   qinghui: "#2b333e",
   xiayunhui: "#617172",
   danlvhui: "#70887d",
