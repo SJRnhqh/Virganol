@@ -1,5 +1,4 @@
 // apps/ui/src/features/bot/services/events/provider/handlers/adapters/status.ts
-// 内部引用
 import type {
   ProviderBatchUpdates,
   ProviderStatusPayload,
@@ -12,15 +11,15 @@ import { PROVIDER_CARD_STATES } from "@/features/bot/constants";
  */
 export function adaptProviderStatusToBatchUpdates({
   config,
-  health,
-}: Pick<ProviderStatusPayload, "config" | "health">): ProviderBatchUpdates {
+  connection,
+}: ProviderStatusPayload["status"]): ProviderBatchUpdates {
   const formPatch = config.url ? { apiURL: config.url } : undefined;
 
-  if (health.success) {
+  if (connection.state === "connected") {
     const enabledSet = new Set(config.enabled_models);
     const enabled: Record<string, boolean> = {};
 
-    for (const model of health.available_models) {
+    for (const model of connection.available_models) {
       enabled[model] = enabledSet.has(model);
     }
 
@@ -28,7 +27,7 @@ export function adaptProviderStatusToBatchUpdates({
       form: formPatch,
       cardState: PROVIDER_CARD_STATES.CONNECTED,
       models: {
-        available: health.available_models,
+        available: connection.available_models,
         enabled,
       },
       errorMessage: null,
@@ -39,6 +38,6 @@ export function adaptProviderStatusToBatchUpdates({
     form: formPatch,
     cardState: PROVIDER_CARD_STATES.FAILED,
     models: { available: [], enabled: {} },
-    errorMessage: health.error ?? null,
+    errorMessage: connection.error.message,
   };
 }

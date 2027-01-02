@@ -6,7 +6,6 @@ export type {
   ProviderCheckFailedPayload,
   ProviderCheckStartedPayload,
   ProviderCheckTrigger,
-  ProviderIssue,
   ProviderStatusPayload,
 } from "./contract";
 export type {

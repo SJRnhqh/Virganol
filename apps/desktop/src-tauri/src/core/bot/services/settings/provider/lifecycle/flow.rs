@@ -13,9 +13,9 @@ use super::{
     run_provider_checks,
 };
 
-/// Orchestrates one provider lifecycle check run.
+/// Orchestrates provider lifecycle checks.
 ///
-/// 编排一轮供应商生命周期检查。
+/// 编排供应商生命周期检查。
 pub(crate) async fn check_providers_lifecycle(
     app: AppHandle,
     logger: &AppLogger,
@@ -27,6 +27,11 @@ pub(crate) async fn check_providers_lifecycle(
     let span = ProviderSpan::lifecycle(&ctx);
 
     async {
+        let Some(_guard) = state.provider().try_lock_lifecycle() else {
+            ProviderLogEntry::record_check_skipped(logger, &ctx);
+            return;
+        };
+
         ProviderLogEntry::record_check_started(logger, &ctx);
 
         if let Err(e) = emit_check_started(&app, &ctx, run_id.as_str(), &trigger) {

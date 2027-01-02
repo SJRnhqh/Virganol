@@ -5,8 +5,6 @@ import { commands, type ProviderId } from "@/features/shared";
  *
  * 重置供应商配置。
  */
-export function resetProvider(
-  providerId: ProviderId,
-): ReturnType<typeof commands.resetProvider> {
+export function resetProvider(providerId: ProviderId): ReturnType<typeof commands.resetProvider> {
   return commands.resetProvider({ providerId });
 }

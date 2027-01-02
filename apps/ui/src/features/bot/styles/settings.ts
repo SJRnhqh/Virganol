@@ -1,6 +1,8 @@
 // apps/ui/src/features/bot/styles/settings.ts
 import { create } from "@stylexjs/stylex";
 
+import { botColorTokens } from "./token.stylex";
+
 /** Spirit settings panel styles.
  *
  * 萃灵设置面板样式。
@@ -8,11 +10,11 @@ import { create } from "@stylexjs/stylex";
 export const spiritPanelStyles = create({
   root: {
     padding: "1rem",
-    borderColor: "color-mix(in oklab, #e3bd8d 60%, transparent)", // TBD: 鹿角棕（Antlers Brown）
+    borderColor: botColorTokens.panelBorder,
     borderRadius: "0.875rem",
     borderStyle: "dashed",
-    borderWidth: "1px",
-    backgroundColor: "#f9f1db", // TBD: 蚌肉白（Clam Meat White）
+    borderWidth: "0.09375rem",
+    backgroundColor: botColorTokens.panelBg,
   },
 });
 

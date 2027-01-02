@@ -2,138 +2,130 @@
 
 ## 版本主线
 
-0.0.1 的 LLM Provider 配置接入分为三条主线：
+0.0.1 聚焦 LLM Provider 配置接入。三条主线共享 `ProviderError` 错误体系和 `store` 持久化层。
 
-1. **生命周期链路**：启动/手动触发 → 持久化读取 → 并发健康检查 → 事件推送前端
-2. **CRUD 链路**：Provider 配置的增删改查（connect / reset / update_models）
-3. **可靠性与可观测性**：RDD 错误体系、结构化日志门面、日志后端与执行追踪
+1. **生命周期** — 启动或手动刷新时读取配置，并发检查健康状态并向前端推送事件。
+2. **配置管理** — 支持连接、重置与模型更新（`connect`、`reset`、`update_models`）。
+3. **可靠性与可观测性** — 统一错误分类、结构化日志和执行追踪。
 
-三条主线共享 `ProviderError` 错误体系和 `store` 持久化层。
+## 已完成阶段
 
----
+- [x] **Phase 1–4** 完成后端生命周期建模、前端事件处理、状态管理和供应商卡片交互的基础实现。
+- [x] **Phase 5** 完成 CRUD 链路重构，审查前端交互、持久化、并发、回滚与边界契约。
 
-## 开发阶段
+## 当前功能 · Spirit（`feat/spirit`）
 
-### ✅ Phase 1-4：生命周期链路 + 前端基础设施
+下一步从 `LLMProviders` 入手，逐层审查供应商设置组件及其依赖的 Store 和 Hooks。生命周期事件绑定生成与端到端验证仍待完成。
 
-**已完成**：
+## Phase 6 可靠性架构与全局收尾（进行中）
 
-- 后端错误体系与生命周期 phase 建模
-- 前端状态、事件、hooks 与供应商卡片交互
+### 6.1 RDD 可靠性架构
 
-### ✅ Phase 5：CRUD 链路审查与重构
+- [x] 完成 `ProviderError`、`ProviderErrorCode` 和 `ProviderAppError` 分层，统一 CRUD、健康检查与生命周期错误分类，明确 Rust 侧事件载荷、快照与跳过检查的契约。
+- [x] Provider 存储锁已迁至 `parking_lot::Mutex`。生命周期检查使用独立的异步锁，重叠请求跳过执行并以各自的 `run_id` 记录日志。
+- [ ] 评估同一 Provider 的连接、重置和模型更新是否需要串行执行，明确不同 Provider 之间的存储锁粒度。
+- [ ] 排查异步路径中的同步持久化操作，明确需要通过 `tokio::task::spawn_blocking` 隔离的调用。
+- [ ] 将 HTTP 客户端构建失败纳入健康检查错误路径，移除初始化时的 `expect`。
+- [ ] 将 `ProviderKeyTransaction` 封装在 store 内，由组合持久化服务负责配置和密钥写入及失败补偿。
+- [ ] 审计前端对去敏密钥元数据的使用、支持的 Provider 范围和 Tauri 命令暴露面。
 
-**已完成**：
+### 6.2 Provider 可观测性
 
-- connect/reset/update_models 主链路、前端调用与组件交互完成审查
-- 持久化、并发、回滚与边界契约完成阶段性审查，既有冗余日志完成清理
+- [x] Rust/Tauri 可观测性 v1 已合入 `feat/spirit`（#39）。Provider 与 Settings 已接入上下文传播、错误归因和结构化日志，支持追踪并发健康检查与补偿操作。
+- [x] 已验证 Console 的 `RUST_LOG` 过滤。JSONL 采用有界非阻塞写入，每日轮转，启动时清理超过 14 天的文件。日志初始化失败会阻止应用启动。
 
-### 🚧 Phase 6：可靠性架构与全局收尾
+**已知限制** — 正常退出仍可能丢失尚未写出的 JSONL 尾部日志。
 
-#### 6.1 RDD 可靠性架构
+- [ ] 记录日志门面、事件与 span、订阅与输出、过滤、字段稳定性和生命周期契约。
+- [ ] 明确前端开发环境的 Console 输出与生产环境上报策略。
+- [ ] 核查 Provider 失败日志能否关联 `run_id` 和 `trigger`，评估是否需要显式字段或独立过滤。
+- [ ] 实现 Tauri 退出时的 JSONL 限时冲刷，补齐日志容量限制与运行期清理。
+- [ ] 对齐前端日志消费后，实机验证成功、失败、并发、过滤、轮转、写入失败及退出场景的日志关联与持久化，补充自动回归测试。
+- [ ] 接入 Go Sidecar 的 stdout/stderr，统一日志来源字段与跨进程关联。
+- [ ] 对 Console 输出中的控制字符进行转义（低优先级，不阻塞 MVP）。
 
-**已完成**：
+### 6.3 Provider 状态与 Spirit 交互
 
-- `ProviderError` / `ProviderErrorCode` / `ProviderAppError` 分层与边界契约成型
-- CRUD、健康检查、生命周期事件与并发检查错误路径完成分类
-- lifecycle payload、snapshot 与 skipped provider 契约完成收口
-- 旧错误分类、过渡 API、服务可见性与冗余日志完成清理
+- [x] 完成 `SpiritPanel` 外层容器审查，背景与虚线边框通过 `botColorTokens` 引用 Bosquet 主题色。
+- [ ] 从 `LLMProviders` 的布局与样式开始，依次审查供应商标题、列表和卡片的职责与交互。
+- [ ] 审查 Provider Store 与 Hooks 的状态转换和命令结果处理，明确 `useProviderCollectionStore` 如何处理非法状态转换。
+- [ ] 将 `useProviderModelUpdate` 的局部并发控制与 Store 的 `isPending` 对齐。
+- [ ] 单独审查 `SpiritView` 的职责与交互。
+- [ ] 补齐 URL 格式和必填项校验，提供字段级错误提示。
+- [ ] 根据生成的 `ProviderAppError` 与 `ProviderErrorCode` 选择行内反馈或 Toast。
+- [ ] 明确请求取消与组件卸载后的结果处理，评估 `AbortController` 的适用范围。
 
-#### 6.2 Provider 可靠性与可观测性
+### 6.4 测试与发布验证
 
-Rust/Tauri 可观测性 v1 已于 2026-09-08 合入 `feat/spirit`（#39），合入前通过 `pnpm test`。后续阶段验证完整的日志消费、持久化和跨进程关联。
+- [x] CRUD 已完成真实后端与前端 Hook 验证。
+- [ ] 在桌面端重新加载应用，验证已保存且可连接的 Provider 能否恢复连接指示和已启用的模型列表。
+- [ ] 验证生命周期启动、手动刷新、重叠请求与失败事件的端到端行为。
+- [ ] 为 Provider 命令和事件补齐自动化回归，覆盖成功、失败、错误传播与序列化。
+- [ ] 补齐 0.0.1 单元测试。
+- [ ] 正式发布前清理占位标题和图标。
+- [ ] 明确支持的 OS/WebView 版本，验证 Windows、Linux、较旧 WebView 和签名打包。当前原生打包验证仅覆盖 macOS arm64 debug。
+- [ ] 首次发布前明确应用标识符（`com.virganol.app` → `com.virganol`）与密钥命名空间（`com.virganol.app.provider` → `com.virganol.provider`）变更后的配置和密钥迁移或重置策略。已有开发安装暂不要求自动迁移。
 
-**已完成**：
+### 6.5 前端壳层与样式
 
-- [x] 完成 Provider 和 Settings 的上下文传播、错误归因与 `ProviderAppError` 边界投影，并建立 `LogEntry`、`AppLogger` 和 `ProviderLogEntry` 日志契约
-- [x] 接入 Provider manager、lifecycle 和 `Downgrade` 日志，关联业务 span、`run_id`、`trigger` 与并发健康检查子 span，覆盖起止、成败和补偿事件
-- [x] 通过 `tracing-subscriber` 装配 Console 和每日轮转 JSONL。Console 已实机验证 `RUST_LOG` 过滤并输出启动 banner，枚举日志令牌收敛为 strum derive
-- [x] JSONL 采用有界、非阻塞的尽力写入，托管 `WorkerGuard`，在启动时清理超过十四天的文件并报告首个写入错误。日志初始化失败时阻止应用继续启动
+- [x] 完成 `MainLayout`、`WindowHeader`、Dock、`ModuleStage` 与 `SettingsModal` 的壳层审查，统一状态订阅、快捷键分发和平台适配。当前由侧栏标识所在模块，聊天界面落地时再评估顶栏信息区。
+- [x] 壳层已采用 StyleX，开发期保留 `runtimeInjection`。色板值支持热更新，修改 `defineVars` 映射仍需重新加载。
+- [x] 共享组件及工具已归入 `features/shared`，壳层已启用单向依赖检查。
+- [ ] 复核设置弹窗的紧凑布局与私有 Hook。
+- [ ] 补验 macOS 进出全屏时的窗口按钮让位，确认退出时的短暂重叠是否需要 Rust 提前通知前端。
+- [ ] 以 StyleX 逐步统一组件、布局、色板、设计令牌与主题，尽可能用 TypeScript 编写样式，逐步移除 Tailwind CSS。仅在必要场景保留手写 CSS，迁移后根据剩余 CSS 的规模和维护需求决定是否保留 Stylelint。
+  - [ ] 根据 CSS 向 TypeScript 的迁移进度，再评估是否将 `styles` 纳入 `moduleDirs` 并调整公共入口规则。
+- [ ] 从 `features/` 公共入口审查依赖，扩展 `eslint-plugin-boundaries` 检查，明确相对路径和 `@/` 别名的使用范围。
+- [ ] 清理 bot 域内别名与跨目录深层导入，确认启动 Hook 是否继续挂载在 `App`。
 
-**已知边界**：正常退出可能丢失尚未写出的 JSONL 尾部日志。Tauri 退出路径的有界冲刷和实机验证留待持久化阶段完成。
+### 6.6 工程与质量门禁
 
-**后续路线**：
+- [x] 已清理废弃原型。CI 已拆分 Go、Rust、UI 并行任务并启用 Rust 缓存。
+- [x] Rstack `rs fmt` 已覆盖壳层组件与 bot API。Rslint 已启用 TypeScript 推荐规则、`explicit-module-boundary-types`、部分导入与 Hooks 规则、`index.ts` 语法检查及 StyleX 规则。
+- [ ] 优先由 Rslint 执行检查。逐条验证规则兼容性，确认检查范围、诊断结果和自动修复行为等价后，停用 ESLint 中的对应规则。尚未验证或无法等价覆盖的规则继续由 ESLint 执行。
+  - [ ] 评估剩余 `no-restricted-syntax` 和 `react-hooks/exhaustive-deps` 规则迁移，复核 `ban-ts-comment` 的诊断文案差异。
+  - [ ] 复验 Rslint 与 ESLint 对 `no-unsafe-function-type` 和 `no-wrapper-object-types` 的诊断是否等价。
+  - 升级 TypeScript 7 前需确认 typescript-eslint 的兼容性。
+- [ ] 整理开发文档。
+- [x] 已人工校验 Rust 的 `commands`、`core/shared`、`core/bot` 以及 Comments 的 `core`、`cli`、`node` crate，后者已纳入注释检查。
+- [x] Rust Comments 已建立 CLI/NAPI 一致性校验、仓库审计与基准测试，重导出可见性检查已接入测试入口。
+- [ ] 核实 Core 中尚未人工校验的模块范围，再复核其文档注释、实现顺序与可见性。
 
-- [ ] 观测契约落档：统一沉淀 facade、Event、Span、Subscriber、Layer、sink、过滤、字段稳定性与生命周期边界
-- [ ] 前端日志消费对齐后，验证成功、失败、并发、过滤、轮转、写入失败和退出路径的日志关联与持久化行为，补充自动回归测试
-- [ ] 完成退出冲刷、诊断数据容量上限和运行期清理，评估 SQLite 演进并明确写入、保留和退出契约
-- [ ] 评估 Provider 失败事件是否需要显式携带 `run_id`、`trigger` 或独立过滤策略
-- [ ] 独立集成 Go Sidecar stdout/stderr，统一日志来源字段与跨进程关联
-- [ ] 定义前端日志策略（开发环境 console / 生产环境上报）
+### 6.7 前后端契约生成
 
-#### 6.3 前端错误系统
+- [x] 已通过 Tauri Specta 生成并提交 `bindings.ts`，CRUD 已使用生成的命令与结果类型。生成文件不参与 ESLint 和 Rslint 检查，发布构建不含导出逻辑。
+- [x] 已生成启动检查与手动刷新命令绑定，前端已接入命令结果处理。
+- [x] 前端生命周期事件处理器已按 Rust 载荷结构读取嵌套的 `status` 和 `error` 字段。
+- [ ] 生成生命周期事件名与载荷类型，替换监听器中的手写常量和类型，保留 `run_id`、调度与并发语义。
+- [ ] 明确前端未收到开始事件时，如何根据 `run_id` 判断失败事件属于哪次检查。
+- [ ] 让命令注册与契约导出共用一份命令清单，取代独立的 `generate_handler!` 列表。
 
-- [ ] 基于 generated `ProviderAppError` / `ProviderErrorCode` 按错误码选择 Toast 或行内反馈
-- [ ] 继续使用 Rsbuild，出现构建回归时再评估构建方案
-- [ ] 评估 provider 级操作串行化需求（connect/reset/update 并发冲突）
+## 0.0.1 后续功能与工程计划
 
-#### 6.4 集成测试与验证
+以下工作在 0.0.1 内另行安排，不作为 `feat/spirit` 的验收条件。
 
-- [ ] 补齐 Provider 命令与事件的自动化端到端回归，覆盖成功、失败、错误传播和序列化；CRUD 已完成真实后端与 hook 验证，lifecycle 仍需补齐
+### 外观与窗口
 
-#### 6.5 收尾优化
+- [ ] 在设置「外观」中规划 Pine 暗色主题与主题切换，评估语义角色契约与 `createTheme`。
+- [ ] 评估按平台精简窗口状态查询，macOS 仅查询全屏状态，Windows 仅查询最大化状态。
 
-- [x] 以 `MainLayout` 为入口，完成 WindowHeader → Dock → ModuleStage 的 JSX、状态与样式边界审查，统一 Dock/ModuleId 类型派生；SettingsModal 壳层已在后续分支完成基础收尾，紧凑适配与私有 hook 细节保留 TBD
-- [x] 完成 WindowHeader 收尾。平台适配、`trafficLightInset`、根样式和配色分层已完成（#44、#45），Windows 自绘控件的 StyleX 迁移及图标、布局、悬停反馈已验证。`Breadcrumb` 与 `ModuleMenu` 已整体移除（含面包屑专属 token），0.0.1 的模块定位由侧栏承担，后续聊天界面落地时再评估顶栏信息区设计。三个应用按钮及壳层 store/state 契约已完成订阅与规范化审查，设置按钮默认打开 General
-- [ ] 按平台裁剪窗口状态查询（暂缓）。目前 `WindowHeader` 通过一份尺寸变化监听查询全屏和最大化状态。后续评估 macOS 只查全屏、Windows 只查最大化的方案。
-- [ ] macOS 全屏切换补验：红绿灯让位进出全屏是否正确，退出全屏时原生红绿灯与顶栏内容的短暂重叠是否需修（根治需 Rust 侧 `willExitFullScreen` 提前通知前端）
-- [x] StyleX 升级 0.19.2 并切回 `.rspack()`（#45）：开发期保留 `runtimeInjection`；色板值可热更新，`defineVars` 映射改动仍需 reload
-- [ ] 暗色主题（Pine 调色）与主题切换并入未来设置「外观」，届时评估 roles 契约 + `createTheme` 方案
-- [ ] `components` 已可依赖 `styles`。样式文件增多后再评估 `moduleDirs` 配置和索引入口规则
-- [ ] 回看侧栏/模块 CSS scoping（`@scope`、`@layer`、BEM），待组件边界清晰与 StyleX 试点评估后
-- [ ] 前端壳层的单向依赖门禁已落地。收编 `features/` 时扩展 `eslint-plugin-boundaries` 检查，并复核相对路径和 `@/` 别名的使用范围
-- [ ] 清理 bot 域内别名和跨目录深层导入，按 TypeScript 导入规则收口，并明确 feature 启动 Hook 的挂载位置
-- [x] 清理壳层 store 中闲置的 `setOpen`、`setSide`，将 `toggleSide` 简化为同步状态更新，并复用 disclosure 辅助逻辑
-- [x] 收紧 `handleKeyDown` 的依赖参数，完成平台修饰键、可编辑区域过滤、Dock 优先分发与稳定依赖装配
-- [ ] 深度规范化剩余样式文件：`canvas.css`、`tokens.css`、`scrollbars.css`、`themes/_palette.css` 与 `themes/light.css`（当前仅 `index.css`、`themes/index.css` 与 `base.css` 完成）；收编 `_palette.css` 时消除与 `styles/palettes/` 的色值重复
-- [x] 明确 feature 共享组件去向：`BaseExpandableMenu` 已归入 `features/shared/components` 并通过公共 barrel 暴露
-- [x] 收束壳层 components 与 lib 的 oxfmt 白名单；`utils` 和 `animations` 已统一迁入 `features/shared/lib`，后续从 features 公共入口沿调用链继续审查
-- [ ] 完善 [TypeScript 代码规范](rules/typescript-code-style.md) 的 JSDoc、路径头和扫描范围。补齐行内注释约定，明确 config 文件纳入扫描、HTML/JSON 排除；正式发布品牌图标落地前清理占位 favicon/title
-- [ ] 首次正式发布前明确应用 identifier 与 keyring namespace 变更后的配置、密钥迁移或重置策略（`com.virganol.app` → `com.virganol`，`com.virganol.app.provider` → `com.virganol.provider`）；当前不要求已有开发安装自动迁移
-- [ ] 首次正式发布前明确支持的 OS/WebView 版本范围，并验证 Windows/Linux、较旧 WebView 与签名发布打包；当前原生打包检查仅覆盖 macOS arm64 debug
-- [ ] 审查并完善 Spirit 设置面板中剩余的供应商设置内容（外层壳层已完成精简）
-- [ ] 前端状态转换验证（`useProviderCollectionStore` 防御性编程）
-- [ ] 表单输入验证（URL 格式检查 / 必填字段提示 / 错误状态视觉反馈）
-- [ ] 请求取消机制（AbortController 防止内存泄漏）
-- [ ] 安全审计（`secret_meta` 前端消费 / Provider 支持范围收敛 / invoke 暴露面审计）
-- [ ] Console 输出控制字符转义硬化（低优先级，不阻塞 MVP）
-- [ ] 生命周期收口（orphan failed 认领 / 事件名契约自动化）
-- [ ] 契约序列化命名收口（lifecycle payload camelCase）
-- [ ] 前端并发锁架构对齐（`useToggleModels` 迁至 store 层 `isPending`）
-- [ ] 后端异步执行架构对齐（同步持久化调用用 `tokio::task::spawn_blocking` 包裹）
-- [ ] Provider HTTP client 初始化错误收口（避免 `reqwest::Client` 构建失败通过 `expect` panic，纳入 health-check 错误路径）
-- [ ] Provider 持久化边界收口（将 `ProviderKeyTransaction` 隐藏为 store 层实现细节，由组合持久化服务统一处理 config + secret 写入与补偿回滚）
-- [x] 后端 Rust 业务代码规范化：完成 `commands`、`core/shared` 与 `core/bot` 的人工校验，统一注释、实现顺序、导入约定与最小可见范围
-- [x] Rust Comments 工程代码规范化：完成 `core`、`cli` 与 `node` crate 的人工校验，并将其纳入仓库注释门禁覆盖
-- [ ] 后端锁实现升级（`std::sync::Mutex` → `parking_lot::Mutex`）
-- [ ] 后端锁粒度细化（全局锁 → per-provider 锁）
+### Rust 工程治理
 
-#### 6.6 测试覆盖与质量门禁
+- [ ] 补齐 Rust Comments 测试样本，完成样本与仓库审计的基准测试和跨平台验证，确定生产适配器。
+- [ ] 完成 Outer Line Doc、Inner Doc 与 Explanatory Comments 的源码审计、规则实现与文档定稿。
+- [ ] 将可见性检查扩展至模块项和关联项，补齐 `syn` 结构检查、测试、仓库审计与文档。
 
-- [x] 依赖更新分批推进（范围内依赖及 Rsbuild、ESLint、Stylelint、commitlint、oxfmt、framer-motion、@lobehub/icons 6、TypeScript 6 等已更新；CI 已补 Rust 缓存并拆分 Go、Rust、UI 并行任务）。未使用的 node 画布、终端、PTY/SSH 原型及 xyflow、xterm、portable-pty、ssh2 已清理。TypeScript 7 待 typescript-eslint 支持；后续按新依赖版本滚动验证
-- [ ] 复查并更新过期依赖
-- [ ] 梳理并整理开发文档
-- [ ] 在 `dev/scripts/ts/comments/` 建立基于 comment-parser 的 TS 注释检查器并接入 `dev/scripts/ts/test.mjs`。现有仅中文文档注释先报告，再随规范扫描切换为强制门禁
-- [x] 接入 RSLint 并升级至 0.11.1，Rsbuild 与 Tailwind 插件同步升级并完成验证
-- [x] 按官方 full support 与等价探针完成 Core、import、TypeScript 和 Hooks 候选的阶段性迁移；`explicit-module-boundary-types` 已全量启用并补齐显式返回类型
-- [ ] 继续单规则 RSLint 迁移：16 个 TypeScript baseline 候选（含 `@typescript-eslint/ban-ts-comment` 的诊断文案差异决策）、`no-restricted-syntax` 与 `react-hooks/exhaustive-deps`
-- [ ] RSLint 运行时变化后复验 `@typescript-eslint/no-unsafe-function-type` 与 `@typescript-eslint/no-wrapper-object-types`
-- [ ] 补齐 0.0.1 单元测试与缺口覆盖
-- [ ] 结合测试体系评估 `pnpm test` 与 `pnpm verify` 的职责和入口
-- [ ] Core 规范化：继续人工校验剩余 Core 的 item docs、实现顺序与可见范围
-- [x] Rust Comments 质量门禁与工程实验基线：完成规则实现、CLI/NAPI 正确性对齐、配置注入、仓库 audit 与 benchmark 基础设施
-- [ ] Rust Comments 工程实验收尾：补齐 fixture，完成 fixture/仓库 audit 代表性 benchmark 与跨平台验证，确定生产 adapter
-- [ ] Comments 规则收口：完成 Outer Line Doc、Inner Doc 与 Explanatory Comments 的源码审计、规则实现和文档定稿
-- [x] Re-export visibility contract 基线：完成配置、链路校验与测试入口
-- [ ] Visibility 质量门禁扩展：在现有 re-export contract 基础上覆盖模块项与关联项，补齐 `syn` 结构检查、测试、仓库 audit 和文档定稿
+### 测试框架与 CI
 
-#### 6.7 前后端契约生成
+- [ ] 建立分层测试框架，将 `pnpm test` 收敛为自动化测试入口。
+- [ ] 用 `pnpm verify` 接替当前 `pnpm test` 的综合验证职责，依次执行 `pnpm format:check`、`pnpm lint`、`pnpm test`。静态检查阶段包含类型检查，CI 同步采用这三个阶段。
 
-- [x] 建立 Rust → Tauri Specta → `bindings.ts` 契约生成链路；生成文件入库并排除在 ESLint 与 RSLint 之外，发布构建不含导出逻辑
-- [x] 完成 connect/reset/update CRUD 契约迁移；前端 API 与 hooks 消费 generated Result，删除手写请求、响应与错误契约
-- [ ] 将生成契约扩展至 lifecycle 启动/手动检查命令与事件负载，保留 `run_id`、调度和并发语义
-- [ ] 让命令注册与契约导出共用同一份命令清单，取代 `generate_handler!`
+### 日志持久化
+
+- [ ] 评估 SQLite 日志存储方案，明确写入、保留与清理策略。
 
 ## 首版发布后
 
+- 按需完善 [TypeScript 代码规范](rules/typescript-code-style.md) 中的 JSDoc、文件路径头和行内注释细则，明确扫描范围（包含配置文件，排除 HTML/JSON）。
+- 在 `dev/scripts/ts/comments/` 建立基于 comment-parser 的注释检查器，接入 `dev/scripts/ts/test.mjs`。仅含中文的文档注释先报告，再逐步纳入强制检查。
 - 在 Windows 11 上评估自绘最大化按钮是否值得接入系统贴靠布局（Snap Layouts）。

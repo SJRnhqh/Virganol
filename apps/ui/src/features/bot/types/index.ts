@@ -34,7 +34,6 @@ export type {
   ProviderFormVariantConfig,
   ProviderId,
   ProviderInfo,
-  ProviderIssue,
   ProviderModelState,
   ProviderModelToggleButtonProps,
   ProviderResetButtonProps,

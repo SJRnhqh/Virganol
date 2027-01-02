@@ -34,6 +34,11 @@ pub(super) enum ProviderObservation {
     ///
     /// 已成功更新一个供应商的启用模型列表。
     EnabledModelsUpdated,
+    /// A provider check was skipped because another check was in progress.
+    ///
+    /// 已有供应商检查正在运行，跳过本次重复触发。
+    #[strum(props(severity = "warn"))]
+    CheckSkipped,
     /// One provider check lifecycle run started.
     ///
     /// 一轮供应商检查生命周期开始运行。

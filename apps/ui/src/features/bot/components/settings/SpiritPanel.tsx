@@ -9,7 +9,7 @@ import { LLMProviders } from "./provider";
  *
  * 萃灵设置面板。
  */
-export const SpiritPanel = (): JSX.Element => {
+export function SpiritPanel(): JSX.Element {
   const { root } = spiritPanelStyles;
 
   return (
@@ -17,4 +17,4 @@ export const SpiritPanel = (): JSX.Element => {
       <LLMProviders />
     </div>
   );
-};
+}

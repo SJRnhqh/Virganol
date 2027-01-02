@@ -1,7 +1,6 @@
 // apps/ui/src/features/bot/types/provider/contract/events.ts
-// 内部引用
+import type { ProviderAppError_Serialize } from "@/features/shared/generated/bindings";
 import type { ProviderId } from "../common";
-import type { HealthCheckResult } from "./commands";
 import type { ProviderSecretMeta } from "./secret";
 import type { ProviderRecord } from "./record";
 
@@ -11,16 +10,6 @@ import type { ProviderRecord } from "./record";
 
 export type ProviderCheckTrigger = "startup" | "manual_refresh";
 
-/** 对应 Rust ProviderIssue — 定位到具体 Provider 的问题 */
-export interface ProviderIssue {
-  /** 问题所属的 Provider */
-  provider: ProviderId;
-  /** 结构化问题编码 */
-  code: string;
-  /** 面向展示的问题描述 */
-  message: string;
-}
-
 /** 对应 Rust ProviderCheckStartedPayload — 生命周期开始事件 */
 export interface ProviderCheckStartedPayload {
   /** 本轮检查唯一标识，关联 started/status/completed 事件 */
@@ -29,18 +18,19 @@ export interface ProviderCheckStartedPayload {
   trigger: ProviderCheckTrigger;
 }
 
-/** 对应 Rust ProviderStatusPayload — 逐个 Provider 推送的状态事件 */
+/** 对应 Rust ProviderCheckStatusPayload — 逐个 Provider 推送的状态事件 */
 export interface ProviderStatusPayload {
   /** 本轮检查唯一标识，关联 started/status/completed 事件 */
   run_id: string;
   /** 当前状态所属的 Provider */
   provider: ProviderId;
-  /** 已持久化的配置快照 */
-  config: ProviderRecord;
-  /** 健康检查结果 */
-  health: HealthCheckResult;
-  /** 去敏密钥元信息 */
-  secret_meta: ProviderSecretMeta;
+  status: {
+    config: ProviderRecord;
+    key_meta: ProviderSecretMeta;
+    connection:
+      | { state: "connected"; available_models: string[] }
+      | { state: "failed"; error: ProviderAppError_Serialize };
+  };
 }
 
 /** 对应 Rust ProviderCheckCompletedPayload — 生命周期正常结束事件 */
@@ -55,13 +45,7 @@ export interface ProviderCheckCompletedPayload {
 export interface ProviderCheckFailedPayload {
   /** 本轮检查唯一标识，关联 started/status/failed 事件 */
   run_id: string;
-  /** 结构化错误码 */
-  // TODO: 后续收敛为共享错误码类型，避免前端长期使用宽泛 string。
-  code: string;
-  /** 面向展示或日志的错误信息 */
-  message: string;
-  /** Provider 级问题列表，仅在可定位到具体 Provider 时存在 */
-  issues?: ProviderIssue[];
+  error: ProviderAppError_Serialize;
 }
 
 // ---------------------------------------------------------------------------
