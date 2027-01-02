@@ -20,6 +20,7 @@ export const bosquet = unstable_defineVarsNested({
     harmony: vine.white, // Placeholder for future connection lines.
     bass: vine.xiayunhui,
     pad: vine.danlvhui,
+    barline: vine.shase,
     prelude: vine.danhuilv,
     interlude: vine.shuilv,
     coda: vine.xiangyehong,
@@ -37,6 +38,7 @@ export const bosquet = unstable_defineVarsNested({
     harmony: pine.white, // Placeholder for future connection lines.
     bass: pine.xingzihui,
     pad: pine.wasonglv,
+    barline: pine.white, // Placeholder for future dark-theme color.
     prelude: pine.caohuilv,
     interlude: pine.helv,
     coda: pine.shuangyehong,

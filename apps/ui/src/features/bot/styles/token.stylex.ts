@@ -9,5 +9,5 @@ import { bosquet } from "@/styles/themes/bosquet.stylex";
  */
 export const botColorTokens = defineVars({
   panelBg: bosquet.light.submediant,
-  panelBorder: "#e3bd8d",
+  panelBorder: bosquet.light.barline,
 });

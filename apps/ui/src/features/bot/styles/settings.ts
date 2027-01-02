@@ -13,7 +13,7 @@ export const spiritPanelStyles = create({
     borderColor: botColorTokens.panelBorder,
     borderRadius: "0.875rem",
     borderStyle: "dashed",
-    borderWidth: "1px",
+    borderWidth: "0.09375rem",
     backgroundColor: botColorTokens.panelBg,
   },
 });
